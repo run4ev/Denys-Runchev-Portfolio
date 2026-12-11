@@ -1,0 +1,47 @@
+---
+// The dot: light ↔ dark. Choice is stored per visitor.
+---
+
+<button class="dot" type="button" data-theme-toggle aria-label="Switch colour theme">
+  <span></span>
+</button>
+
+<style>
+  .dot {
+    width: 44px;
+    height: 44px;
+    margin: -15px -15px -15px 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  .dot span {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: currentColor;
+    transition: transform 0.4s var(--ease-out);
+  }
+  .dot:hover span {
+    transform: scale(1.35);
+  }
+</style>
+
+<script>
+  function bind() {
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+      btn.onclick = () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch {}
+      };
+    });
+  }
+  document.addEventListener('astro:page-load', bind);
+</script>

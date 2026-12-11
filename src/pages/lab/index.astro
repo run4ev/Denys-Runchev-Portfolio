@@ -1,0 +1,19 @@
+---
+import Base from '@/layouts/Base.astro';
+import LabList from '@/components/LabList.astro';
+---
+
+<Base title="Lab">
+  <section class="page grid hero">
+    <span class="caps muted">(Lab)</span>
+    <h1 class="statement from-3" data-split>
+      Notes, workflows and open resources on AI-native design practice.
+    </h1>
+  </section>
+  <LabList />
+</Base>
+<style>
+  .hero {
+    padding: clamp(96px, 12vw, 180px) var(--pad) clamp(64px, 8vw, 120px);
+  }
+</style>

@@ -1,0 +1,223 @@
+---
+/**
+ * Work list with List / Grid toggle (yuriystarikov) and a cursor-following
+ * preview in list mode (brandonyasin-style).
+ */
+import { getCases } from '@/data/content';
+import { Image } from 'astro:assets';
+const cases = await getCases();
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class="work page" id="work" data-work data-view="list">
+  <div class="grid caps head rule hairline">
+    <span>
+      Work <span class="muted">({pad(cases.length)})</span>
+    </span>
+    <span class="muted hide-sm">Details</span>
+    <span class="muted hide-sm">Year · Access</span>
+    <span class="toggle">
+      <button type="button" data-set-view="list" aria-pressed="true">
+        List
+      </button>
+      <span class="muted">/</span>
+      <button type="button" data-set-view="grid" aria-pressed="false">
+        Grid
+      </button>
+    </span>
+  </div>
+
+  <ol class="list" role="list">
+    {cases.map((c, i) => (
+      <li>
+        <a href={`/work/${c.id}`} class="grid caps row hairline" data-preview={c.id}>
+          <span>
+            <span class="muted">{pad(i + 1)}&nbsp;&nbsp;</span>
+            {c.data.title}
+          </span>
+          <span class="hide-sm">{c.data.summary}</span>
+          <span class="muted hide-sm">
+            {c.data.year} · {c.data.access === 'public' ? 'Public' : 'Password'}
+          </span>
+          <span class="arrow">→</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+
+  <ul class="grid cards" role="list">
+    {cases.map((c) => (
+      <li>
+        <a href={`/work/${c.id}`} class="card">
+          <span class="caps">{c.data.title}</span>
+          <div class="thumb" style={`background:${c.data.theme.tint}`}>
+            {c.data.cover ? (
+              <Image
+                src={c.data.cover}
+                alt=""
+                widths={[480, 800]}
+                sizes="(max-width:900px) 50vw, 25vw"
+              />
+            ) : (
+              <span class="caps">{c.data.access === 'public' ? 'Public' : 'Password'}</span>
+            )}
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <div class="cursor" aria-hidden="true">
+    {cases.map((c) => (
+      <div class="pv" data-pv={c.id} style={`background:${c.data.theme.tint}`}>
+        {c.data.cover && <Image src={c.data.cover} alt="" width={360} />}
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .work {
+    padding-bottom: var(--section);
+    position: relative;
+  }
+  .head {
+    padding: 12px 0;
+  }
+  .toggle {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+  .toggle button {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    font-size: var(--fs-caps);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    opacity: 0.4;
+  }
+  .toggle button[aria-pressed='true'] {
+    opacity: 1;
+  }
+  .list,
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .row {
+    padding: 14px 0;
+  }
+  .arrow {
+    text-align: right;
+  }
+  .cards {
+    display: none;
+    row-gap: 40px;
+    padding-top: 24px;
+  }
+  [data-view='grid'] .cards {
+    display: grid;
+  }
+  [data-view='grid'] .list {
+    display: none;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .thumb {
+    aspect-ratio: 4 / 5;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 12px;
+    color: var(--ph-ink);
+  }
+  .thumb :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cursor {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 280px;
+    aspect-ratio: 4 / 3;
+    pointer-events: none;
+    z-index: 20;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+    transition:
+      opacity 0.3s ease,
+      transform 0.5s var(--ease-out);
+  }
+  .cursor.on {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .pv {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    overflow: hidden;
+  }
+  .pv.on {
+    opacity: 1;
+  }
+  .pv :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (max-width: 900px) {
+    .hide-sm {
+      display: none;
+    }
+    .cursor {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  function init() {
+    document.querySelectorAll<HTMLElement>('[data-work]').forEach((root) => {
+      root.querySelectorAll<HTMLButtonElement>('[data-set-view]').forEach((b) => {
+        b.onclick = () => {
+          root.dataset.view = b.dataset.setView;
+          root
+            .querySelectorAll('[data-set-view]')
+            .forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        };
+      });
+      const cursor = root.querySelector<HTMLElement>('.cursor');
+      if (!cursor || matchMedia('(hover: none)').matches) return;
+      const x = gsap.quickTo(cursor, 'x', { duration: 0.5, ease: 'power3' });
+      const y = gsap.quickTo(cursor, 'y', { duration: 0.5, ease: 'power3' });
+      root.addEventListener('pointermove', (e) => {
+        x(e.clientX + 160);
+        y(e.clientY);
+      });
+      root.querySelectorAll<HTMLElement>('[data-preview]').forEach((row) => {
+        row.addEventListener('pointerenter', () => {
+          cursor.classList.add('on');
+          cursor
+            .querySelectorAll<HTMLElement>('.pv')
+            .forEach((p) => p.classList.toggle('on', p.dataset.pv === row.dataset.preview));
+        });
+        row.addEventListener('pointerleave', () => cursor.classList.remove('on'));
+      });
+    });
+  }
+  document.addEventListener('astro:page-load', init);
+</script>

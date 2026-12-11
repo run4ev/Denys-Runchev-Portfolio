@@ -1,0 +1,114 @@
+---
+import Base from '@/layouts/Base.astro';
+import WorkIndex from '@/components/WorkIndex.astro';
+import LabList from '@/components/LabList.astro';
+import { site, clients, experience, capabilities } from '@/data/site';
+---
+
+<Base>
+  <section class="page grid hero">
+    <div class="caps muted label">
+      <span>(Index)</span>
+      <span>2015—{new Date().getFullYear()}</span>
+    </div>
+    <div class="from-3 lead">
+      <p class="statement" data-split>
+        {site.statement}
+      </p>
+      <p class="caps muted intro" data-reveal>
+        {site.intro}
+      </p>
+    </div>
+  </section>
+
+  <section class="page grid index rule caps" id="index">
+    <div class="col cv" data-reveal>
+      <span class="muted h">CV</span>
+      {experience.map((e) => (
+        <>
+          <span class="muted">{e.from}</span>
+          <span>{e.short}</span>
+        </>
+      ))}
+      <span class="muted">2012</span>
+      <span>MSc Computer Systems</span>
+    </div>
+    <div class="col" data-reveal>
+      <span class="muted h">Clients, via SoftServe</span>
+      {clients.map((c) => (
+        <span>{c}</span>
+      ))}
+    </div>
+    <div class="col" data-reveal>
+      <span class="muted h">Capabilities</span>
+      {capabilities.map((c, i) => (
+        <>
+          <span class={i ? 'gap' : ''}>{c.name}</span>
+          {c.items.map((x) => (
+            <span class="muted">↳ {x}</span>
+          ))}
+        </>
+      ))}
+    </div>
+    <div class="col" data-reveal>
+      <span class="muted h">Elsewhere</span>
+      <a href={site.linkedin}>LinkedIn ↗</a>
+      <a href={site.cv}>CV (PDF) ↓</a>
+      <a href="/lab">Lab ↗</a>
+      <span class="muted h gap">Certified</span>
+      <span>NN/g UX</span>
+    </div>
+  </section>
+
+  <WorkIndex />
+  <LabList limit={3} />
+</Base>
+
+<style>
+  .hero {
+    padding: clamp(120px, 18vw, 240px) 0 clamp(120px, 14vw, 200px);
+    padding-inline: var(--pad);
+  }
+  .label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .lead {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .intro {
+    max-width: 440px;
+  }
+  .index {
+    padding: 24px var(--pad) var(--section);
+    row-gap: 40px;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .cv {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    row-gap: 2px;
+    align-content: start;
+  }
+  .cv .h {
+    grid-column: 1 / -1;
+  }
+  .h {
+    margin-bottom: 14px;
+  }
+  .gap {
+    margin-top: 10px;
+  }
+  @media (max-width: 900px) {
+    .label {
+      display: none;
+    }
+  }
+</style>

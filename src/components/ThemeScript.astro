@@ -1,0 +1,18 @@
+---
+// Inline, render-blocking on purpose: sets data-theme before first paint (no flash).
+---
+
+<script is:inline>
+  (() => {
+    const apply = (doc) => {
+      let t = null;
+      try {
+        t = localStorage.getItem('theme');
+      } catch {}
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      doc.documentElement.dataset.theme = t;
+    };
+    apply(document);
+    document.addEventListener('astro:before-swap', (e) => apply(e.newDocument));
+  })();
+</script>

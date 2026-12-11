@@ -1,0 +1,19 @@
+---
+import Base from '@/layouts/Base.astro';
+---
+
+<Base title="Not found" footer={false}>
+  <section class="page grid hero">
+    <span class="caps muted">(404)</span>
+    <div class="from-3">
+      <p class="statement">
+        This page doesn't exist. <a href="/">Back to index →</a>
+      </p>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero {
+    padding: 240px var(--pad);
+  }
+</style>

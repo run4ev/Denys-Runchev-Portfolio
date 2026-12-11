@@ -1,0 +1,76 @@
+---
+import '@/styles/base.css';
+import { ClientRouter } from 'astro:transitions';
+import '@fontsource/inter-tight/latin-400.css';
+import '@fontsource/inter-tight/latin-500.css';
+import '@fontsource/inter-tight/cyrillic-400.css';
+import { site } from '@/data/site';
+import ThemeScript from '@/components/ThemeScript.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  /** inline CSS custom properties, e.g. case theme */
+  vars?: string;
+  footer?: boolean;
+}
+const {
+  title,
+  description = site.description,
+  image = '/og.png',
+  vars,
+  footer = true,
+} = Astro.props;
+const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.title}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f8f6f2" />
+    <ThemeScript />
+    <ClientRouter />
+  </head>
+  <body style={vars}>
+    <a class="skip caps" href="#main">
+      Skip to content
+    </a>
+    <Header />
+    <main id="main" transition:animate="fade">
+      <slot />
+    </main>
+    {footer && <Footer />}
+    <script>
+      import '@/scripts/motion';
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: -9999px;
+  }
+  .skip:focus {
+    left: var(--pad);
+    top: 8px;
+    z-index: 100;
+    background: var(--bg);
+    padding: 8px;
+  }
+</style>

@@ -1,0 +1,144 @@
+---
+title: interstack
+order: 1
+summary: Hiring platform — brand to product
+intro: A dual-sided hiring platform for talents and recruiters, taken from research and positioning to brand and product in three months.
+year: '2021'
+duration: ~3 months
+role: Design lead, strategy
+team: + brand designer, client team
+scope: Research → brand → UI
+result: '[Launch / metric]'
+tags: [Strategy, Research, Brand direction, UX/UI]
+access: public
+cover: ../../assets/cases/interstack/cover.jpg
+theme:
+  accent: '#48C962'
+  heroInk: '#0B2410'
+  tint: '#E3EEE5'
+credits:
+  - { role: Design lead & strategy, name: Denys Runchev }
+  - { role: Brand identity, name: '[Brand designer]' }
+  - { role: Client, name: Interstack }
+next: ai-copilot
+---
+
+import Media from '@/components/Media.astro';
+import Section from '@/components/case/Section.astro';
+import Steps from '@/components/case/Steps.astro';
+import Stats from '@/components/case/Stats.astro';
+import MediaPair from '@/components/case/MediaPair.astro';
+import BeforeAfter from '@/components/islands/BeforeAfter.tsx';
+import RolePrototype from '@/components/islands/RolePrototype.tsx';
+import overview from '@/assets/cases/interstack/overview.jpg';
+import jtbd from '@/assets/cases/interstack/jtbd.jpg';
+import positioning from '@/assets/cases/interstack/positioning.jpg';
+import screens from '@/assets/cases/interstack/screens.jpg';
+
+<Media src={overview} alt="Interstack product in context" caption="01.  Overview" parallax={0.05} />
+
+<Section
+  id="challenge"
+  n="02"
+  label="Challenge"
+  thesis="[Job search feels like nine circles of hell — for both sides.]"
+>
+  <Fragment slot="body">
+    [Market context, the client's goal, and why “another job board” was the wrong answer. Three
+    tensions: two audiences with opposite needs, an all-blue category, three months from zero.]
+  </Fragment>
+</Section>
+
+<Section
+  id="approach"
+  n="03"
+  label="Approach"
+  thesis="[Research first, then a brand the product could grow into.]"
+  full
+>
+  <Fragment slot="body">
+    [How the work was orchestrated: client sessions, presentations, hand-off to the brand designer.]
+  </Fragment>
+  <Steps
+    items={[
+      'Market & competitors',
+      'Survey + JTBD',
+      'Positioning',
+      'Brand direction',
+      'IA, flows, UI',
+    ]}
+  />
+  <MediaPair>
+    <Media
+      src={jtbd}
+      ratio="4 / 5"
+      alt="JTBD cards"
+      caption="03a.  Research insight"
+      sizes="(max-width: 560px) 100vw, 38vw"
+    />
+    <Media
+      src={positioning}
+      ratio="4 / 5"
+      alt="3C and archetype map"
+      caption="03b.  Positioning"
+      sizes="(max-width: 560px) 100vw, 38vw"
+    />
+  </MediaPair>
+</Section>
+
+<Section
+  id="decisions"
+  n="04"
+  label="Key decisions"
+  thesis="[Green as an empty niche in a blue category.]"
+>
+  <Fragment slot="body">[Why — 2 sentences.]</Fragment>
+  <BeforeAfter
+    client:visible
+    before="category in blue"
+    after="Interstack"
+    caption="04a.  Before / after"
+  />
+  <h3 class="thesis" data-reveal>
+    [Two ecosystems, one connected model.]
+  </h3>
+  <RolePrototype
+    client:visible
+    caption="04b.  Live prototype"
+    views={[
+      {
+        name: 'Talent',
+        header: 'Talent profile · skills-first',
+        cards: ['Matched role', 'Matched role', 'Matched role'],
+      },
+      {
+        name: 'Recruiter',
+        header: 'Open role · pipeline',
+        cards: ['Shortlist', 'Interview', 'Offer'],
+      },
+    ]}
+  />
+</Section>
+
+<Section
+  id="result"
+  n="05"
+  label="Result"
+  thesis="[One sentence on what shipped and what changed.]"
+>
+  <Stats
+    items={[
+      { value: '[N]', label: 'Launch / adoption' },
+      { value: '2', label: 'Connected products' },
+      { value: '~3 mo', label: 'Research → UI' },
+    ]}
+  />
+  <Media src={screens} alt="Key screens" caption="05a.  Key screens" />
+</Section>
+
+<Section
+  id="reflection"
+  n="06"
+  label="Reflection"
+  thesis="[What I'd do differently, and what I took into later enterprise and AI work.]"
+/>

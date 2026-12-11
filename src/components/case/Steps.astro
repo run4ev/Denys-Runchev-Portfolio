@@ -1,0 +1,26 @@
+---
+interface Props {
+  items: string[];
+}
+const { items } = Astro.props;
+---
+
+<ol class="steps caps rule" data-reveal>
+  {items.map((s, i) => (
+    <li>
+      <span class="muted">{String(i + 1).padStart(2, '0')}</span>
+      <br />
+      {s}
+    </li>
+  ))}
+</ol>
+<style>
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 10px 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 16px;
+  }
+</style>

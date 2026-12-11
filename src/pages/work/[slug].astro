@@ -1,0 +1,45 @@
+---
+import { render } from 'astro:content';
+import CaseLayout from '@/layouts/CaseLayout.astro';
+import { getCases } from '@/data/content';
+import { site } from '@/data/site';
+
+export async function getStaticPaths() {
+  const cases = await getCases();
+  return cases.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      index: i + 1,
+      total: cases.length,
+      next: cases.find((c) => c.id === entry.data.next) ?? cases[(i + 1) % cases.length],
+    },
+  }));
+}
+
+const { entry, index, total, next } = Astro.props;
+// Static build: password cases render a request-access stub. Real gating = docs/ROADMAP.md.
+const locked = entry.data.access === 'password';
+const { Content } = locked ? { Content: null } : await render(entry);
+---
+
+<CaseLayout entry={entry} index={index} total={total} next={next} locked={locked}>
+  {Content ? (
+    <Content />
+  ) : (
+    <div class="locked" data-reveal>
+      <span class="caps muted">Password protected · NDA</span>
+      <p class="thesis">This case is anonymised and shared on request.</p>
+      <a class="caps" href={`mailto:${site.email}?subject=Case%20access%20request`}>
+        Request access ↗
+      </a>
+    </div>
+  )}
+</CaseLayout>
+<style>
+  .locked {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+</style>

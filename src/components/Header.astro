@@ -1,0 +1,65 @@
+---
+import { site, nav } from '@/data/site';
+import Clock from './Clock.astro';
+import ThemeDot from './ThemeDot.astro';
+const path = Astro.url.pathname;
+const active = (href: string) => path === href || path.startsWith(href + '/');
+---
+
+<header class="header page grid caps">
+  <a href="/" class="cell">
+    {site.name}
+    <br />
+    {site.title}
+  </a>
+  <nav class="cell stack" aria-label="Main">
+    {nav.map((l) => (
+      <a href={l.href} aria-current={active(l.href) ? 'page' : undefined}>
+        {l.label}
+      </a>
+    ))}
+  </nav>
+  <div class="cell stack hide-sm">
+    <span class="muted">Contact</span>
+    <a href={`mailto:${site.email}`}>{site.email}</a>
+  </div>
+  <div class="cell end">
+    <span>
+      <span class="muted">Local time, {site.city}</span>
+      <br />
+      <Clock />
+    </span>
+    <ThemeDot />
+  </div>
+</header>
+
+<style>
+  .header {
+    padding-block: 20px;
+    align-items: start;
+    position: relative;
+    z-index: 10;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+  }
+  .end {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+  }
+  [aria-current='page'] {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 900px) {
+    .hide-sm {
+      display: none;
+    }
+    .end {
+      grid-column: 1 / -1;
+      margin-top: 12px;
+    }
+  }
+</style>

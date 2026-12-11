@@ -1,0 +1,32 @@
+---
+interface Props {
+  items: { value: string; label: string }[];
+}
+const { items } = Astro.props;
+---
+
+<dl class="stats rule" data-reveal>
+  {items.map((s) => (
+    <div>
+      <dt class="caps muted">{s.label}</dt>
+      <dd class="statement">{s.value}</dd>
+    </div>
+  ))}
+</dl>
+<style>
+  .stats {
+    margin: 0;
+    padding-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 24px;
+  }
+  .stats div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 6px;
+  }
+  dd {
+    margin: 0;
+  }
+</style>

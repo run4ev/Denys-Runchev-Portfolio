@@ -1,0 +1,47 @@
+---
+/** A numbered case section: small label → thesis → body (slot). */
+interface Props {
+  id: string;
+  n: string; // "02"
+  label: string; // "Challenge"
+  thesis?: string;
+  full?: boolean; // only in "Full story" reading mode
+}
+const { id, n, label, thesis, full = false } = Astro.props;
+---
+
+<section
+  id={id}
+  class="section"
+  data-section={label}
+  data-n={n}
+  data-full-only={full ? '' : undefined}
+>
+  <div class="head" data-reveal>
+    <span class="caps muted">
+      {n}.&nbsp;&nbsp;{label}
+    </span>
+    {thesis && <h2 class="thesis">{thesis}</h2>}
+    <div class="prose">
+      <slot name="body" />
+    </div>
+  </div>
+  <slot />
+</section>
+
+<style>
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    scroll-margin-top: 24px;
+  }
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .prose:empty {
+    display: none;
+  }
+</style>

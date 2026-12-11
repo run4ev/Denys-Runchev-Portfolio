@@ -1,0 +1,31 @@
+---
+import { site } from '@/data/site';
+const fmt = () =>
+  new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: site.timeZone })
+    .format(new Date())
+    .replace(':', '.');
+---
+
+<time data-clock data-tz={site.timeZone}>
+  {fmt()}
+</time>
+
+<script>
+  let timer: number | undefined;
+  function tick() {
+    document.querySelectorAll<HTMLElement>('[data-clock]').forEach((el) => {
+      el.textContent = new Intl.DateTimeFormat('en-GB', {
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: el.dataset.tz,
+      })
+        .format(new Date())
+        .replace(':', '.');
+    });
+  }
+  document.addEventListener('astro:page-load', () => {
+    tick();
+    clearInterval(timer);
+    timer = window.setInterval(tick, 15_000);
+  });
+</script>

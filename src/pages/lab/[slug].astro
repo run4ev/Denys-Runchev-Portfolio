@@ -1,0 +1,56 @@
+---
+import { render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import { getLab } from '@/data/content';
+
+export async function getStaticPaths() {
+  return (await getLab()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const date = entry.data.date.toLocaleDateString('en-GB', {
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+});
+---
+
+<Base title={entry.data.title} description={entry.data.summary}>
+  <article class="page grid note">
+    <div class="caps muted meta">
+      <a href="/lab">← Lab</a>
+      <span>{entry.data.kind}</span>
+      <span>{date}</span>
+      <span>{entry.data.readingTime}</span>
+    </div>
+    <div class="from-3 body">
+      <h1 class="statement" data-split>
+        {entry.data.title}
+      </h1>
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+</Base>
+<style>
+  .note {
+    padding: clamp(96px, 12vw, 180px) var(--pad) var(--section);
+    align-items: start;
+  }
+  .meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: sticky;
+    top: 24px;
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .prose {
+    font-size: 1rem;
+  }
+</style>
