@@ -1,15 +1,17 @@
 ---
 import { site } from '@/data/site';
+import { url } from '@/lib/url';
 ---
 
 <footer id="contact" class="footer page">
   <div class="grid top rule">
     <span class="caps muted">Contact</span>
-    <span class="caps muted hide-sm">
-      Roles in the EU,
-      <br />
-      open to relocation
-    </span>
+    <div class="caps elsewhere hide-sm">
+      <span class="muted">Elsewhere</span>
+      <a href={site.linkedin}>LinkedIn ↗</a>
+      <a href={url(site.cv)}>CV (PDF) ↓</a>
+      <a href={url('/lab')}>Lab ↗</a>
+    </div>
     <a class="statement from-3" href={`mailto:${site.email}`}>
       {site.email} ↗
     </a>
@@ -19,6 +21,14 @@ import { site } from '@/data/site';
 <style>
   .top {
     padding: 24px 0 var(--section);
+  }
+  .elsewhere {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .elsewhere .muted {
+    margin-bottom: 14px;
   }
   @media (max-width: 900px) {
     .hide-sm {

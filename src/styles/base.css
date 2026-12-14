@@ -124,6 +124,30 @@ h3 {
   border-bottom: 1px solid var(--line);
 }
 
+/* ---------- reference table (see docs/DESIGN.md → Table) ----------
+   Header:  <div class="grid caps tbl-head rule hairline">
+   List:    <ul class="tbl"> rows: <li><a|div class="grid caps tbl-row hairline"> … */
+.tbl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tbl-head {
+  padding: 12px 0;
+}
+.tbl-row {
+  padding: 14px 0;
+}
+.tbl-end {
+  text-align: right;
+}
+@media (max-width: 900px) {
+  .tbl-head .hide-sm,
+  .tbl-row .hide-sm {
+    display: none;
+  }
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

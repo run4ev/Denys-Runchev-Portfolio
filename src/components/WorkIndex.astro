@@ -1,36 +1,26 @@
 ---
 /**
- * Work list with List / Grid toggle (yuriystarikov).
+ * Work list.
  */
 import { getCases } from '@/data/content';
 import { url } from '@/lib/url';
-import { Image } from 'astro:assets';
 const cases = await getCases();
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<section class="work page" id="work" data-work data-view="list">
-  <div class="grid caps head rule hairline">
+<section class="work page" id="work">
+  <div class="grid caps tbl-head rule hairline">
     <span>
       Work <span class="muted">({pad(cases.length)})</span>
     </span>
     <span class="muted hide-sm">Details</span>
     <span class="muted hide-sm">Year · Access</span>
-    <span class="toggle">
-      <button type="button" data-set-view="list" aria-pressed="true">
-        List
-      </button>
-      <span class="muted">/</span>
-      <button type="button" data-set-view="grid" aria-pressed="false">
-        Grid
-      </button>
-    </span>
   </div>
 
-  <ol class="list" role="list">
+  <ol class="tbl" role="list">
     {cases.map((c, i) => (
       <li>
-        <a href={url(`/work/${c.id}`)} class="grid caps row hairline">
+        <a href={url(`/work/${c.id}`)} class="grid caps tbl-row hairline">
           <span>
             <span class="muted">{pad(i + 1)}&nbsp;&nbsp;</span>
             {c.data.title}
@@ -39,33 +29,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <span class="muted hide-sm">
             {c.data.year} · {c.data.access === 'public' ? 'Public' : 'Password'}
           </span>
-          <span class="arrow">→</span>
+          <span class="tbl-end">→</span>
         </a>
       </li>
     ))}
   </ol>
-
-  <ul class="grid cards" role="list">
-    {cases.map((c) => (
-      <li>
-        <a href={url(`/work/${c.id}`)} class="card">
-          <span class="caps">{c.data.title}</span>
-          <div class="thumb" style={`background:${c.data.theme.tint}`}>
-            {c.data.cover ? (
-              <Image
-                src={c.data.cover}
-                alt=""
-                widths={[480, 800]}
-                sizes="(max-width:900px) 50vw, 25vw"
-              />
-            ) : (
-              <span class="caps">{c.data.access === 'public' ? 'Public' : 'Password'}</span>
-            )}
-          </div>
-        </a>
-      </li>
-    ))}
-  </ul>
 </section>
 
 <style>
@@ -73,90 +41,4 @@ const pad = (n: number) => String(n).padStart(2, '0');
     padding-bottom: var(--section);
     position: relative;
   }
-  .head {
-    padding: 12px 0;
-  }
-  .toggle {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-  }
-  .toggle button {
-    background: none;
-    border: 0;
-    padding: 0;
-    cursor: pointer;
-    font-size: var(--fs-caps);
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-    opacity: 0.4;
-  }
-  .toggle button[aria-pressed='true'] {
-    opacity: 1;
-  }
-  .list,
-  .cards {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .row {
-    padding: 14px 0;
-  }
-  .arrow {
-    text-align: right;
-  }
-  .cards {
-    display: none;
-    row-gap: 40px;
-    padding-top: 24px;
-  }
-  [data-view='grid'] .cards {
-    display: grid;
-  }
-  [data-view='grid'] .list {
-    display: none;
-  }
-  .card {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .thumb {
-    aspect-ratio: 4 / 5;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: flex-end;
-    padding: 12px;
-    color: var(--ph-ink);
-  }
-  .thumb :global(img) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  @media (max-width: 900px) {
-    .hide-sm {
-      display: none;
-    }
-  }
 </style>
-
-<script>
-  function init() {
-    document.querySelectorAll<HTMLElement>('[data-work]').forEach((root) => {
-      root.querySelectorAll<HTMLButtonElement>('[data-set-view]').forEach((b) => {
-        b.onclick = () => {
-          root.dataset.view = b.dataset.setView;
-          root
-            .querySelectorAll('[data-set-view]')
-            .forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-        };
-      });
-    });
-  }
-  document.addEventListener('astro:page-load', init);
-</script>

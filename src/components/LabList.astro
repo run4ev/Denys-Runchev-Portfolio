@@ -7,43 +7,33 @@ interface Props {
 const items = (await getLab()).slice(0, Astro.props.limit ?? 99);
 ---
 
-<section class="lab page grid rule" id="lab">
-  <span class="caps">
-    Lab <span class="muted">({String(items.length).padStart(2, '0')})</span>
-  </span>
-  <ul class="from-2 caps" role="list">
+<section class="lab page" id="lab">
+  <div class="grid caps tbl-head rule hairline">
+    <span>
+      Lab <span class="muted">({String(items.length).padStart(2, '0')})</span>
+    </span>
+    <span class="muted hide-sm">Kind</span>
+    <span class="muted hide-sm">Reading time</span>
+  </div>
+  <ul class="tbl" role="list">
     {items.map((n) => (
       <li>
-        <a href={url(`/lab/${n.id}`)} class="row hairline">
+        <a href={url(`/lab/${n.id}`)} class="grid caps tbl-row hairline">
           <span>{n.data.title}</span>
-          <span class="muted">{n.data.kind}</span>
-          <span class="muted end">{n.data.readingTime}</span>
+          <span class="muted hide-sm">{n.data.kind}</span>
+          <span class="muted hide-sm">{n.data.readingTime}</span>
+          <span class="tbl-end">→</span>
         </a>
       </li>
     ))}
-    {items.length === 0 && <li class="muted">Notes on AI-native design practice — coming soon.</li>}
+    {items.length === 0 && (
+      <li class="caps muted tbl-row">Notes on AI-native design practice — coming soon.</li>
+    )}
   </ul>
 </section>
+
 <style>
   .lab {
-    padding: 24px 0 var(--section);
-    padding-inline: var(--pad);
-  }
-  ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .row {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: var(--gutter);
-    padding: 10px 0;
-  }
-  li:first-child .row {
-    padding-top: 0;
-  }
-  .end {
-    text-align: right;
+    padding-bottom: var(--section);
   }
 </style>

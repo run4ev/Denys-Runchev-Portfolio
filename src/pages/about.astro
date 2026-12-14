@@ -1,7 +1,7 @@
 ---
 import Base from '@/layouts/Base.astro';
-import { site, experience, clientGroups, education, approach } from '@/data/site';
-import { url } from '@/lib/url';
+import IndexColumns from '@/components/IndexColumns.astro';
+import { site } from '@/data/site';
 ---
 
 <Base title="About">
@@ -17,60 +17,7 @@ import { url } from '@/lib/url';
     </p>
   </section>
 
-  <section class="page grid block rule">
-    <span class="caps">Experience</span>
-    <ul class="from-3 caps rows" role="list">
-      {experience.map((e) => (
-        <li class="row hairline" data-reveal>
-          <span>{e.role}</span>
-          <span class="muted">{e.years}</span>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="page grid block rule">
-    <span class="caps">
-      Clients <span class="muted">(via SoftServe)</span>
-    </span>
-    <ul class="from-3 caps rows" role="list">
-      {clientGroups.map((c) => (
-        <li class="row hairline" data-reveal>
-          <span>{c.names}</span>
-          <span class="muted">{c.sector}</span>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="page grid caps block rule four">
-    <div class="col">
-      <span class="h">Education</span>
-      {education.map((e) => (
-        <>
-          <span>{e.name}</span>
-          <span class="muted sp">{e.year}</span>
-        </>
-      ))}
-    </div>
-    <div class="col">
-      <span class="h">Approach</span>
-      {approach.map((a) => (
-        <span>{a}</span>
-      ))}
-    </div>
-    <div class="col">
-      <span class="h">Languages</span>
-      <span>English</span>
-      <span>Ukrainian</span>
-    </div>
-    <div class="col">
-      <span class="h">Elsewhere</span>
-      <a href={site.linkedin}>LinkedIn ↗</a>
-      <a href={url(site.cv)}>CV (PDF) ↓</a>
-      <a href={url('/lab')}>Lab ↗</a>
-    </div>
-  </section>
+  <IndexColumns />
 </Base>
 
 <style>
@@ -81,39 +28,6 @@ import { url } from '@/lib/url';
     display: flex;
     flex-direction: column;
     gap: 4px;
-  }
-  .block {
-    padding: 24px var(--pad) 96px;
-    row-gap: 16px;
-  }
-  .four {
-    padding-bottom: var(--section);
-    row-gap: 32px;
-  }
-  .rows {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--gutter);
-    padding: 8px 0;
-  }
-  .row:first-child {
-    padding-top: 0;
-  }
-  .col {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .h {
-    margin-bottom: 14px;
-  }
-  .sp {
-    margin-bottom: 10px;
   }
   @media (max-width: 900px) {
     .label {

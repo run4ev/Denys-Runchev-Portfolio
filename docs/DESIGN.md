@@ -53,6 +53,28 @@ system preference). The dot (`ThemeDot.astro`) toggles it. Never hard-code colou
   line, `data-count` numbers count up, `data-pan` tall screenshots pan inside their frame.
 - Easing `expo.out` / `cubic-bezier(0.16,1,0.3,1)`; 0.6–1.1s. Everything off under reduced motion.
 
+## Table (reference list)
+
+The Work list on the home page is the reference for every list of rows on the site: Work and Lab. New lists must reuse it, not invent a variant.
+
+- **Structure:** a section (`.page`, `padding-bottom: var(--section)`) with a header row, then a
+  `<ul class="tbl">` of rows. Both header and rows are `.grid` (4 columns), so cells sit on the
+  page column lines.
+- **Header row:** `grid caps tbl-head rule hairline` — 1px `--rule` line above, `--line` hairline
+  below, 12px vertical padding. Column 1 = list name + muted count `(04)`; other columns = muted
+  column titles.
+- **Data row:** `grid caps tbl-row hairline` — 14px vertical padding, `--line` hairline below. All
+  text is `.caps` (11px uppercase).
+  - Column 1: the name (Work rows prefix a muted two-digit index + two spaces).
+  - Column 2: description / kind (`hide-sm`).
+  - Column 3: muted meta — year, reading time, years, sector (`hide-sm` only when the row is a link).
+  - Column 4: `→` right-aligned (`tbl-end`) when the whole row is a link.
+- **Interaction:** the whole row is one `<a>` (no nested links), no hover effect, no preview;
+  keyboard focus uses the global visible focus ring. Rows that are not links have no arrow.
+  Non-link rows may use `data-reveal`.
+- **≤900px:** grid is 2 columns; `hide-sm` cells disappear.
+- Styles live in `src/styles/base.css` (`.tbl`, `.tbl-head`, `.tbl-row`, `.tbl-end`). Don't re-declare them per component.
+
 ## Header
 
 Sticky. Transparent at the top of the page; once scrolled it gets `--bg` + a `--line` hairline.
@@ -62,7 +84,7 @@ is published as `--header-h`; sticky elements and anchors offset by it (+24px).
 
 ## Components
 
-`Header`, `Footer`, `ThemeDot`, `Clock`, `Media`, `WorkIndex` (List/Grid),
+`Header`, `Footer`, `ThemeDot`, `Clock`, `Media`, `WorkIndex` (reference table), `IndexColumns` (CV / who I worked with / capabilities / availability — home and About),
 `LabList`, case: `Section`, `Steps`, `Stats`, `MediaPair`, `Bleed` (wide / full-bleed / end = content column to the right page edge, optional
 tint or accent band), `Filmstrip`, `Bars`, `Focus`, `Pull`, `Rows`, `Split` (media + one-column
 side; `flush` keeps media in the content column, `reverse` puts text first, `align`, `drop` starts the text partway down the media),

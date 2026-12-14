@@ -1,0 +1,68 @@
+---
+import { clients, experience, capabilities } from '@/data/site';
+---
+
+<section class="page grid index rule caps" id="index">
+  <div class="col cv" data-reveal>
+    <span class="muted h">CV</span>
+    {experience.map((e) => (
+      <>
+        <span class="muted">{e.from}</span>
+        <span>{e.short}</span>
+      </>
+    ))}
+    <span class="muted">2012</span>
+    <span>MSc Computer Systems</span>
+  </div>
+  <div class="col" data-reveal>
+    <span class="muted h">Who I worked with</span>
+    {clients.map((c) => (
+      <span>{c}</span>
+    ))}
+  </div>
+  <div class="col" data-reveal>
+    <span class="muted h">Capabilities</span>
+    {capabilities.map((c, i) => (
+      <>
+        <span class={i ? 'gap' : ''}>{c.name}</span>
+        {c.items.map((x) => (
+          <span class="muted">↳ {x}</span>
+        ))}
+      </>
+    ))}
+  </div>
+  <div class="col" data-reveal>
+    <span class="muted h">Availability</span>
+    <span>Roles in the EU,</span>
+    <span>open to relocation</span>
+    <span class="muted h gap">Certified</span>
+    <span>NN/g UX</span>
+  </div>
+</section>
+
+<style>
+  .index {
+    padding: 24px var(--pad) var(--section);
+    row-gap: 40px;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .cv {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    row-gap: 2px;
+    align-content: start;
+  }
+  .cv .h {
+    grid-column: 1 / -1;
+  }
+  .h {
+    margin-bottom: 14px;
+  }
+  .gap {
+    margin-top: 10px;
+  }
+</style>
