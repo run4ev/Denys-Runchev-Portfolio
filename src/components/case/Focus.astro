@@ -1,0 +1,62 @@
+---
+/**
+ * A list of short statements read one at a time: each lights up as it crosses the reading
+ * line (motion.ts `data-focus`). Use for JTBD, principles, quotes. Static under reduced motion.
+ */
+interface Props {
+  items: string[];
+  label?: string;
+}
+const { items, label } = Astro.props;
+---
+
+<div class="focus">
+  {label && <span class="caps muted">{label}</span>}
+  <ol data-focus>
+    {items.map((t, i) => (
+      <li>
+        <span class="caps muted n">{String(i + 1).padStart(2, '0')}</span>
+        <p class="statement">{t}</p>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .focus {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(40px, 6vw, 72px);
+  }
+  li {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 8px;
+    align-items: baseline;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+    transition: opacity 0.6s var(--ease-out);
+  }
+  .statement {
+    max-width: 30ch;
+  }
+  :global(html.js) li {
+    opacity: 0.22;
+  }
+  :global(html.js) li.is-on {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.js) li {
+      opacity: 1;
+    }
+  }
+</style>

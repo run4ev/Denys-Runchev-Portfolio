@@ -20,11 +20,34 @@ const cases = defineCollection({
       team: z.string(),
       scope: z.string(),
       result: z.string(),
+      // project overview block at the top of the case (all optional; empty rows are hidden)
+      domain: z.string().optional(), // "HR tech · hiring marketplace"
+      market: z.string().optional(), // region / market
+      users: z.string().optional(), // who the product serves
+      platforms: z.string().optional(),
+      deliverables: z.array(z.string()).default([]), // "What was done" list
       tags: z.array(z.string()).default([]),
       access: z.enum(['public', 'password']).default('public'),
       draft: z.boolean().default(false),
       cover: image().optional(),
-      heroVideo: z.string().optional(), // path under /public/media or CDN URL
+      heroVideo: z.string().optional(), // path under /public/media or CDN URL; wins over reel
+      // hero slideshow previewing the case (3–8 slides); falls back to cover
+      reel: z.array(z.object({ src: image(), label: z.string() })).optional(),
+      // large auto-advancing hero stage (16:9 slides); switches the hero to the stage layout:
+      // intro beside the title, stage, then the project overview inside the band
+      stage: z.array(z.object({ src: image(), label: z.string() })).optional(),
+      // split hero (wins over stage): title + intro in column 1, one image from column 2 to the
+      // right page edge running under the header; project overview below on the page background.
+      // video (path under /public/media, with a poster) wins over src; with neither the slot
+      // shows a placeholder labelled with alt.
+      heroImage: z
+        .object({
+          src: image().optional(),
+          video: z.string().optional(),
+          poster: z.string().optional(),
+          alt: z.string(),
+        })
+        .optional(),
       theme: z.object({
         accent: z.string(), // brand accent, used for dots, rules, hero
         heroInk: z.string().default('#111111'), // text colour on the hero/accent
@@ -32,6 +55,8 @@ const cases = defineCollection({
       }),
       credits: z.array(z.object({ role: z.string(), name: z.string() })).default([]),
       next: z.string().optional(), // id of the next case
+      // alternative version of another case (its id): own URL, not listed, shares its nav slot
+      variantOf: z.string().optional(),
     }),
 });
 

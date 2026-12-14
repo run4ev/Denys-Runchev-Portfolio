@@ -9,7 +9,9 @@ const { items } = Astro.props;
   {items.map((s) => (
     <div>
       <dt class="caps muted">{s.label}</dt>
-      <dd class="statement">{s.value}</dd>
+      <dd class="statement" data-count>
+        {s.value}
+      </dd>
     </div>
   ))}
 </dl>

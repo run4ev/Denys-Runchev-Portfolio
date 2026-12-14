@@ -1,0 +1,49 @@
+---
+/**
+ * Overlapping media laid out across all 4 columns (brand in use, mockup sets). Each item is
+ * placed by x / y / w in % of the collage box, whose proportions come from `ratio`; later items
+ * sit on top. Put <Media> (or text) in the slots item0, item1, … ≤900px: a plain stack, each
+ * item at `m` % width (default 100). Must be a direct child of the content column or a <Section>.
+ */
+interface Props {
+  ratio: string; // box proportions, e.g. "1484 / 1344"
+  items: { x: number; y: number; w: number; m?: number }[];
+}
+const { ratio, items } = Astro.props;
+---
+
+<div class="collage" style={`aspect-ratio:${ratio}`} data-bleed>
+  {items.map((it, i) => (
+    <div class="item" style={`left:${it.x}%;top:${it.y}%;--w:${it.w}%;--m:${it.m ?? 100}%`}>
+      <slot name={`item${i}`} />
+    </div>
+  ))}
+</div>
+
+<style>
+  .collage {
+    --col: calc((100% - 2 * var(--gutter)) / 3);
+    position: relative;
+    margin-inline-start: calc(-1 * (var(--col) + var(--gutter)));
+  }
+  .item {
+    position: absolute;
+    width: var(--w);
+  }
+  .item > :global(p) {
+    margin: 0;
+  }
+  @media (max-width: 900px) {
+    .collage {
+      aspect-ratio: auto !important;
+      margin-inline-start: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .item {
+      position: static;
+      width: var(--m);
+    }
+  }
+</style>

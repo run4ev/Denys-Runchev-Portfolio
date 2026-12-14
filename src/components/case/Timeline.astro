@@ -1,0 +1,101 @@
+---
+/**
+ * Project timeline: columns on left hairlines. Each column has a label ("01  [~3 weeks]") and one
+ * or more groups (small phase label + activity pills). `gap` = space between the label and groups,
+ * `offset` pushes a group down (the step-down), `minHeight` reserves a group's height.
+ * `height` = minimum column height. ≤900px: stacked, no offsets.
+ */
+interface Group {
+  name: string;
+  items: string[];
+  offset?: number; // px above the phase label
+  minHeight?: number; // px, includes offset
+}
+interface Props {
+  columns: { label: string; gap?: number; groups: Group[] }[];
+  height?: number;
+  title?: string;
+}
+const { columns, height = 0, title = 'Project timeline' } = Astro.props;
+---
+
+<figure class="timeline" aria-label={title} data-reveal>
+  <ol class="cols" style={`--n:${columns.length};--h:${height}px`}>
+    {columns.map((c) => (
+      <li class="col" style={`--gap:${c.gap ?? 40}px`}>
+        <span class="caps muted">{c.label}</span>
+        {c.groups.map((g) => (
+          <div class="group" style={`--offset:${g.offset ?? 0}px;--min:${g.minHeight ?? 0}px`}>
+            <h3 class="caps muted name">{g.name}</h3>
+            <ul class="items caps">
+              {g.items.map((it) => (
+                <li>{it}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </li>
+    ))}
+  </ol>
+</figure>
+
+<style>
+  .timeline {
+    margin: 0;
+  }
+  .cols {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    min-height: var(--h);
+    padding-inline: 16px;
+    border-left: 1px solid var(--line);
+  }
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: var(--offset);
+    min-height: var(--min);
+  }
+  .name {
+    margin: 0;
+    font-weight: 400;
+  }
+  .items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+  }
+  .items li {
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: var(--ph-2);
+  }
+  @media (max-width: 900px) {
+    .cols {
+      grid-template-columns: 1fr;
+      row-gap: 40px;
+    }
+    .col {
+      min-height: 0;
+      gap: 24px;
+    }
+    .group {
+      padding-top: 0;
+      min-height: 0;
+    }
+  }
+</style>

@@ -1,0 +1,96 @@
+---
+/**
+ * Project overview: role / year / team / outcome, context (domain, market, users, platforms),
+ * and "What was done". Three columns on the content grid. Top of the case content, or inside
+ * the hero band (cols 2–4) when the case has a `stage`.
+ */
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  data: CollectionEntry<'cases'>['data'];
+}
+const { data: d } = Astro.props;
+const project = [
+  ['Role', d.role],
+  ['Year', d.duration ? `${d.year} · ${d.duration}` : d.year],
+  ['Team', d.team],
+  ['Outcome', d.result],
+];
+const context = [
+  ['Domain', d.domain],
+  ['Market', d.market],
+  ['Users', d.users],
+  ['Platforms', d.platforms],
+].filter(([, v]) => v);
+const done = d.deliverables.length ? d.deliverables : d.scope.split(/\s*→\s*/);
+---
+
+<section class="overview caps" aria-label="Project overview" data-split-scope>
+  <dl class="facts">
+    {project.map(([k, v]) => (
+      <>
+        <dt class="muted">{k}</dt>
+        <dd>{v}</dd>
+      </>
+    ))}
+  </dl>
+  {context.length > 0 && (
+    <dl class="facts">
+      {context.map(([k, v]) => (
+        <>
+          <dt class="muted">{k}</dt>
+          <dd>{v}</dd>
+        </>
+      ))}
+    </dl>
+  )}
+  <div class="done">
+    <span class="muted">What was done</span>
+    <ul>
+      {done.map((x) => (
+        <li>{x}</li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px var(--gutter);
+    align-items: start;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    row-gap: 4px;
+    margin: 0;
+  }
+  .facts dd {
+    margin: 0;
+  }
+  .done {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .done ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  @media (max-width: 900px) {
+    .overview {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .overview {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

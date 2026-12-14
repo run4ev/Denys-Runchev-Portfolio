@@ -21,6 +21,7 @@ node_modules/
 
 # raw design sources (keep exports only — see docs/PERFORMANCE.md)
 design-sources/
+.figma-ref/
 *.psd
 *.fig
 *.mov

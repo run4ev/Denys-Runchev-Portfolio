@@ -1,20 +1,25 @@
 ---
 import { render } from 'astro:content';
 import CaseLayout from '@/layouts/CaseLayout.astro';
-import { getCases } from '@/data/content';
+import { getCases, getVariants } from '@/data/content';
 import { site } from '@/data/site';
 
 export async function getStaticPaths() {
   const cases = await getCases();
-  return cases.map((entry, i) => ({
+  const nav = (entry: (typeof cases)[number], i: number) => ({
+    index: i + 1,
+    total: cases.length,
+    next: cases.find((c) => c.id === entry.data.next) ?? cases[(i + 1) % cases.length],
+  });
+  const listed = cases.map((entry, i) => ({
     params: { slug: entry.id },
-    props: {
-      entry,
-      index: i + 1,
-      total: cases.length,
-      next: cases.find((c) => c.id === entry.data.next) ?? cases[(i + 1) % cases.length],
-    },
+    props: { entry, ...nav(entry, i) },
   }));
+  const variants = (await getVariants()).flatMap((entry) => {
+    const i = cases.findIndex((c) => c.id === entry.data.variantOf);
+    return i < 0 ? [] : [{ params: { slug: entry.id }, props: { entry, ...nav(cases[i], i) } }];
+  });
+  return [...listed, ...variants];
 }
 
 const { entry, index, total, next } = Astro.props;

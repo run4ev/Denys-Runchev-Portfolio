@@ -1,9 +1,9 @@
 ---
 /**
- * Work list with List / Grid toggle (yuriystarikov) and a cursor-following
- * preview in list mode (brandonyasin-style).
+ * Work list with List / Grid toggle (yuriystarikov).
  */
 import { getCases } from '@/data/content';
+import { url } from '@/lib/url';
 import { Image } from 'astro:assets';
 const cases = await getCases();
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -30,7 +30,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <ol class="list" role="list">
     {cases.map((c, i) => (
       <li>
-        <a href={`/work/${c.id}`} class="grid caps row hairline" data-preview={c.id}>
+        <a href={url(`/work/${c.id}`)} class="grid caps row hairline">
           <span>
             <span class="muted">{pad(i + 1)}&nbsp;&nbsp;</span>
             {c.data.title}
@@ -48,7 +48,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <ul class="grid cards" role="list">
     {cases.map((c) => (
       <li>
-        <a href={`/work/${c.id}`} class="card">
+        <a href={url(`/work/${c.id}`)} class="card">
           <span class="caps">{c.data.title}</span>
           <div class="thumb" style={`background:${c.data.theme.tint}`}>
             {c.data.cover ? (
@@ -66,14 +66,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </li>
     ))}
   </ul>
-
-  <div class="cursor" aria-hidden="true">
-    {cases.map((c) => (
-      <div class="pv" data-pv={c.id} style={`background:${c.data.theme.tint}`}>
-        {c.data.cover && <Image src={c.data.cover} alt="" width={360} />}
-      </div>
-    ))}
-  </div>
 </section>
 
 <style>
@@ -146,50 +138,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
     height: 100%;
     object-fit: cover;
   }
-  .cursor {
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 280px;
-    aspect-ratio: 4 / 3;
-    pointer-events: none;
-    z-index: 20;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.9);
-    transition:
-      opacity 0.3s ease,
-      transform 0.5s var(--ease-out);
-  }
-  .cursor.on {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  .pv {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    overflow: hidden;
-  }
-  .pv.on {
-    opacity: 1;
-  }
-  .pv :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
   @media (max-width: 900px) {
     .hide-sm {
-      display: none;
-    }
-    .cursor {
       display: none;
     }
   }
 </style>
 
 <script>
-  import { gsap } from 'gsap';
   function init() {
     document.querySelectorAll<HTMLElement>('[data-work]').forEach((root) => {
       root.querySelectorAll<HTMLButtonElement>('[data-set-view]').forEach((b) => {
@@ -199,23 +155,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
             .querySelectorAll('[data-set-view]')
             .forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
         };
-      });
-      const cursor = root.querySelector<HTMLElement>('.cursor');
-      if (!cursor || matchMedia('(hover: none)').matches) return;
-      const x = gsap.quickTo(cursor, 'x', { duration: 0.5, ease: 'power3' });
-      const y = gsap.quickTo(cursor, 'y', { duration: 0.5, ease: 'power3' });
-      root.addEventListener('pointermove', (e) => {
-        x(e.clientX + 160);
-        y(e.clientY);
-      });
-      root.querySelectorAll<HTMLElement>('[data-preview]').forEach((row) => {
-        row.addEventListener('pointerenter', () => {
-          cursor.classList.add('on');
-          cursor
-            .querySelectorAll<HTMLElement>('.pv')
-            .forEach((p) => p.classList.toggle('on', p.dataset.pv === row.dataset.preview));
-        });
-        row.addEventListener('pointerleave', () => cursor.classList.remove('on'));
       });
     });
   }

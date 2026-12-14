@@ -1,0 +1,420 @@
+---
+title: interstack
+order: 1
+summary: Hiring platform — brand to product
+intro: A dual-sided hiring platform for IT talents and recruiters, taken from research and positioning to brand and a cross-platform product in three months.
+year: '2021'
+duration: ~3 months
+role: Design lead, strategy
+team: 2 designers
+scope: Research → brand → product
+result: Brand + product for 2 roles
+domain: HR tech · hiring marketplace
+market: Ukraine · IT hiring
+users: IT talents · recruiters
+platforms: Desktop · mobile · marketing site
+deliverables:
+  - User & market research
+  - Competitor benchmark
+  - Positioning & brand strategy
+  - Visual identity
+  - Brand guidelines
+  - UX/UI for two roles
+  - Marketing website
+tags: [Strategy, Research, Brand direction, UX/UI]
+access: public
+cover: ../../assets/cases/interstack/cover.jpg
+reel:
+  - { src: ../../assets/cases/interstack/research-map.jpg, label: Positioning map }
+  - { src: ../../assets/cases/interstack/mood-web.jpg, label: Moodboard }
+  - { src: ../../assets/cases/interstack/role-talent.jpg, label: Talent workspace }
+  - { src: ../../assets/cases/interstack/brand-type.jpg, label: Typography }
+  - { src: ../../assets/cases/interstack/brand-pattern.jpg, label: Pattern }
+  - { src: ../../assets/cases/interstack/role-recruiter.jpg, label: Recruiter workspace }
+  - { src: ../../assets/cases/interstack/brand-photo-1.jpg, label: Photography }
+  - { src: ../../assets/cases/interstack/research-logo-colors.jpg, label: Colour research }
+  - { src: ../../assets/cases/interstack/brand-stationery-1.jpg, label: Stationery }
+  - { src: ../../assets/cases/interstack/brand-colors.jpg, label: Palette }
+heroImage:
+  video: /media/interstack-hero.mp4
+  poster: /media/interstack-hero.jpg
+  alt: Interstack showcase — the marketing site on a tablet and the talent dashboard on a laptop
+theme:
+  accent: '#61BB73'
+  heroInk: '#0B2410'
+  tint: '#E3EEE5'
+credits:
+  - { role: Design lead & strategy, name: Denys Runchev }
+  - { role: Brand identity, name: '[Brand designer]' }
+  - { role: Client, name: Interstack }
+next: ai-copilot
+---
+
+import Media from '@/components/Media.astro';
+import Section from '@/components/case/Section.astro';
+import SubSection from '@/components/case/SubSection.astro';
+import Split from '@/components/case/Split.astro';
+import Steps from '@/components/case/Steps.astro';
+import Stats from '@/components/case/Stats.astro';
+import Rows from '@/components/case/Rows.astro';
+import Bleed from '@/components/case/Bleed.astro';
+import Collage from '@/components/case/Collage.astro';
+import Strip from '@/components/case/Strip.astro';
+import Timeline from '@/components/case/Timeline.astro';
+import Sitemap from '@/components/case/Sitemap.astro';
+import { research, strategy } from '@/data/interstack-decks';
+import { sitemap } from '@/data/interstack-sitemap';
+import monitorTalent from '@/assets/cases/interstack/mockups/monitor-talent.png';
+import phonesProfile from '@/assets/cases/interstack/mockups/phones-profile.png';
+import bannerProfile from '@/assets/cases/interstack/mockups/banner-profile.png';
+import laptopDashboard from '@/assets/cases/interstack/mockups/laptop-dashboard.png';
+import phonesRoles from '@/assets/cases/interstack/mockups/phones-roles.png';
+import brandSocial1 from '@/assets/cases/interstack/mockups/brand-social-1.png';
+import brandSocial2 from '@/assets/cases/interstack/mockups/brand-social-2.png';
+import ScreenRow from '@/components/case/ScreenRow.astro';
+import screenSignUp from '@/assets/cases/interstack/screens/sign-up.png';
+import screenGetStarted from '@/assets/cases/interstack/screens/get-started.png';
+import screenTalentProfile from '@/assets/cases/interstack/screens/talent-profile.png';
+import screenJobSearch from '@/assets/cases/interstack/screens/job-search.png';
+import screenJobDetails from '@/assets/cases/interstack/screens/job-details.png';
+
+<Section
+  id="overview"
+  n="01"
+  label="Overview"
+  thesis="Not another job board — an end-to-end, dual-sided hiring product."
+  rule={false}
+  indent
+>
+  <Fragment slot="body">
+    <p>
+      Interstack connects IT professionals looking for their next role with the recruiters looking
+      for them. It shares DNA with professional networks like LinkedIn, but puts the hiring journey
+      itself first: fewer steps, clearer pages, and a talent-oriented experience.
+    </p>
+    <p>
+      We took it from a blank page to a full product: market research, positioning, brand identity,
+      and the interfaces for two connected ecosystems — talents and recruiters — on desktop, mobile
+      and a marketing site.
+    </p>
+  </Fragment>
+  <Collage ratio="1484 / 627" items={[{ x: 14.15, y: 0, w: 73.38 }]}>
+    <Media
+      slot="item0"
+      src={monitorTalent}
+      ratio="2178 / 1254"
+      tint="transparent"
+      alt="Talent dashboard on a desktop monitor: profile card, profile views, recent job searches and design roles picked for the user"
+    />
+  </Collage>
+  <p class="thesis">Three months, four phases — each one feeding the next.</p>
+  <Timeline
+    title="Interstack project timeline"
+    height={497}
+    columns={[
+      {
+        label: '01  [~3 weeks]',
+        gap: 58,
+        groups: [
+          {
+            name: 'Research',
+            items: [
+              'Kick-off & goals',
+              'Business research',
+              'Marketing research',
+              'User questionnaires',
+              'Functional benchmark',
+              'Personas',
+              'Stakeholder interviews',
+            ],
+          },
+        ],
+      },
+      {
+        label: '02  [~2 weeks]',
+        gap: 58,
+        groups: [
+          {
+            name: 'Product Strategy',
+            offset: 50,
+            minHeight: 186,
+            items: [
+              'Archetype',
+              'Brand model',
+              'Jobs to be done',
+              'Market & brand problems',
+              'Tone of voice',
+              'Positioning',
+            ],
+          },
+          {
+            name: 'Brand identity',
+            minHeight: 266,
+            items: [
+              'Pattern',
+              'Stationery',
+              'Typography',
+              'Moodboards',
+              'Colour',
+              'Guidelines',
+              'Photography',
+              'Logo & symbols',
+            ],
+          },
+        ],
+      },
+      {
+        label: '04  [~5 weeks]',
+        groups: [
+          {
+            name: 'Product design',
+            offset: 80,
+            minHeight: 376,
+            items: [
+              'User flows',
+              'Role switching',
+              'Talent workspace',
+              'Marketing website',
+              'Recruiter workspace',
+              'Information architecture',
+              'Onboarding',
+              'Mobile app',
+              'Hand-off',
+            ],
+          },
+        ],
+      },
+    ]}
+  />
+  <Collage
+    ratio="1484 / 678"
+    items={[
+      { x: 30.03, y: 0, w: 54.37 },
+      { x: 76.1, y: 31.55, w: 18.74 },
+      { x: 76.08, y: 62.39, w: 10.48, m: 40 },
+    ]}
+  >
+    <Media
+      slot="item0"
+      src={phonesProfile}
+      ratio="1614 / 1306"
+      tint="transparent"
+      alt="Two phones with the talent profile in the mobile app: summary and skills, and a designer profile with salary and experience"
+    />
+    <p slot="item1" class="thesis">
+      A dual-sided hiring platform for IT talents and recruiters, taken from research and
+      positioning to brand and a cross-platform product in three months.
+    </p>
+    <Media
+      slot="item2"
+      src={bannerProfile}
+      ratio="312 / 298"
+      tint="transparent"
+      sizes="160px"
+      alt="Complete your profile banner with a 17% progress bar and a Finish button"
+    />
+  </Collage>
+</Section>
+
+<Section
+  id="research"
+  n="02"
+  label="Research"
+  thesis="Questionnaires with job seekers gave us their pains and expectations; stakeholder interviews clarified the business goals. Then we benchmarked competitors’ products feature by feature and studied how they market themselves — taglines, tone, pricing, traffic."
+  rule={false}
+>
+  <Split flush drop={0.6957} dropPx={200}>
+    <Strip slot="media" slides={research} title="Research outcomes" slant rows={4} ratio="671 / 934" />
+    <Rows
+      stack
+      items={[
+        {
+          label: 'Users',
+          value:
+            'Questionnaires on where people look for work, which filters they use, what they like and dislike, what competitors bring to mind and which colours they expect. Distilled into two personas — a talent and a recruiter.',
+        },
+        {
+          label: 'Market',
+          value:
+            'Logos, taglines, tone of voice and advertising of national and international players, substitutes and new entrants — ending in a positioning map, a logo-colour wheel and a list of stop words.',
+        },
+        {
+          label: 'Business',
+          value: 'SWOT, unique selling points, business models and traffic of the competitors.',
+        },
+        {
+          label: 'Function',
+          value:
+            '12 sites, 213 pages and 70 features, each rated from 0 to 5 — to see which patterns are table stakes and which set a product apart.',
+        },
+      ]}
+    />
+  </Split>
+</Section>
+
+<Section
+  id="brand-strategy"
+  n="03"
+  label="Brand strategy"
+  thesis="Service, simplicity, convenience — a helper that is just doing its job."
+  rule={false}
+>
+  <Fragment slot="body">
+    <p>
+      The research turned into a strategy: the market and brand problems to solve, why people use
+      job platforms at all, and the jobs they hire one to do. From there we set the positioning, the
+      archetype — mostly naive, partly inventor — the tone of voice and the brand model.
+    </p>
+  </Fragment>
+  <Steps
+    items={[
+      'Goals',
+      'Market & brand problems',
+      'Jobs to be done',
+      'Positioning',
+      'Archetype',
+      'Tone of voice',
+      'Brand model',
+    ]}
+  />
+  <Strip slides={strategy} title="Brand strategy" rows={2} showCaption={false} />
+</Section>
+
+<Section
+  id="product"
+  n="04"
+  label="Product design"
+  extraTop={100}
+  rule={false}
+>
+  <Sitemap
+    data={sitemap}
+    label="Talent app sitemap: landing page, log in or sign up and onboarding lead to Stack Careers, which branches into Home, Jobs, Messenger, Bookmarks, Notifications and User settings"
+    statement="Mapping the complete journey — from landing and onboarding to jobs, messaging and hiring."
+    caption="Talent app sitemap with scope per screen. Dots show the release: green ships in MVP, blue after MVP, grey is still to be decided. Notes carry the content and rules of each screen."
+  />
+  <Bleed size="end">
+    <Media
+      src={laptopDashboard}
+      ratio="2262 / 2000"
+      tint="transparent"
+      sizes="(max-width: 900px) 100vw, 75vw"
+      alt="Interstack dashboard on an angled laptop: sidebar navigation, profile card, job searches and recommended roles"
+    />
+  </Bleed>
+  <Split reverse align="center">
+    <Media
+      slot="media"
+      src={phonesRoles}
+      ratio="1569 / 1369"
+      tint="transparent"
+      alt="Two phones with the talent profile: the personal profile and a UX Designer role profile with salary, experience and work preferences"
+    />
+    <SubSection n="04.1" label="Roles" thesis="Two ecosystems, one account.">
+      <p>
+        Talents and recruiters need opposite things from the same marketplace, so they get two
+        purpose-built workspaces. But one person can be both: from the profile menu, a talent can
+        switch to solo recruiting or create a company — no second account, no second login.
+      </p>
+    </SubSection>
+  </Split>
+  <Rows
+    cols={2}
+    items={[
+      { label: 'Brand', value: 'Strategy, positioning, identity, guidelines' },
+      { label: 'Talent', value: 'Onboarding, dashboard, search, applications, profile, messaging' },
+      { label: 'Recruiter', value: 'Workspace, talent search, applicants, jobs, company profile' },
+      { label: 'Platforms', value: 'Responsive web, mobile app, marketing landing' },
+    ]}
+  />
+  <Stats
+    items={[
+      { value: '6', label: 'Competitors benchmarked' },
+      { value: '4', label: 'Jobs to be done' },
+      { value: '2', label: 'Role workspaces' },
+      { value: '~3 mo', label: 'End to end' },
+    ]}
+  />
+  <ScreenRow
+    items={[
+      {
+        label: 'Sign up',
+        src: screenSignUp,
+        alt: 'Create an account: name, email and password, with Google and GitHub sign-in',
+      },
+      {
+        label: 'Get started',
+        src: screenGetStarted,
+        alt: 'Find your next role: onboarding cards, starting with Build a talent profile',
+      },
+      {
+        label: 'Talent profile',
+        src: screenTalentProfile,
+        alt: 'UX Designer role profile: location, monthly target, experience, work preferences and summary',
+      },
+      {
+        label: 'Job search',
+        src: screenJobSearch,
+        alt: 'Jobs: search by title or skill and location, filters, and job cards with salary and tags',
+      },
+      {
+        label: 'Job details',
+        src: screenJobDetails,
+        alt: 'Job details: role and company, required skills, about the job, monthly pay and Apply button',
+      },
+    ]}
+  />
+</Section>
+
+<Section
+  id="brand-in-use"
+  n="05"
+  label="Brand in use"
+  thesis="A consistent visual voice across every post"
+  thesisMax="22ch"
+  rule={false}
+>
+  <Collage
+    ratio="1484 / 904"
+    items={[
+      { x: 0.2, y: 0, w: 41.93 },
+      { x: 50.83, y: 22.96, w: 49.02 },
+      { x: 50.83, y: 8, w: 24, m: 80 },
+    ]}
+  >
+    <p slot="item2" class="thesis" style="max-width: 18ch">
+      {'We created a flexible social media system that communicates the product values through clear messaging and a recognizable language'}
+    </p>
+    <Media
+      slot="item0"
+      src={brandSocial1}
+      ratio="1245 / 1809"
+      tint="transparent"
+      alt="Brand in use: a roll-up banner “Your next role is one stack away”, an Instagram story “Bring your best friend to work” and the app icon on a phone"
+    />
+    <Media
+      slot="item1"
+      src={brandSocial2}
+      ratio="1456 / 1393"
+      tint="transparent"
+      alt="Brand in use: an Instagram story “New job vacancies all over the US” and a poster “Good jobs for good humans”"
+    />
+  </Collage>
+</Section>
+
+<Section
+  id="result"
+  n="06"
+  label="Result"
+  thesis="One brand and two connected products, from blank page to hand-off in about three months."
+  rule={false}
+>
+  <Fragment slot="body">
+    <p>
+      We delivered the brand strategy and identity, brand guidelines, a marketing website, and the
+      desktop and mobile product for both talents and recruiters — covering the key stages of the
+      hiring lifecycle, from onboarding to messaging and job management.
+    </p>
+    <p>[Post-launch result — add adoption or business numbers if available.]</p>
+  </Fragment>
+</Section>

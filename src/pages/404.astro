@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import { url } from '@/lib/url';
 ---
 
 <Base title="Not found" footer={false}>
@@ -7,7 +8,7 @@ import Base from '@/layouts/Base.astro';
     <span class="caps muted">(404)</span>
     <div class="from-3">
       <p class="statement">
-        This page doesn't exist. <a href="/">Back to index →</a>
+        This page doesn't exist. <a href={url('/')}>Back to index →</a>
       </p>
     </div>
   </section>

@@ -1,0 +1,106 @@
+---
+/**
+ * Full-screen viewer for a strip (HeroReel, Strip). Lives inside the [data-strip] root;
+ * src/scripts/strip.ts fills it from the clicked frame's data-full / data-w / data-h / data-label.
+ */
+interface Props {
+  title: string;
+  total: number;
+  first?: string;
+}
+const { title, total, first = '' } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<dialog class="lightbox" data-lightbox data-lenis-prevent aria-label={`${title} preview`}>
+  <div class="lb-bar caps">
+    <span>
+      <span data-lb-count>01 / {pad(total)}</span>
+      <span class="lb-muted" data-lb-label>
+        {first}
+      </span>
+    </span>
+    <button type="button" class="lb-btn" data-lb-close>
+      Close
+    </button>
+  </div>
+  <div class="lb-stage" data-lb-stage>
+    <img data-lb-img alt="" />
+  </div>
+  <div class="lb-bar caps">
+    <button type="button" class="lb-btn" data-lb-prev>
+      ← Prev
+    </button>
+    <button type="button" class="lb-btn" data-lb-next>
+      Next →
+    </button>
+  </div>
+</dialog>
+
+<style>
+  .lightbox {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: var(--pad);
+    border: 0;
+    background: var(--case-ink);
+    color: var(--case-tint);
+    flex-direction: column;
+    gap: 16px;
+  }
+  .lightbox[open] {
+    display: flex;
+    animation: lb-in 0.5s var(--ease-out);
+  }
+  .lightbox::backdrop {
+    background: transparent;
+  }
+  @keyframes lb-in {
+    from {
+      opacity: 0;
+    }
+  }
+  .lb-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--gutter);
+  }
+  .lb-muted {
+    margin-left: 12px;
+    opacity: 0.6;
+  }
+  .lb-btn {
+    background: none;
+    border: 0;
+    padding: 8px 0;
+    color: inherit;
+    cursor: pointer;
+  }
+  .lb-btn:hover {
+    opacity: 0.7;
+  }
+  .lb-stage {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    place-items: center;
+    cursor: zoom-out;
+  }
+  .lb-stage img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100dvh - 2 * var(--pad) - 120px);
+    width: auto;
+    height: auto;
+    cursor: default;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lightbox[open] {
+      animation: none;
+    }
+  }
+</style>

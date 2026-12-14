@@ -1,6 +1,7 @@
 ---
 import Base from '@/layouts/Base.astro';
 import { site, experience, clientGroups, education, approach } from '@/data/site';
+import { url } from '@/lib/url';
 ---
 
 <Base title="About">
@@ -66,8 +67,8 @@ import { site, experience, clientGroups, education, approach } from '@/data/site
     <div class="col">
       <span class="h">Elsewhere</span>
       <a href={site.linkedin}>LinkedIn ↗</a>
-      <a href={site.cv}>CV (PDF) ↓</a>
-      <a href="/lab">Lab ↗</a>
+      <a href={url(site.cv)}>CV (PDF) ↓</a>
+      <a href={url('/lab')}>Lab ↗</a>
     </div>
   </section>
 </Base>

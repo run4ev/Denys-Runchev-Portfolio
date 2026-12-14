@@ -1,20 +1,24 @@
 ---
 import { site, nav } from '@/data/site';
+import { url } from '@/lib/url';
 import Clock from './Clock.astro';
 import ThemeDot from './ThemeDot.astro';
-const path = Astro.url.pathname;
-const active = (href: string) => path === href || path.startsWith(href + '/');
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const active = (href: string) => {
+  const target = url(href).replace(/\/$/, '') || '/';
+  return path === target || path.startsWith(`${target}/`);
+};
 ---
 
 <header class="header page grid caps">
-  <a href="/" class="cell">
+  <a href={url('/')} class="cell">
     {site.name}
     <br />
-    {site.title}
+    {site.headerTitle}
   </a>
   <nav class="cell stack" aria-label="Main">
     {nav.map((l) => (
-      <a href={l.href} aria-current={active(l.href) ? 'page' : undefined}>
+      <a href={url(l.href)} aria-current={active(l.href) ? 'page' : undefined}>
         {l.label}
       </a>
     ))}
@@ -34,11 +38,36 @@ const active = (href: string) => path === href || path.startsWith(href + '/');
 </header>
 
 <style>
+  /*
+   * Sticky; gets a solid background once the page scrolls (is-stuck). Case pages keep it on the
+   * case colour while it is over the hero (see CaseLayout). On small screens it slides away while
+   * scrolling down and returns on scroll up (is-hidden). Height is published as --header-h.
+   */
   .header {
     padding-block: 20px;
     align-items: start;
-    position: relative;
-    z-index: 10;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    transition:
+      background-color 0.4s var(--ease-out),
+      color 0.4s var(--ease-out),
+      box-shadow 0.4s var(--ease-out),
+      transform 0.5s var(--ease-out);
+  }
+  .header:global(.is-stuck) {
+    background: var(--bg);
+    box-shadow: 0 1px 0 var(--line);
+  }
+  @media (max-width: 900px) {
+    .header:global(.is-hidden) {
+      transform: translateY(-100%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .header {
+      transition: none;
+    }
   }
   .stack {
     display: flex;
@@ -63,3 +92,29 @@ const active = (href: string) => path === href || path.startsWith(href + '/');
     }
   }
 </style>
+
+<script>
+  let lastY = 0;
+
+  function update() {
+    const header = document.querySelector<HTMLElement>('.header');
+    if (!header) return;
+    const y = Math.max(0, scrollY);
+    const h = header.offsetHeight;
+    const hero = document.querySelector<HTMLElement>('[data-case-hero]');
+    header.classList.toggle('is-stuck', y > 4);
+    header.classList.toggle('is-past-hero', !hero || hero.getBoundingClientRect().bottom <= h);
+    if (Math.abs(y - lastY) > 6) {
+      header.classList.toggle('is-hidden', y > lastY && y > h * 2);
+      lastY = y;
+    }
+    document.documentElement.style.setProperty('--header-h', `${h}px`);
+  }
+
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  document.addEventListener('astro:page-load', () => {
+    lastY = scrollY;
+    update();
+  });
+</script>

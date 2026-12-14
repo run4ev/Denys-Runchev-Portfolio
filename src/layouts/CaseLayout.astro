@@ -2,6 +2,10 @@
 import type { CollectionEntry } from 'astro:content';
 import Base from './Base.astro';
 import Media from '@/components/Media.astro';
+import HeroReel from '@/components/case/HeroReel.astro';
+import HeroStage from '@/components/case/HeroStage.astro';
+import CaseOverview from '@/components/case/CaseOverview.astro';
+import { url } from '@/lib/url';
 
 interface Props {
   entry: CollectionEntry<'cases'>;
@@ -14,72 +18,103 @@ const { entry, index, total, next, locked = false } = Astro.props;
 const d = entry.data;
 const pad = (n: number) => String(n).padStart(2, '0');
 const vars = `--case-accent:${d.theme.accent};--case-ink:${d.theme.heroInk};--case-tint:${d.theme.tint}`;
-const facts = [
-  ['Role', d.role],
-  ['Year', d.duration ? `${d.year} · ${d.duration}` : d.year],
-  ['Team', d.team],
-  ['Scope', d.scope],
-  ['Result', d.result],
-];
 ---
 
-<Base title={d.title} description={d.summary} vars={vars}>
-  <article class="case page">
-    <section class="grid hero">
-      <div class="caps back">
-        <a href="/work">← Work</a>
-        <span class="muted">
-          {pad(index)} / {pad(total)}
-        </span>
-      </div>
-      <div class="from-2 hero-body">
-        <Media
-          src={d.cover}
-          video={d.heroVideo}
-          alt={`${d.title} — hero`}
-          label={`Hero media · ${d.title} brand world`}
-          tint="var(--case-accent)"
-          ink="var(--case-ink)"
-          priority
-          parallax={0.06}
-        />
+<Base title={d.title} description={d.summary} vars={vars} themeColor={d.theme.accent}>
+  <div class="progress" aria-hidden="true">
+    <span data-progress></span>
+  </div>
+  <article class="case page" data-progress-target>
+    {d.heroImage ? (
+      <>
+        <section class="grid split-hero" data-snap-hero>
+          <div class="split-text">
+            <div class="caps back">
+              <a href={url('/work')}>← Work</a>
+              <span class="muted">
+                {pad(index)} / {pad(total)}
+              </span>
+            </div>
+            <h1 class="title" data-split transition:name={`case-title-${entry.id}`}>
+              {d.title}
+            </h1>
+            <p class="thesis split-intro" data-split>
+              {d.intro}
+            </p>
+          </div>
+          <div class="split-media">
+            <Media
+              src={d.heroImage.video ? undefined : d.heroImage.src}
+              video={d.heroImage.video}
+              poster={d.heroImage.poster}
+              alt={d.heroImage.alt}
+              label={d.heroImage.alt}
+              tint="var(--case-accent)"
+              ink="var(--case-ink)"
+              priority
+              sizes="(max-width: 900px) 100vw, 75vw"
+            />
+            {d.heroImage.video && (
+              <button type="button" class="video-toggle caps" data-video-toggle>
+                Pause video
+              </button>
+            )}
+          </div>
+        </section>
+        <div class="grid split-overview">
+          <div class="from-2" data-snap-target="28">
+            <CaseOverview data={d} />
+          </div>
+        </div>
+      </>
+    ) : (
+      <section class:list={['grid hero', { staged: d.stage }]} data-case-hero>
+        <div class="band" aria-hidden="true"></div>
+        <div class="caps back">
+          <a href={url('/work')}>← Work</a>
+          <span class="muted">
+            {pad(index)} / {pad(total)}
+          </span>
+        </div>
         <h1 class="title" data-split transition:name={`case-title-${entry.id}`}>
           {d.title}
         </h1>
-      </div>
-    </section>
+        <p class="statement intro" data-split>
+          {d.intro}
+        </p>
+        {d.stage && <HeroStage slides={d.stage} title={d.title} />}
+        {d.stage && <CaseOverview data={d} />}
+        <div class="preview">
+          {d.reel && !d.heroVideo ? (
+            <HeroReel slides={d.reel} title={d.title} />
+          ) : (
+            <Media
+              src={d.cover}
+              video={d.heroVideo}
+              ratio="12 / 5"
+              alt={`${d.title} — hero`}
+              label={`Hero media · ${d.title} brand world`}
+              tint="color-mix(in srgb, var(--case-ink) 12%, transparent)"
+              ink="var(--case-ink)"
+              priority
+              sizes="100vw"
+            />
+          )}
+        </div>
+      </section>
+    )}
 
     <div class="grid body">
-      <aside class="aside caps">
-        <dl class="facts">
-          {facts.map(([k, v]) => (
-            <>
-              <dt class="muted">{k}</dt>
-              <dd>{v}</dd>
-            </>
-          ))}
-        </dl>
+      <aside class="aside caps" data-aside>
         {!locked && (
           <>
-            <div class="reading">
-              <span class="muted">Read</span>
-              <button type="button" data-reading="short">
-                2-min
-              </button>
-              <span class="muted">/</span>
-              <button type="button" data-reading="full" aria-pressed="true">
-                Full story
-              </button>
-            </div>
             <nav class="toc" aria-label="Case sections" data-toc></nav>
           </>
         )}
       </aside>
 
-      <div class="from-2 content">
-        <p class="statement intro" data-reveal>
-          {d.intro}
-        </p>
+      <div class="from-2 content" data-split-scope data-parallax-scope>
+        {!d.stage && !d.heroImage && <CaseOverview data={d} />}
         <slot />
       </div>
     </div>
@@ -98,7 +133,7 @@ const facts = [
     )}
 
     {next && (
-      <a href={`/work/${next.id}`} class="grid next rule">
+      <a href={url(`/work/${next.id}`)} class="grid next rule">
         <span class="caps">
           <span class="muted">End of project ↳</span>
           <br />
@@ -111,20 +146,199 @@ const facts = [
 </Base>
 
 <style>
+  .progress {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 2px;
+    z-index: 50;
+    pointer-events: none;
+  }
+  .progress span {
+    display: block;
+    height: 100%;
+    background: var(--case-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  .case {
+    overflow-x: clip;
+  }
+  /* Hero: the case colour fills the first screen, header included (band reaches page top). */
   .hero {
-    padding: clamp(48px, 8vw, 96px) 0 clamp(64px, 9vw, 120px);
-    align-items: end;
+    position: relative;
+    isolation: isolate;
+    color: var(--case-ink);
+    --muted: color-mix(in srgb, var(--case-ink) 80%, var(--case-accent));
+    padding: clamp(48px, 7vw, 96px) 0 clamp(32px, 4vw, 48px);
+    row-gap: clamp(24px, 2.6vw, 40px);
+    align-items: start;
+    margin-bottom: clamp(64px, 9vw, 120px);
+  }
+  .hero:has([data-strip]) {
+    padding-bottom: 0;
+    margin-bottom: 40px;
+  }
+  .band {
+    position: absolute;
+    z-index: -1;
+    top: -100vh;
+    bottom: 0;
+    inset-inline: calc(-1 * var(--pad));
+    background: var(--case-accent);
+    opacity: 0.9;
+  }
+  :global(body:has([data-case-hero]) .header:not(.is-past-hero)) {
+    color: var(--case-ink);
+    --muted: color-mix(in srgb, var(--case-ink) 80%, var(--case-accent));
+  }
+  /* matches the band: accent at 90% over the page background */
+  :global(body:has([data-case-hero]) .header.is-stuck:not(.is-past-hero)) {
+    background: color-mix(in srgb, var(--case-accent) 90%, var(--bg));
+    box-shadow: none;
   }
   .back {
     display: flex;
     flex-direction: column;
     gap: 4px;
-    align-self: start;
+    align-self: end;
   }
-  .hero-body {
+  .title {
+    grid-column: 2 / -1;
+  }
+  .intro {
+    grid-column: 2 / -1;
+    max-width: 26ch;
+    font-size: var(--fs-hero);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .preview {
+    grid-column: 1 / -1;
+    margin-top: clamp(16px, 2.8vw, 42px);
+  }
+  /* Stage layout: title (col 2) and intro (cols 3–4) share a row, then the stage, the project
+     overview and the strip, all inside the band. */
+  .staged .back {
+    align-self: start;
+    padding-top: 14px;
+  }
+  .staged .title {
+    grid-column: 2 / 3;
+  }
+  .staged .intro {
+    grid-column: 3 / -1;
+    max-width: 34ch;
+    font-size: var(--fs-thesis);
+    line-height: 1.18;
+    padding-top: 0.35em;
+  }
+  .staged :global([data-stage]) {
+    margin-top: clamp(16px, 2.2vw, 32px);
+  }
+  .staged :global(.overview) {
+    grid-column: 2 / -1;
+    margin-top: clamp(16px, 2vw, 28px);
+  }
+  .staged .preview {
+    margin-top: clamp(40px, 5.2vw, 80px);
+  }
+  @media (max-width: 900px) {
+    .back,
+    .title,
+    .intro,
+    .staged .title,
+    .staged .intro,
+    .staged :global(.overview) {
+      grid-column: 1 / -1;
+    }
+    .hero {
+      row-gap: 24px;
+    }
+  }
+  /* Split hero: text in column 1, image from column 2 to the right page edge, from the very top
+     of the page (under the transparent header). */
+  .split-hero {
+    position: relative;
+    margin-top: calc(-1 * var(--header-h, 85px));
+    height: 100vh;
+    height: 100svh;
+    min-height: 560px;
+  }
+  .split-text {
+    grid-column: 1;
+    height: 100%;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    padding-top: calc(var(--header-h, 85px) + clamp(48px, 7vw, 106px));
+    padding-bottom: var(--pad);
+  }
+  .split-text .back {
+    align-self: start;
+  }
+  .split-text .title {
+    margin-top: auto;
+    padding-top: clamp(48px, 5.7vw, 87px);
+  }
+  .split-intro {
+    margin: clamp(32px, 3.3vw, 51px) 0 0;
+    max-width: 24ch;
+  }
+  .video-toggle {
+    position: absolute;
+    right: var(--pad);
+    bottom: var(--pad);
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--fg);
+    cursor: pointer;
+  }
+  .split-media {
+    position: relative;
+    grid-column: 2 / -1;
+    margin-inline-end: calc(-1 * var(--pad));
+    height: 100%;
+  }
+  .split-media :global(.media),
+  .split-media :global(.frame) {
+    height: 100%;
+  }
+  .split-media :global(.frame) {
+    aspect-ratio: auto !important;
+  }
+  .split-overview {
+    padding-top: 42px;
+    margin-bottom: 40px;
+  }
+  @media (max-width: 900px) {
+    .split-hero {
+      margin-top: 0;
+      height: auto;
+      min-height: 0;
+      row-gap: 32px;
+    }
+    .split-text {
+      grid-column: 1 / -1;
+      padding-top: 24px;
+    }
+    .split-text {
+      height: auto;
+    }
+    .split-text .title {
+      padding-top: 32px;
+    }
+    .split-media {
+      grid-column: 1 / -1;
+      margin-inline: calc(-1 * var(--pad));
+      height: auto;
+    }
+    .split-media :global(.frame) {
+      aspect-ratio: 4 / 3 !important;
+    }
+    .split-overview :global(.from-2) {
+      grid-column: 1 / -1;
+    }
   }
   .body {
     align-items: start;
@@ -132,36 +346,17 @@ const facts = [
   }
   .aside {
     position: sticky;
-    top: 24px;
+    top: calc(var(--header-h, 0px) + 24px);
     display: flex;
     flex-direction: column;
     gap: 28px;
+    transition:
+      opacity 0.4s var(--ease-out),
+      visibility 0.4s;
   }
-  .facts {
-    display: grid;
-    grid-template-columns: 72px 1fr;
-    row-gap: 4px;
-    margin: 0;
-  }
-  .facts dd {
-    margin: 0;
-  }
-  .reading {
-    display: flex;
-    gap: 8px;
-  }
-  .reading button {
-    background: none;
-    border: 0;
-    padding: 0;
-    cursor: pointer;
-    font-size: var(--fs-caps);
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-    opacity: 0.4;
-  }
-  .reading button[aria-pressed='true'] {
-    opacity: 1;
+  .aside.is-covered {
+    opacity: 0;
+    visibility: hidden;
   }
   .toc {
     display: flex;
@@ -169,36 +364,31 @@ const facts = [
     gap: 4px;
   }
   .toc :global(a) {
-    display: flex;
+    display: inline-flex;
     gap: 8px;
     align-items: center;
     opacity: 0.5;
   }
-  .toc :global(a)::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: transparent;
-    transition: background 0.3s;
-  }
   .toc :global(a.active) {
     opacity: 1;
   }
-  .toc :global(a.active)::before {
+  .toc :global(a.active)::after {
+    content: '';
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
     background: var(--case-accent);
+    transition: background 0.3s;
   }
   .content {
     display: flex;
     flex-direction: column;
-    gap: clamp(80px, 9vw, 120px);
+    gap: 40px;
   }
-  .intro {
-    max-width: 26ch;
-    font-size: clamp(1.5rem, 1rem + 1.6vw, 2.25rem);
-  }
-  :global(html[data-reading='short'] [data-full-only]) {
-    display: none;
+  /* First narrative block lines up with the section index (staged cases put overview in the hero). */
+  .content > :global(.section:first-child) {
+    padding-top: 0;
   }
   .credits {
     padding: 12px 0 var(--section);
@@ -212,28 +402,67 @@ const facts = [
     .aside {
       position: static;
       grid-column: 1 / -1;
-      margin-bottom: 48px;
+      margin-bottom: 40px;
+    }
+    .toc {
+      display: none;
     }
   }
 </style>
 
 <script>
   function init() {
-    const html = document.documentElement;
-    const mode = sessionStorage.getItem('reading') ?? 'full';
-    html.dataset.reading = mode;
-    document.querySelectorAll<HTMLButtonElement>('[data-reading]').forEach((b) => {
-      b.setAttribute('aria-pressed', String(b.dataset.reading === mode));
-      b.onclick = () => {
-        html.dataset.reading = b.dataset.reading!;
-        sessionStorage.setItem('reading', b.dataset.reading!);
-        document
-          .querySelectorAll('[data-reading]')
-          .forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-        buildToc();
-      };
-    });
     buildToc();
+    initVideoToggle();
+  }
+
+  function initVideoToggle() {
+    const btn = document.querySelector<HTMLButtonElement>('[data-video-toggle]');
+    const video = btn?.parentElement?.querySelector('video');
+    if (!btn || !video) return;
+    const sync = () => {
+      btn.textContent = video.paused ? 'Play video' : 'Pause video';
+    };
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+    sync();
+
+    // Play twice, then freeze at 1.8s of the second run. A manual "Play video" resumes and loops.
+    const FREEZE_AT = 1.8;
+    let runs = 1;
+    let free = false;
+    video.loop = false;
+    const freeze = () => {
+      free = true;
+      video.dataset.userPaused = '1'; // keep scroll-based autoplay from restarting it
+      video.pause();
+      video.currentTime = FREEZE_AT;
+    };
+    // timeupdate fires only ~4×/s, so watch every frame during the second run.
+    const watch = () => {
+      if (free) return;
+      if (video.currentTime >= FREEZE_AT) freeze();
+      else requestAnimationFrame(watch);
+    };
+    video.addEventListener('ended', () => {
+      if (free) return;
+      runs += 1;
+      video.currentTime = 0;
+      video.play().catch(() => {});
+      requestAnimationFrame(watch);
+    });
+
+    btn.addEventListener('click', () => {
+      if (video.paused) {
+        if (!free) free = true;
+        video.loop = true;
+        delete video.dataset.userPaused;
+        video.play().catch(() => {});
+      } else {
+        video.dataset.userPaused = '1';
+        video.pause();
+      }
+    });
   }
 
   let io: IntersectionObserver | undefined;

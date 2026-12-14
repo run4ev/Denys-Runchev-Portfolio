@@ -1,0 +1,72 @@
+---
+/**
+ * Label → value rows on hairlines (brand model, 3C, likes / dislikes).
+ * `cols` = 1 or 2 columns of rows on wide screens.
+ */
+interface Props {
+  items: { label: string; value: string }[];
+  title?: string;
+  cols?: 1 | 2;
+  stack?: boolean; // label above value (narrow side column)
+}
+const { items, title, cols = 1, stack = false } = Astro.props;
+---
+
+<div class="rows" data-reveal>
+  {title && <span class="caps muted">{title}</span>}
+  <dl class:list={[{ two: cols === 2, stack }]}>
+    {items.map((r) => (
+      <div>
+        <dt class="caps muted">{r.label}</dt>
+        <dd>{r.value}</dd>
+      </div>
+    ))}
+  </dl>
+</div>
+
+<style>
+  .rows {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    column-gap: var(--gutter);
+  }
+  dl.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: var(--gutter);
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+  dl.stack {
+    row-gap: 10px;
+  }
+  dl.stack > div {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 24px 0;
+  }
+  dl.stack > div:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  dd {
+    margin: 0;
+  }
+  @media (max-width: 560px) {
+    dl.two {
+      grid-template-columns: 1fr;
+    }
+    dl > div {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+</style>

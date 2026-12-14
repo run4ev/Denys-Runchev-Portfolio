@@ -1,0 +1,92 @@
+---
+/**
+ * Horizontal bar chart for real research data. Bars grow in on scroll (motion.ts `data-bars`).
+ * `value` is plotted against `max`; `display` overrides the printed value.
+ */
+interface Props {
+  title: string;
+  items: { label: string; value: number; display?: string; highlight?: boolean }[];
+  max?: number;
+  unit?: string;
+  caption?: string;
+}
+const {
+  title,
+  items,
+  max = Math.max(...items.map((i) => i.value)),
+  unit = '',
+  caption,
+} = Astro.props;
+---
+
+<figure class="bars" data-reveal>
+  <figcaption class="caps">{title}</figcaption>
+  <dl data-bars>
+    {items.map((i) => (
+      <div class:list={['row', { hl: i.highlight }]}>
+        <dt class="caps">{i.label}</dt>
+        <dd>
+          <span class="track">
+            <span class="bar" data-bar style={`--v:${i.value / max}`} />
+          </span>
+          <span class="caps val">{i.display ?? `${i.value}${unit}`}</span>
+        </dd>
+      </div>
+    ))}
+  </dl>
+  {caption && <p class="caps muted">{caption}</p>}
+</figure>
+
+<style>
+  .bars {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  dl {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(96px, 1fr) 3fr;
+    gap: var(--gutter);
+    align-items: center;
+  }
+  dt {
+    color: var(--muted);
+  }
+  .hl dt {
+    color: var(--fg);
+  }
+  dd {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .track {
+    flex: 1;
+    height: 6px;
+  }
+  .bar {
+    display: block;
+    height: 100%;
+    width: calc(var(--v) * 100%);
+    background: var(--muted);
+    opacity: 0.45;
+  }
+  .hl .bar {
+    background: var(--case-accent);
+    opacity: 1;
+  }
+  .val {
+    min-width: 5ch;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

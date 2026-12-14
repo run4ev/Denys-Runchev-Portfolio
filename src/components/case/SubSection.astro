@@ -1,0 +1,38 @@
+---
+/** A sub-part inside a <Section>: small label → thesis → body (slot). E.g. "04.1 Brand book". */
+interface Props {
+  n: string; // "04.1"
+  label: string;
+  thesis?: string;
+}
+const { n, label, thesis } = Astro.props;
+---
+
+<div class="sub" data-reveal>
+  <div class="head">
+    <span class="caps muted">
+      {n}&nbsp;&nbsp;{label}
+    </span>
+    {thesis && <h3 class="thesis">{thesis}</h3>}
+  </div>
+  <div class="prose">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .sub {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .prose:empty {
+    display: none;
+  }
+</style>

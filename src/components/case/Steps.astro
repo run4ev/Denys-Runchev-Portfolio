@@ -1,11 +1,13 @@
 ---
+/** Numbered process steps. Horizontal on a rule by default; `vertical` stacks them (side column). */
 interface Props {
   items: string[];
+  vertical?: boolean;
 }
-const { items } = Astro.props;
+const { items, vertical = false } = Astro.props;
 ---
 
-<ol class="steps caps rule" data-reveal>
+<ol class:list={['steps caps', { rule: !vertical, vertical }]} data-reveal>
   {items.map((s, i) => (
     <li>
       <span class="muted">{String(i + 1).padStart(2, '0')}</span>
@@ -20,7 +22,12 @@ const { items } = Astro.props;
     margin: 0;
     padding: 10px 0 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
     gap: 16px;
+  }
+  .vertical {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 0;
   }
 </style>

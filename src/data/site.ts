@@ -2,6 +2,7 @@
 export const site = {
   name: 'Denys Runchev',
   title: 'Principal Experience Designer',
+  headerTitle: 'Experience Designer', // line under the name in Header (no “Principal”)
   tagline: 'AI & Enterprise UX',
   description:
     'Denys Runchev — Principal Experience Designer. I design complex, AI-powered enterprise products people trust.',
@@ -70,10 +71,16 @@ export const experience = [
     from: '2017',
   },
   {
-    role: 'UX Mentor, Microsoft IoT Lab',
+    role: 'UX Designer & Mentor, Microsoft IoT Lab',
     years: '2016—2017',
-    short: 'Microsoft IoT Lab',
+    short: 'Microsoft IoT Lab · UX Designer',
     from: '2016',
+  },
+  {
+    role: 'Designer, Polarix Studio',
+    years: '2015',
+    short: 'Polarix Studio · Designer',
+    from: '2015',
   },
   {
     role: 'Independent Product Designer, Upwork',

@@ -1,0 +1,28 @@
+---
+/**
+ * Two short sections side by side on the content grid: the first spans two columns, the
+ * second one (e.g. Overview + Challenge). Sections inside drop their top rule. ≤900px: stacked.
+ */
+---
+
+<div class="columns">
+  <slot />
+</div>
+
+<style>
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) calc((100% - 2 * var(--gutter)) / 3);
+    gap: 40px var(--gutter);
+    align-items: start;
+  }
+  .columns > :global(.section) {
+    border-top: 0;
+    padding-top: 0;
+  }
+  @media (max-width: 900px) {
+    .columns {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,71 @@
+---
+/**
+ * Horizontal gallery for slide-like media (brand book, moodboard).
+ * Desktop: pinned and scrubbed by vertical scroll (motion.ts `data-hscroll`).
+ * Mobile / reduced motion: native horizontal scroll with snap.
+ * Children: <Media> items; set `sizes` to the item width (default 64vw).
+ */
+interface Props {
+  label?: string;
+  caption?: string;
+}
+const { label, caption } = Astro.props;
+---
+
+<div class="film" data-bleed>
+  <div class="pin" data-hscroll>
+    {label && <span class="caps muted edge">{label}</span>}
+    <div class="track" data-hscroll-track>
+      <slot />
+    </div>
+    {caption && <span class="caps edge">{caption}</span>}
+  </div>
+</div>
+
+<style>
+  /* Block (not flex) parent for the pinned node: GSAP drops pin spacing inside flex parents. */
+  .film {
+    --col: calc((100% - 2 * var(--gutter)) / 3);
+    display: block;
+    margin-inline-start: calc(-1 * (var(--col) + var(--gutter) + var(--pad)));
+    margin-inline-end: calc(-1 * var(--pad));
+  }
+  .pin {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow: hidden;
+  }
+  .edge {
+    padding-inline: var(--pad);
+  }
+  .track {
+    display: flex;
+    gap: var(--gutter);
+    padding-inline: var(--pad);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+  }
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+  .is-pinned .track {
+    overflow: visible;
+    scroll-snap-type: none;
+    will-change: transform;
+  }
+  .track > :global(*) {
+    flex: 0 0 min(64vw, 1040px);
+    scroll-snap-align: start;
+  }
+  @media (max-width: 900px) {
+    .film {
+      margin-inline: calc(-1 * var(--pad));
+    }
+    .track > :global(*) {
+      flex-basis: 84vw;
+    }
+  }
+</style>

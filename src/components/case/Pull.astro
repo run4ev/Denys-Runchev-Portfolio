@@ -1,0 +1,38 @@
+---
+/** Pull quote: one large line pulled from the source material, with its source as a caps label. */
+interface Props {
+  cite?: string;
+  end?: boolean; // sit in the right half of the content column
+}
+const { cite, end = false } = Astro.props;
+---
+
+<figure class:list={['pull', { end }]} data-reveal>
+  <blockquote class="statement">
+    <slot />
+  </blockquote>
+  {cite && <figcaption class="caps muted">{cite}</figcaption>}
+</figure>
+
+<style>
+  .pull {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-left: var(--gutter);
+    border-left: 2px solid var(--case-accent);
+  }
+  .end {
+    margin-inline-start: calc(50% + var(--gutter) / 2);
+  }
+  @media (max-width: 900px) {
+    .end {
+      margin-inline-start: 0;
+    }
+  }
+  blockquote {
+    margin: 0;
+    max-width: 32ch;
+  }
+</style>

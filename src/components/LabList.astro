@@ -1,5 +1,6 @@
 ---
 import { getLab } from '@/data/content';
+import { url } from '@/lib/url';
 interface Props {
   limit?: number;
 }
@@ -13,7 +14,7 @@ const items = (await getLab()).slice(0, Astro.props.limit ?? 99);
   <ul class="from-2 caps" role="list">
     {items.map((n) => (
       <li>
-        <a href={`/lab/${n.id}`} class="row hairline">
+        <a href={url(`/lab/${n.id}`)} class="row hairline">
           <span>{n.data.title}</span>
           <span class="muted">{n.data.kind}</span>
           <span class="muted end">{n.data.readingTime}</span>

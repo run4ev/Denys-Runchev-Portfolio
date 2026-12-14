@@ -1,28 +1,52 @@
 ---
-/** A numbered case section: small label → thesis → body (slot). */
+/**
+ * A numbered case section: rule → small label → thesis → body (slot) → blocks.
+ * Rhythm: 1px rule, 40px above content, 16px label→thesis, 24px thesis→body, 32px between blocks.
+ */
 interface Props {
   id: string;
   n: string; // "02"
   label: string; // "Challenge"
   thesis?: string;
   full?: boolean; // only in "Full story" reading mode
+  rule?: boolean; // top 1px separator (default on)
+  indent?: boolean; // body starts on the next column line (page column 3)
+  extraTop?: number; // extra px added to the top padding
+  thesisMax?: string; // max-width of the thesis, e.g. "22ch", to force a narrower wrap
 }
-const { id, n, label, thesis, full = false } = Astro.props;
+const {
+  id,
+  n,
+  label,
+  thesis,
+  full = false,
+  rule = true,
+  indent = false,
+  extraTop = 0,
+  thesisMax,
+} = Astro.props;
 ---
 
 <section
   id={id}
-  class="section"
+  style={extraTop ? `--extra-top:${extraTop}px` : undefined}
+  class:list={['section', { 'no-rule': !rule }]}
   data-section={label}
   data-n={n}
   data-full-only={full ? '' : undefined}
 >
-  <div class="head" data-reveal>
-    <span class="caps muted">
-      {n}.&nbsp;&nbsp;{label}
-    </span>
-    {thesis && <h2 class="thesis">{thesis}</h2>}
-    <div class="prose">
+  <div class="intro" data-reveal>
+    <div class="head">
+      <span class="caps muted">
+        {n}.&nbsp;&nbsp;{label}
+      </span>
+      {thesis && (
+        <h2 class="thesis" style={thesisMax ? `max-width:${thesisMax}` : undefined}>
+          {thesis}
+        </h2>
+      )}
+    </div>
+    <div class:list={['prose', { indent }]}>
       <slot name="body" />
     </div>
   </div>
@@ -33,8 +57,15 @@ const { id, n, label, thesis, full = false } = Astro.props;
   .section {
     display: flex;
     flex-direction: column;
-    gap: 40px;
-    scroll-margin-top: 24px;
+    gap: 32px;
+    padding-top: calc(40px + var(--extra-top, 0px));
+    border-top: 1px solid var(--rule);
+    scroll-margin-top: calc(var(--header-h, 0px) + 24px);
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
   }
   .head {
     display: flex;
@@ -43,5 +74,16 @@ const { id, n, label, thesis, full = false } = Astro.props;
   }
   .prose:empty {
     display: none;
+  }
+  .no-rule {
+    border-top: 0;
+  }
+  .indent {
+    margin-inline-start: calc((100% - 2 * var(--gutter)) / 3 + var(--gutter));
+  }
+  @media (max-width: 900px) {
+    .indent {
+      margin-inline-start: 0;
+    }
   }
 </style>

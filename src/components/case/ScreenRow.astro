@@ -1,0 +1,68 @@
+---
+/**
+ * A row of phone screens across the content column, every second one dropped (staggered), each
+ * with a caps label underneath. Items without src render as placeholders.
+ * ≤900px: three per row, ≤560px: two per row; no stagger below 900px.
+ */
+import type { ImageMetadata } from 'astro';
+import Media from '@/components/Media.astro';
+
+interface Props {
+  items: { label: string; src?: ImageMetadata; alt?: string }[];
+  ratio?: string; // one screen, e.g. "634 / 1291"
+  drop?: number; // stagger as a fraction of the screen width
+}
+const { items, ratio = '634 / 1291', drop = 0.388 } = Astro.props;
+const speeds = [80, 200, 120, 240, 60]; // px of drift per screen, cycled
+---
+
+<ol class="screens" style={`--n:${items.length};--drop:${drop}`}>
+  {items.map((it, i) => (
+    <li data-speed={speeds[i % speeds.length]}>
+      <Media
+        src={it.src}
+        alt={it.alt ?? it.label}
+        label={it.src ? undefined : `[${it.label}]`}
+        ratio={ratio}
+        tint={it.src ? 'transparent' : undefined}
+        sizes="(max-width: 560px) 50vw, (max-width: 900px) 33vw, 15vw"
+      />
+      <span class="caps muted">{it.label}</span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .screens {
+    container-type: inline-size;
+    list-style: none;
+    margin: 0;
+    padding: 100px 0 0;
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    column-gap: 12px;
+    align-items: start;
+  }
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+  }
+  li:nth-child(even) {
+    margin-top: calc((100cqw - (var(--n) - 1) * 12px) / var(--n) * var(--drop));
+  }
+  @media (max-width: 900px) {
+    .screens {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: 32px;
+    }
+    li:nth-child(even) {
+      margin-top: 0;
+    }
+  }
+  @media (max-width: 560px) {
+    .screens {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

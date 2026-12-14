@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import { getLab } from '@/data/content';
+import { url } from '@/lib/url';
 
 export async function getStaticPaths() {
   return (await getLab()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
@@ -18,7 +19,7 @@ const date = entry.data.date.toLocaleDateString('en-GB', {
 <Base title={entry.data.title} description={entry.data.summary}>
   <article class="page grid note">
     <div class="caps muted meta">
-      <a href="/lab">← Lab</a>
+      <a href={url('/lab')}>← Lab</a>
       <span>{entry.data.kind}</span>
       <span>{date}</span>
       <span>{entry.data.readingTime}</span>
@@ -43,7 +44,7 @@ const date = entry.data.date.toLocaleDateString('en-GB', {
     flex-direction: column;
     gap: 4px;
     position: sticky;
-    top: 24px;
+    top: calc(var(--header-h, 0px) + 24px);
   }
   .body {
     display: flex;

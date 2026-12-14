@@ -14,6 +14,8 @@
   --ph-2: #efede7;
   --ph-ink: #45433d;
   --focus: #1f5fd6;
+  --surface: #ffffff; /* raised chips on the page (diagrams) */
+  --status-next: #0047ff; /* "after MVP" marker in product diagrams */
 
   /* type */
   --font: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; /* self-hosted via @fontsource */
@@ -21,6 +23,7 @@
   --fs-body: 0.875rem; /* 14px — case body copy */
   --fs-thesis: 1.375rem; /* 22px — section thesis */
   --fs-statement: clamp(1.5rem, 1.1rem + 1.1vw, 1.875rem); /* 24→30px — one per screen */
+  --fs-hero: clamp(1.5rem, 0.9rem + 1.8vw, 2.25rem); /* 24→36px — case hero intro */
   --fs-title: clamp(2.5rem, 1.6rem + 2.6vw, 3.5rem); /* 40→56px — lowercase case title */
   --fs-giant: clamp(3rem, 1rem + 8vw, 8.25rem); /* footer name */
 
@@ -51,6 +54,8 @@
   --ph-2: #1c1b18;
   --ph-ink: #b8b5ac;
   --focus: #86aef7;
+  --surface: #1c1b18;
+  --status-next: #7c9bff;
 }
 
 @media (max-width: 900px) {

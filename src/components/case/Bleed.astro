@@ -1,0 +1,54 @@
+---
+/**
+ * Breaks a block out of the case content column (cols 2–4).
+ * wide = all 4 columns; full = edge to edge; end = content column to the right page edge.
+ * The sticky aside fades out while it overlaps.
+ * Must be a direct child of the content column or of a <Section> (margins are % of that width).
+ */
+interface Props {
+  size?: 'wide' | 'full' | 'end';
+  tone?: 'none' | 'accent' | 'tint';
+}
+const { size = 'wide', tone = 'none' } = Astro.props;
+---
+
+<div class:list={['bleed', size, tone !== 'none' && `tone-${tone}`]} data-bleed>
+  <slot />
+</div>
+
+<style>
+  .bleed {
+    --col: calc((100% - 2 * var(--gutter)) / 3);
+    margin-inline-start: calc(-1 * (var(--col) + var(--gutter)));
+  }
+  .full {
+    margin-inline-start: calc(-1 * (var(--col) + var(--gutter) + var(--pad)));
+    margin-inline-end: calc(-1 * var(--pad));
+  }
+  .end {
+    margin-inline-start: 0;
+    margin-inline-end: calc(-1 * var(--pad));
+  }
+  .full:not(.tone-accent, .tone-tint) :global(figcaption) {
+    padding-inline: var(--pad);
+  }
+  .tone-accent,
+  .tone-tint {
+    padding: var(--section) var(--pad);
+  }
+  .tone-accent {
+    background: var(--case-accent);
+    color: var(--case-ink);
+  }
+  .tone-tint {
+    background: var(--ph-2);
+  }
+  @media (max-width: 900px) {
+    .bleed {
+      margin-inline-start: 0;
+    }
+    .full {
+      margin-inline: calc(-1 * var(--pad));
+    }
+  }
+</style>

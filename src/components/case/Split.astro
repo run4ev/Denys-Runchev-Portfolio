@@ -1,0 +1,85 @@
+---
+/**
+ * Media + a one-column side text. Slots: "media" + default (side).
+ * Default: media from the page edge through column 3, side in column 4.
+ * flush: media stays inside the content column (columns 2–3). reverse: side first (column 2),
+ * media in columns 3–4 (implies flush). align: vertical alignment of the two parts.
+ * drop (flush only): the side starts this far down, as a fraction of the media width, plus
+ * dropPx pixels.
+ * Must be a direct child of <Section> / the content column. ≤900px: stacked, media on top.
+ */
+interface Props {
+  flush?: boolean;
+  reverse?: boolean;
+  align?: 'start' | 'center' | 'end';
+  drop?: number;
+  dropPx?: number;
+}
+const { reverse = false, flush = reverse, align = 'start', drop = 0, dropPx = 0 } = Astro.props;
+---
+
+<div
+  class:list={['split', { flush, reverse }]}
+  style={`align-items:${align};--drop:${drop};--drop-px:${dropPx}px`}
+  data-bleed={flush ? undefined : ''}
+>
+  <div class="media">
+    <slot name="media" />
+  </div>
+  <div class="side">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .split {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) calc((100% - 2 * var(--gutter)) / 3);
+    column-gap: var(--gutter);
+  }
+  .reverse {
+    grid-template-columns: calc((100% - 2 * var(--gutter)) / 3) minmax(0, 1fr);
+  }
+  .reverse .media {
+    order: 2;
+  }
+  .media {
+    --col: calc((100cqw - 2 * var(--gutter)) / 3);
+    margin-inline-start: calc(-1 * (var(--col) + var(--gutter) + var(--pad)));
+    min-width: 0;
+  }
+  .flush .media {
+    margin-inline-start: 0;
+  }
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    min-width: 0;
+  }
+  .flush .side {
+    margin-top: calc(
+      var(--drop) * (100cqw - (100cqw - 2 * var(--gutter)) / 3 - var(--gutter)) + var(--drop-px)
+    );
+  }
+  @media (max-width: 900px) {
+    .split,
+    .reverse {
+      grid-template-columns: 1fr;
+      row-gap: 32px;
+    }
+    .reverse .media {
+      order: 0;
+    }
+    .media {
+      margin-inline: calc(-1 * var(--pad));
+    }
+    .flush .media {
+      margin-inline: 0;
+    }
+    .flush .side {
+      margin-top: 0;
+    }
+  }
+</style>

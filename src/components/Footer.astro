@@ -14,47 +14,15 @@ import { site } from '@/data/site';
       {site.email} ↗
     </a>
   </div>
-  <div class="grid bottom caps">
-    <span class="giant" aria-hidden="true">
-      {site.name.toLowerCase()}
-    </span>
-    <span class="muted meta">
-      <a href={site.linkedin}>LinkedIn ↗</a> · <a href={site.cv}>CV ↓</a>
-      <br />© {new Date().getFullYear()} · Built with Astro &amp; Claude
-    </span>
-  </div>
 </footer>
 
 <style>
   .top {
     padding: 24px 0 var(--section);
   }
-  .bottom {
-    align-items: end;
-    padding-bottom: 24px;
-  }
-  .giant {
-    grid-column: 1 / span 3;
-    font-size: var(--fs-giant);
-    line-height: 0.85;
-    letter-spacing: -0.05em;
-    font-weight: 500;
-    text-transform: lowercase;
-  }
-  .meta {
-    text-align: right;
-  }
   @media (max-width: 900px) {
     .hide-sm {
       display: none;
-    }
-    .giant,
-    .meta {
-      grid-column: 1 / -1;
-      text-align: left;
-    }
-    .meta {
-      margin-top: 16px;
     }
   }
 </style>

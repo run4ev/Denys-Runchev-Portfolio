@@ -3,6 +3,7 @@ import Base from '@/layouts/Base.astro';
 import WorkIndex from '@/components/WorkIndex.astro';
 import LabList from '@/components/LabList.astro';
 import { site, clients, experience, capabilities } from '@/data/site';
+import { url } from '@/lib/url';
 ---
 
 <Base>
@@ -53,8 +54,8 @@ import { site, clients, experience, capabilities } from '@/data/site';
     <div class="col" data-reveal>
       <span class="muted h">Elsewhere</span>
       <a href={site.linkedin}>LinkedIn ↗</a>
-      <a href={site.cv}>CV (PDF) ↓</a>
-      <a href="/lab">Lab ↗</a>
+      <a href={url(site.cv)}>CV (PDF) ↓</a>
+      <a href={url('/lab')}>Lab ↗</a>
       <span class="muted h gap">Certified</span>
       <span>NN/g UX</span>
     </div>

@@ -1,15 +1,27 @@
 ---
-/** Two media side by side; pass two <Media> children. */
+/**
+ * Two media (or charts) side by side; more children wrap into further rows.
+ * `columns` sets the split, e.g. "2fr 1fr"; `gap` overrides the gutter (e.g. "1px" for a tiled grid).
+ */
+interface Props {
+  columns?: string;
+  gap?: string;
+}
+const { columns = '1fr 1fr', gap = 'var(--gutter)' } = Astro.props;
 ---
 
-<div class="pair">
+<div class="pair" style={`--pair-cols:${columns};--pair-gap:${gap}`}>
   <slot />
 </div>
 <style>
   .pair {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--gutter);
+    grid-template-columns: var(--pair-cols);
+    gap: var(--pair-gap);
+    align-items: start;
+  }
+  .pair > :global(*) {
+    min-width: 0;
   }
   @media (max-width: 560px) {
     .pair {
