@@ -6,11 +6,17 @@ import { url } from '@/lib/url';
 <footer id="contact" class="footer page">
   <div class="grid top rule">
     <span class="caps muted">Contact</span>
-    <div class="caps elsewhere hide-sm">
+    <div class="caps elsewhere">
       <span class="muted">Elsewhere</span>
-      <a href={site.linkedin}>LinkedIn ↗</a>
-      <a href={url(site.cv)}>CV (PDF) ↓</a>
-      <a href={url('/lab')}>Lab ↗</a>
+      <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
+        LinkedIn ↗
+      </a>
+      <a href={url(site.cv)} download="Denys-Runchev-CV.pdf" data-astro-reload>
+        CV (PDF) ↓
+      </a>
+      <a href={site.instagram} target="_blank" rel="noopener noreferrer">
+        Instagram ↗
+      </a>
     </div>
     <a class="statement from-3" href={`mailto:${site.email}`}>
       {site.email} ↗
@@ -31,8 +37,8 @@ import { url } from '@/lib/url';
     margin-bottom: 14px;
   }
   @media (max-width: 900px) {
-    .hide-sm {
-      display: none;
+    .top {
+      row-gap: var(--gutter);
     }
   }
 </style>

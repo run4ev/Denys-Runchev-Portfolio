@@ -1,0 +1,113 @@
+---
+interface Props {
+  kind: 'canyon' | 'portfolio';
+}
+const { kind } = Astro.props;
+---
+
+{kind === 'canyon' ? (
+  <figure role="img" aria-label="A canyon separates doing, where familiar skills solve harder problems, from leading, which requires a new set of skills.">
+    <svg viewBox="0 0 640 220" preserveAspectRatio="none" aria-hidden="true">
+      {Array.from({ length: 30 }, (_, i) => (
+        <path
+          d="M-10 160 C100 152 188 74 246 74 C269 74 260 174 300 232 M342 232 C366 165 354 100 392 99 C492 98 552 34 650 25"
+          transform={`translate(0 ${i * 6})`}
+          stroke={i ? 'var(--muted)' : 'currentColor'}
+          opacity={i ? 0.55 : 1}
+        />
+      ))}
+      <path d="M246 74 Q316 -20 392 99" stroke="currentColor" stroke-dasharray="4 5" />
+      <circle cx="246" cy="74" r="5" />
+      <circle cx="392" cy="99" r="5" />
+    </svg>
+    <figcaption>
+      <span><b class="caps">Doing</b>Same muscles, harder problems</span>
+      <span><b class="caps">Leading</b>A new set of problems</span>
+    </figcaption>
+  </figure>
+) : (
+  <figure class="chart" role="img" aria-label="Risk increases to the right and return increases upward. Directive leadership has low risk and return, supportive leadership has high risk and return. A deliberate mix offers high return at moderate risk. No deliberate style means high risk and low return.">
+    <span class="caps">Return ↑</span>
+    <div class="plot">
+      <span class="mix">A deliberate mix</span>
+      <span class="supportive">Supportive</span>
+      <span>Directive</span>
+      <span>No deliberate style</span>
+    </div>
+    <span class="caps">Risk →</span>
+  </figure>
+)}
+
+<style>
+  figure {
+    margin: 40px 0;
+    background: var(--ph-2);
+    font-size: var(--fs-body);
+    line-height: 1.35;
+  }
+  figure:first-child {
+    margin-top: 0;
+  }
+  svg {
+    width: 100%;
+    min-height: 160px;
+    fill: currentColor;
+  }
+  path {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+  }
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--gutter);
+  }
+  figcaption span {
+    max-width: 45%;
+  }
+  b {
+    display: block;
+    margin-bottom: 4px;
+  }
+  figcaption span:last-child,
+  .chart > span:last-child {
+    text-align: right;
+  }
+  .chart {
+    display: grid;
+    gap: 8px;
+    padding: var(--gutter);
+  }
+  .plot {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, minmax(96px, 1fr));
+    align-items: center;
+    border-left: 1px solid;
+    border-bottom: 1px solid;
+    background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .mix {
+    grid-column: 2;
+    font-weight: 600;
+  }
+  .supportive,
+  .plot span:last-child {
+    grid-column: 3;
+  }
+  .plot span::before {
+    content: '';
+    display: block;
+    margin: 0 auto 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .plot .mix::before {
+    outline: 1px solid;
+    outline-offset: 4px;
+  }
+</style>

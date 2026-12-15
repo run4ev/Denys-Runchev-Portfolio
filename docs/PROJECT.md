@@ -14,6 +14,19 @@ teams work AI-native."
 
 Consulting / Services page: **removed** (decision 2026-12-11).
 
+## How we tell case studies
+
+In 30 seconds, a hiring lead should understand who the work was for, what Denys was responsible
+for, one consequential design choice and what came of it. The deeper read should show why that
+choice made sense.
+
+Use [Interstack](../src/content/cases/interstack-b.mdx) as an editorial example. Its central
+question is how to serve both sides of hiring when one person can play both roles. Other projects
+will need different questions and sections. Keep the same plain voice, show the decision in the
+work, and distinguish what the team delivered from impact it could verify.
+
+Before outlining a case, read the [case writing guide](CONTENT.md) for examples and review checks.
+
 ## Decisions log
 
 - 2026-12-11 — Site in code (Astro) rather than a no-code builder; the site itself is proof of an

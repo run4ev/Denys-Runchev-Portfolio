@@ -1,0 +1,94 @@
+---
+const labels = {
+  rhythm: 'The same twelve bars, evenly spaced on the left and grouped into a rhythm on the right. Only the gaps change.',
+  tunnel: 'Three cars wear different badges but share exactly the same silhouette under identical streams of air.',
+  curiosity: 'One line leaves the neat rows of a competency matrix, loops through open space and ends far outside the grid.',
+};
+interface Props {
+  kind: keyof typeof labels;
+}
+const { kind } = Astro.props;
+const airflow = 'c36 0 42 -50 98 -50 s62 50 102 50 ';
+const badges = [
+  'M110 190h20v14h-20Z',
+  'M120 186l13 11-13 11-13-11Z',
+  'M110 197a10 10 0 1 0 20 0a10 10 0 1 0-20 0',
+];
+---
+
+<figure role="img" aria-label={labels[kind]}>
+  <svg viewBox="0 0 640 220" aria-hidden="true">
+    {kind === 'rhythm' && (
+      <>
+        <path class="guide" d="M320 24V196" />
+        {Array.from({ length: 12 }, (_, i) => (
+          <>
+            <rect x={46 + i * 20} y="48" width="8" height="124" />
+            <rect x={366 + i * 12 + Math.floor(i / 3) * 30} y="48" width="8" height="124" />
+          </>
+        ))}
+      </>
+    )}
+    {kind === 'tunnel' && (
+      <>
+        {Array.from({ length: 10 }, (_, i) => (
+          <path
+            class="air"
+            transform={`translate(0 ${i * 7})`}
+            d={`M0 69 H20 ${airflow.repeat(3)}H640`}
+          />
+        ))}
+        <path class="guide" d="M0 162H640" />
+        {badges.map((badge, i) => (
+          <g transform={`translate(${i * 200} 0)`}>
+            <path d="M42 146 Q42 129 76 123 Q100 94 123 94 Q150 94 173 121 L195 128 V146 Z" />
+            <path d="M88 122 Q105 100 123 100 Q144 100 163 121 Z" fill="var(--ph-2)" />
+            {[78, 161].map((x) => (
+              <circle cx={x} cy="147" r="15" stroke="var(--ph-2)" stroke-width="3" />
+            ))}
+            <path d={badge} fill="none" stroke="currentColor" stroke-width="2" />
+          </g>
+        ))}
+      </>
+    )}
+    {kind === 'curiosity' && (
+      <>
+        {Array.from({ length: 5 }, (_, row) => (
+          <g transform={`translate(0 ${38 + row * 36})`}>
+            <path class="guide" d="M50 0H302" />
+            {Array.from({ length: 8 }, (_, col) => (
+              <circle cx={50 + col * 36} cy="0" r="4" fill="var(--muted)" />
+            ))}
+          </g>
+        ))}
+        <path d="M50 110H230 C300 110 316 182 382 182 C499 182 490 30 406 38 C330 46 391 175 524 87 L578 51" fill="none" stroke="currentColor" stroke-width="2.5" />
+        <circle cx="578" cy="51" r="7" />
+      </>
+    )}
+  </svg>
+</figure>
+
+<style>
+  figure {
+    margin: 40px 0;
+    background: var(--ph-2);
+  }
+  figure:first-child {
+    margin-top: 0;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    fill: currentColor;
+  }
+  .guide,
+  .air {
+    fill: none;
+    stroke: var(--line);
+    vector-effect: non-scaling-stroke;
+  }
+  .air {
+    stroke: var(--muted);
+    opacity: 0.55;
+  }
+</style>

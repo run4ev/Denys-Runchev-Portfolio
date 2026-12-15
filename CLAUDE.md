@@ -47,8 +47,17 @@ dark theme via the dot in the header (`data-theme` on `<html>`). Heavy imagery i
 
 ## Adding a case
 
-Use the `/new-case` command (`.claude/commands/new-case.md`) or copy
-`src/content/cases/interstack.mdx`. Schema: `src/content.config.ts`.
+Before writing or revising a case, read `docs/PROJECT.md` and `docs/CONTENT.md`. Use
+`src/content/cases/interstack-b.mdx` as a voice and storytelling reference, not a fixed outline.
+Show the user need, the design decision and the verified result. For scaffolding use `/new-case`
+(`.claude/commands/new-case.md`). Schema: `src/content.config.ts`.
+
+## Adding a Lab article
+
+Before writing or revising an article, read [Lab authoring](docs/CONTENT.md#lab-articles)
+and [Lab layout and figures](docs/DESIGN.md#lab-articles). Use `src/content/lab/the-canyon.mdx`
+and `src/components/lab/CanyonFigure.astro` as references. Lab articles use 1rem prose.
+Keep explanatory figures static, theme-aware and accessible.
 
 ## Language
 

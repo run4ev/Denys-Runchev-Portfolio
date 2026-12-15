@@ -98,7 +98,7 @@ import screenJobDetails from '@/assets/cases/interstack/screens/job-details.png'
       and a marketing site.
     </p>
   </Fragment>
-  <Collage ratio="1484 / 627" items={[{ x: 14.15, y: 0, w: 73.38 }]}>
+  <Collage keepNav ratio="1484 / 627" items={[{ x: 14.15, y: 0, w: 73.38 }]}>
     <Media
       slot="item0"
       src={monitorTalent}
@@ -187,6 +187,7 @@ import screenJobDetails from '@/assets/cases/interstack/screens/job-details.png'
     ]}
   />
   <Collage
+    keepNav
     ratio="1484 / 678"
     items={[
       { x: 30.03, y: 0, w: 54.37 },
@@ -293,10 +294,10 @@ import screenJobDetails from '@/assets/cases/interstack/screens/job-details.png'
     statement="Mapping the complete journey — from landing and onboarding to jobs, messaging and hiring."
     caption="Talent app sitemap with scope per screen. Dots show the release: green ships in MVP, blue after MVP, grey is still to be decided. Notes carry the content and rules of each screen."
   />
-  <Bleed size="end">
+  <Bleed size="end" keepNav>
     <Media
       src={laptopDashboard}
-      ratio="2262 / 2000"
+      ratio="2262 / 1654"
       tint="transparent"
       sizes="(max-width: 900px) 100vw, 75vw"
       alt="Interstack dashboard on an angled laptop: sidebar navigation, profile card, job searches and recommended roles"
@@ -415,6 +416,5 @@ import screenJobDetails from '@/assets/cases/interstack/screens/job-details.png'
       desktop and mobile product for both talents and recruiters — covering the key stages of the
       hiring lifecycle, from onboarding to messaging and job management.
     </p>
-    <p>[Post-launch result — add adoption or business numbers if available.]</p>
   </Fragment>
 </Section>

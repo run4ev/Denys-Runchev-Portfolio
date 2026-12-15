@@ -1,6 +1,12 @@
 ---
 import Base from '@/layouts/Base.astro';
 import LabList from '@/components/LabList.astro';
+
+const sections = [
+  { kind: 'Article', title: 'Articles', id: 'articles' },
+  { kind: 'Experiment', title: 'Experiments', id: 'experiments' },
+  { kind: 'Resource', title: 'Resources', id: 'resources' },
+] as const;
 ---
 
 <Base title="Lab">
@@ -10,10 +16,22 @@ import LabList from '@/components/LabList.astro';
       Notes, workflows and open resources on AI-native design practice.
     </h1>
   </section>
-  <LabList />
+  <div class="page grid cols">
+    {sections.map((s) => (
+      <LabList kind={s.kind} title={s.title} id={s.id} empty="Coming soon." />
+    ))}
+  </div>
 </Base>
 <style>
-  .hero {
-    padding: clamp(96px, 12vw, 180px) var(--pad) clamp(64px, 8vw, 120px);
+  /* the three kinds side by side; stacked on small screens */
+  .cols {
+    --cols: 3;
+    row-gap: 64px;
+    padding-bottom: var(--section);
+  }
+  @media (max-width: 900px) {
+    .cols {
+      --cols: 1;
+    }
   }
 </style>
