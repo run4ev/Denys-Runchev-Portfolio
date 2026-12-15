@@ -1,8 +1,11 @@
 ---
 const labels = {
-  rhythm: 'The same twelve bars, evenly spaced on the left and grouped into a rhythm on the right. Only the gaps change.',
-  tunnel: 'Three cars wear different badges but share exactly the same silhouette under identical streams of air.',
-  curiosity: 'One line leaves the neat rows of a competency matrix, loops through open space and ends far outside the grid.',
+  rhythm:
+    'The same twelve bars, evenly spaced on the left and grouped into a rhythm on the right. Only the gaps change.',
+  tunnel:
+    'Three cars wear different badges but share exactly the same silhouette under identical streams of air.',
+  curiosity:
+    'One line leaves the neat rows of a competency matrix, loops through open space and ends far outside the grid.',
 };
 interface Props {
   kind: keyof typeof labels;
@@ -61,7 +64,12 @@ const badges = [
             ))}
           </g>
         ))}
-        <path d="M50 110H230 C300 110 316 182 382 182 C499 182 490 30 406 38 C330 46 391 175 524 87 L578 51" fill="none" stroke="currentColor" stroke-width="2.5" />
+        <path
+          d="M50 110H230 C300 110 316 182 382 182 C499 182 490 30 406 38 C330 46 391 175 524 87 L578 51"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+        />
         <circle cx="578" cy="51" r="7" />
       </>
     )}

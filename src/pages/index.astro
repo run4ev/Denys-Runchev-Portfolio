@@ -12,8 +12,11 @@ import { site } from '@/data/site';
   </div>
   <script is:inline>
     // Cover the first paint only on direct visits, never during client-side navigation.
-    if (document.readyState === 'loading' && !location.hash &&
-        !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (
+      document.readyState === 'loading' &&
+      !location.hash &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       const cover = document.currentScript.previousElementSibling;
       cover.hidden = false;
       // Fail open if the motion bundle never loads.

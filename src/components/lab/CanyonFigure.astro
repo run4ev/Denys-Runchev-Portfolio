@@ -6,7 +6,10 @@ const { kind } = Astro.props;
 ---
 
 {kind === 'canyon' ? (
-  <figure role="img" aria-label="A canyon separates doing, where familiar skills solve harder problems, from leading, which requires a new set of skills.">
+  <figure
+    role="img"
+    aria-label="A canyon separates doing, where familiar skills solve harder problems, from leading, which requires a new set of skills."
+  >
     <svg viewBox="0 0 640 220" preserveAspectRatio="none" aria-hidden="true">
       {Array.from({ length: 30 }, (_, i) => (
         <path
@@ -21,12 +24,20 @@ const { kind } = Astro.props;
       <circle cx="392" cy="99" r="5" />
     </svg>
     <figcaption>
-      <span><b class="caps">Doing</b>Same muscles, harder problems</span>
-      <span><b class="caps">Leading</b>A new set of problems</span>
+      <span>
+        <b class="caps">Doing</b>Same muscles, harder problems
+      </span>
+      <span>
+        <b class="caps">Leading</b>A new set of problems
+      </span>
     </figcaption>
   </figure>
 ) : (
-  <figure class="chart" role="img" aria-label="Risk increases to the right and return increases upward. Directive leadership has low risk and return, supportive leadership has high risk and return. A deliberate mix offers high return at moderate risk. No deliberate style means high risk and low return.">
+  <figure
+    class="chart"
+    role="img"
+    aria-label="Risk increases to the right and return increases upward. Directive leadership has low risk and return, supportive leadership has high risk and return. A deliberate mix offers high return at moderate risk. No deliberate style means high risk and low return."
+  >
     <span class="caps">Return ↑</span>
     <div class="plot">
       <span class="mix">A deliberate mix</span>

@@ -38,7 +38,11 @@ const date = entry.data.date.toLocaleDateString('en-GB', {
       <div class="prose">
         <Content />
       </div>
-      {isArticle && <a class="caps" href={url('/lab')}>← Back to Lab</a>}
+      {isArticle && (
+        <a class="caps" href={url('/lab')}>
+          ← Back to Lab
+        </a>
+      )}
     </div>
   </article>
 </Base>

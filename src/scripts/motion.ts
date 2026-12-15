@@ -67,14 +67,19 @@ function riseWords(el: HTMLElement) {
 
 function localGreeting() {
   const hour = new Date().getHours();
-  const greeting = hour < 5 || hour >= 22 ? 'Late night session'
-    : hour < 12 ? 'Good morning'
-    : hour < 16 ? 'It’s a lovely day'
-    : 'Good evening';
+  const greeting =
+    hour < 5 || hour >= 22
+      ? 'Late night session'
+      : hour < 12
+        ? 'Good morning'
+        : hour < 16
+          ? 'It’s a lovely day'
+          : 'Good evening';
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const city = zone?.includes('/') && !zone.startsWith('Etc/')
-    ? zone.split('/').pop()?.replaceAll('_', ' ')
-    : null;
+  const city =
+    zone?.includes('/') && !zone.startsWith('Etc/')
+      ? zone.split('/').pop()?.replaceAll('_', ' ')
+      : null;
   return city ? `${greeting} in ${city}` : greeting;
 }
 
@@ -102,7 +107,8 @@ function startPage() {
     cover?.remove();
     cancelGreeting = undefined;
   }
-  const intro = gsap.timeline({ onComplete: dismiss })
+  const intro = gsap
+    .timeline({ onComplete: dismiss })
     .add(riseWords(text))
     .to(cover, { opacity: 0, duration: 0.8, ease: 'power2.inOut', onStart: reveal }, '+=1.2');
   cancelGreeting = () => {
