@@ -11,6 +11,7 @@
  *                            (value = gap in px below the header), a scroll up glides back to top
  *   data-progress            reading-progress bar: scaleX 0→1 across [data-progress-target]
  *   data-bleed               wide/full-bleed block: hides [data-aside] while it overlaps it
+ *                            (omit with keepNav on Bleed / Collage to keep the contents visible)
  *   data-hscroll             horizontal gallery, pinned and scrubbed on desktop (Filmstrip)
  *   data-bars                bar chart: [data-bar] children grow in on enter
  *   data-focus               long-read statements: each child lights up at the reading line
@@ -51,6 +52,70 @@ function splitWords(el: HTMLElement) {
     )
     .join(' ');
   el.dataset.splitDone = '1';
+}
+
+function riseWords(el: HTMLElement) {
+  splitWords(el);
+  return gsap.from(el.querySelectorAll('.w'), {
+    yPercent: 110,
+    duration: 1.1,
+    ease: 'expo.out',
+    stagger: 0.035,
+    delay: 0.1,
+  });
+}
+
+function localGreeting() {
+  const hour = new Date().getHours();
+  const greeting = hour < 5 || hour >= 22 ? 'Late night session'
+    : hour < 12 ? 'Good morning'
+    : hour < 16 ? 'It’s a lovely day'
+    : 'Good evening';
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const city = zone?.includes('/') && !zone.startsWith('Etc/')
+    ? zone.split('/').pop()?.replaceAll('_', ' ')
+    : null;
+  return city ? `${greeting} in ${city}` : greeting;
+}
+
+let cancelGreeting: (() => void) | undefined;
+
+function startPage() {
+  const cover = document.querySelector<HTMLElement>('[data-greeting]:not([hidden])');
+  const text = cover?.querySelector<HTMLElement>('.title');
+  if (!cover || !text || reduce()) {
+    cover?.remove();
+    initPage();
+    return;
+  }
+
+  text.textContent = localGreeting();
+  const events = new AbortController();
+  let started = false;
+  function reveal() {
+    if (started) return;
+    started = true;
+    initPage();
+  }
+  function dismiss() {
+    events.abort();
+    cover?.remove();
+    cancelGreeting = undefined;
+  }
+  const intro = gsap.timeline({ onComplete: dismiss })
+    .add(riseWords(text))
+    .to(cover, { opacity: 0, duration: 0.8, ease: 'power2.inOut', onStart: reveal }, '+=1.2');
+  cancelGreeting = () => {
+    intro.kill();
+    dismiss();
+  };
+  const skip = () => {
+    cancelGreeting?.();
+    reveal();
+  };
+  for (const event of ['keydown', 'pointerdown', 'wheel', 'focusin']) {
+    window.addEventListener(event, skip, { signal: events.signal, passive: true });
+  }
 }
 
 const SPLIT_BLOCKS = 'h2, h3, p, dt, dd, figcaption, blockquote';
@@ -335,16 +400,7 @@ function initPage() {
   // Pinned sections first so later triggers measure positions after pin spacing.
   initHScroll();
 
-  document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
-    splitWords(el);
-    gsap.from(el.querySelectorAll('.w'), {
-      yPercent: 110,
-      duration: 1.1,
-      ease: 'expo.out',
-      stagger: 0.035,
-      delay: 0.1,
-    });
-  });
+  document.querySelectorAll<HTMLElement>('[data-split]').forEach(riseWords);
 
   ScrollTrigger.batch('[data-reveal]', {
     start: 'top 88%',
@@ -389,6 +445,7 @@ function initPage() {
 }
 
 function teardown() {
+  cancelGreeting?.();
   unsnap?.();
   unsnap = null;
   mm?.revert();
@@ -399,7 +456,7 @@ function teardown() {
 
 document.addEventListener('astro:page-load', () => {
   initScroll();
-  initPage();
+  startPage();
   lenis?.scrollTo(0, { immediate: true });
 });
 document.addEventListener('astro:before-swap', teardown);

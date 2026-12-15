@@ -4,29 +4,37 @@
  */
 import { getCases } from '@/data/content';
 import { url } from '@/lib/url';
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
 const cases = await getCases();
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<section class="work page" id="work">
+<section class={compact ? 'tbl-compact' : 'work page'} id="work">
   <div class="grid caps tbl-head rule hairline">
     <span>
       Work <span class="muted">({pad(cases.length)})</span>
     </span>
-    <span class="muted hide-sm">Details</span>
-    <span class="muted hide-sm">Year · Access</span>
+    {!compact && <span class="muted hide-sm">Details</span>}
+    {!compact && <span class="muted hide-sm">Year · Access</span>}
   </div>
 
   <ol class="tbl" role="list">
     {cases.map((c, i) => (
       <li>
-        <a href={url(`/work/${c.id}`)} class="grid caps tbl-row hairline">
+        <a
+          href={url(`/work/${c.id}`)}
+          class="grid caps tbl-row hairline"
+          title={compact ? c.data.summary : undefined}
+        >
           <span>
             <span class="muted">{pad(i + 1)}&nbsp;&nbsp;</span>
             {c.data.title}
           </span>
-          <span class="hide-sm">{c.data.summary}</span>
-          <span class="muted hide-sm">
+          {!compact && <span class="hide-sm">{c.data.summary}</span>}
+          <span class:list={['muted', { 'hide-sm': !compact }]}>
             {c.data.year} · {c.data.access === 'public' ? 'Public' : 'Password'}
           </span>
           <span class="tbl-end">→</span>

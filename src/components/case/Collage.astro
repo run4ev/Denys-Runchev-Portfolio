@@ -8,11 +8,12 @@
 interface Props {
   ratio: string; // box proportions, e.g. "1484 / 1344"
   items: { x: number; y: number; w: number; m?: number }[];
+  keepNav?: boolean; // keep the sticky aside (contents) visible while the collage overlaps it
 }
-const { ratio, items } = Astro.props;
+const { ratio, items, keepNav = false } = Astro.props;
 ---
 
-<div class="collage" style={`aspect-ratio:${ratio}`} data-bleed>
+<div class="collage" style={`aspect-ratio:${ratio}`} data-bleed={keepNav ? undefined : ''}>
   {items.map((it, i) => (
     <div class="item" style={`left:${it.x}%;top:${it.y}%;--w:${it.w}%;--m:${it.m ?? 100}%`}>
       <slot name={`item${i}`} />

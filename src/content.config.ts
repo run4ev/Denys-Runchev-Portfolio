@@ -64,9 +64,12 @@ const lab = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/lab' }),
   schema: z.object({
     title: z.string(),
-    kind: z.enum(['Article', 'Workflow', 'Resource', 'Experiment']),
+    kind: z.enum(['Article', 'Experiment', 'Resource']),
     date: z.coerce.date(),
     readingTime: z.string().optional(),
+    // external link: the row opens this URL in a new tab and no Lab page is generated
+    href: z.string().url().optional(),
+    source: z.string().optional(), // publisher of an external link, shown in place of reading time
     summary: z.string(),
     draft: z.boolean().default(false),
   }),

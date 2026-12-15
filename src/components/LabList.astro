@@ -1,39 +1,45 @@
 ---
+import type { CollectionEntry } from 'astro:content';
 import { getLab } from '@/data/content';
 import { url } from '@/lib/url';
 interface Props {
   limit?: number;
+  /** show one kind only, as a narrow single-column table (Lab page columns) */
+  kind?: CollectionEntry<'lab'>['data']['kind'];
+  title?: string;
+  id?: string;
+  empty?: string;
 }
-const items = (await getLab()).slice(0, Astro.props.limit ?? 99);
+const {
+  limit = 99,
+  kind,
+  title = 'Lab',
+  id = 'lab',
+  empty = 'Notes on AI-native design practice — coming soon.',
+} = Astro.props;
+const items = (await getLab()).filter((n) => !kind || n.data.kind === kind).slice(0, limit);
+const count = String(items.length).padStart(2, '0');
+const link = (n: (typeof items)[number]) => ({
+  href: n.data.href ?? url(`/lab/${n.id}`),
+  target: n.data.href ? '_blank' : undefined,
+  rel: n.data.href ? 'noopener noreferrer' : undefined,
+});
 ---
 
-<section class="lab page" id="lab">
-  <div class="grid caps tbl-head rule hairline">
-    <span>
-      Lab <span class="muted">({String(items.length).padStart(2, '0')})</span>
-    </span>
-    <span class="muted hide-sm">Kind</span>
-    <span class="muted hide-sm">Reading time</span>
+<section class="tbl-compact" id={id}>
+  <div class="caps tbl-head rule hairline">
+    {title} <span class="muted">({count})</span>
   </div>
   <ul class="tbl" role="list">
     {items.map((n) => (
       <li>
-        <a href={url(`/lab/${n.id}`)} class="grid caps tbl-row hairline">
+        <a {...link(n)} class="grid caps tbl-row hairline" title={n.data.summary}>
           <span>{n.data.title}</span>
-          <span class="muted hide-sm">{n.data.kind}</span>
-          <span class="muted hide-sm">{n.data.readingTime}</span>
-          <span class="tbl-end">→</span>
+          <span class="muted">{n.data.source ?? n.data.readingTime}</span>
+          <span class="tbl-end">{n.data.href ? '↗' : '→'}</span>
         </a>
       </li>
     ))}
-    {items.length === 0 && (
-      <li class="caps muted tbl-row">Notes on AI-native design practice — coming soon.</li>
-    )}
+    {items.length === 0 && <li class="caps muted tbl-row">{empty}</li>}
   </ul>
 </section>
-
-<style>
-  .lab {
-    padding-bottom: var(--section);
-  }
-</style>

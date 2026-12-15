@@ -6,7 +6,7 @@ import { site } from '@/data/site';
 
 <Base title="About">
   <section class="page grid hero">
-    <div class="caps muted label">
+    <div class="caps muted">
       <span>(About)</span>
       <span>{site.city}, UA</span>
     </div>
@@ -19,19 +19,3 @@ import { site } from '@/data/site';
 
   <IndexColumns />
 </Base>
-
-<style>
-  .hero {
-    padding: clamp(120px, 18vw, 240px) var(--pad) clamp(120px, 14vw, 200px);
-  }
-  .label {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  @media (max-width: 900px) {
-    .label {
-      display: none;
-    }
-  }
-</style>

@@ -5,11 +5,15 @@ import { getLab } from '@/data/content';
 import { url } from '@/lib/url';
 
 export async function getStaticPaths() {
-  return (await getLab()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  return (await getLab())
+    .filter((entry) => !entry.data.href)
+    .map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const isArticle = entry.data.kind === 'Article';
 const date = entry.data.date.toLocaleDateString('en-GB', {
+  timeZone: 'UTC',
   day: '2-digit',
   month: 'short',
   year: 'numeric',
@@ -17,20 +21,24 @@ const date = entry.data.date.toLocaleDateString('en-GB', {
 ---
 
 <Base title={entry.data.title} description={entry.data.summary}>
-  <article class="page grid note">
+  <article class:list={['page grid note', { essay: isArticle }]}>
     <div class="caps muted meta">
       <a href={url('/lab')}>← Lab</a>
       <span>{entry.data.kind}</span>
-      <span>{date}</span>
-      <span>{entry.data.readingTime}</span>
+      <time datetime={entry.data.date.toISOString().slice(0, 10)}>{date}</time>
+      {entry.data.readingTime && <span>{entry.data.readingTime}</span>}
     </div>
-    <div class="from-3 body">
-      <h1 class="statement" data-split>
-        {entry.data.title}
-      </h1>
+    <div class:list={['body', isArticle ? 'from-2' : 'from-3']}>
+      <header>
+        <h1 class={isArticle ? 'title' : 'statement'} data-split>
+          {entry.data.title}
+        </h1>
+        {isArticle && <p class="thesis">{entry.data.summary}</p>}
+      </header>
       <div class="prose">
         <Content />
       </div>
+      {isArticle && <a class="caps" href={url('/lab')}>← Back to Lab</a>}
     </div>
   </article>
 </Base>
@@ -53,5 +61,92 @@ const date = entry.data.date.toLocaleDateString('en-GB', {
   }
   .prose {
     font-size: 1rem;
+  }
+  .essay .body {
+    max-width: 40rem;
+    align-items: flex-start;
+  }
+  .essay .title {
+    text-wrap: balance;
+  }
+  .essay .thesis {
+    margin-top: 24px;
+    color: var(--ph-ink);
+  }
+  .essay .prose {
+    width: 100%;
+    max-width: none;
+    text-wrap: pretty;
+  }
+  .essay .prose :global(h2) {
+    margin: 56px 0 16px;
+    font-size: var(--fs-thesis);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .essay :global(blockquote) {
+    margin: 40px 0;
+    padding-block: 24px;
+    border-block: 1px solid var(--rule);
+    font-size: var(--fs-statement);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .essay :global(dl) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--gutter);
+    margin: 32px 0;
+  }
+  .essay :global(dl > div),
+  .essay :global(li) {
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+  }
+  .essay :global(dt),
+  .essay :global(strong) {
+    font-weight: 600;
+  }
+  .essay :global(dd) {
+    margin: 4px 0 0;
+  }
+  .essay :global(ol) {
+    margin: 32px 0;
+    padding: 0;
+    list-style: none;
+  }
+  .essay :global(li) {
+    position: relative;
+    padding-left: 40px;
+    margin-top: 16px;
+  }
+  .essay :global(li)::before {
+    content: counter(list-item, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    font-size: var(--fs-caps);
+    line-height: 1.6rem;
+    color: var(--muted);
+  }
+  .essay :global(aside) {
+    margin-top: 40px;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+    color: var(--muted);
+    font-size: var(--fs-body);
+  }
+  @media (max-width: 900px) {
+    .note {
+      row-gap: 32px;
+    }
+    .meta {
+      position: static;
+      grid-column: 1 / -1;
+      flex-flow: row wrap;
+      gap: var(--gutter);
+    }
   }
 </style>

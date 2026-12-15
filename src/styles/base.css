@@ -78,6 +78,26 @@ h3 {
   }
 }
 
+/* Standard page heroes share the index baseline and reserve room for its intro.
+   Longer statements can use the lower whitespace before the section grows. */
+.page.hero {
+  --hero-top: clamp(120px, 18vw, 240px);
+  --hero-bottom: clamp(120px, 14vw, 200px);
+  min-height: calc(var(--hero-top) + 8rem + var(--hero-bottom));
+  padding-block: var(--hero-top) 64px;
+  align-items: start;
+}
+.page.hero > .caps {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+@media (max-width: 900px) {
+  .page.hero > .caps {
+    display: none;
+  }
+}
+
 /* ---------- type ---------- */
 .caps {
   font-size: var(--fs-caps);
@@ -140,6 +160,18 @@ h3 {
 }
 .tbl-end {
   text-align: right;
+}
+.tbl-compact .tbl-head {
+  display: block;
+}
+.tbl-compact .grid.tbl-row {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  column-gap: calc(var(--gutter) / 2);
+  white-space: nowrap;
+}
+.tbl-compact .tbl-row > :first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 @media (max-width: 900px) {
   .tbl-head .hide-sm,

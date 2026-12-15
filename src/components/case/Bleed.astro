@@ -8,11 +8,15 @@
 interface Props {
   size?: 'wide' | 'full' | 'end';
   tone?: 'none' | 'accent' | 'tint';
+  keepNav?: boolean; // keep the sticky aside (contents) visible while this block overlaps it
 }
-const { size = 'wide', tone = 'none' } = Astro.props;
+const { size = 'wide', tone = 'none', keepNav = false } = Astro.props;
 ---
 
-<div class:list={['bleed', size, tone !== 'none' && `tone-${tone}`]} data-bleed>
+<div
+  class:list={['bleed', size, tone !== 'none' && `tone-${tone}`]}
+  data-bleed={keepNav ? undefined : ''}
+>
   <slot />
 </div>
 

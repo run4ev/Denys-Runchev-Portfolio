@@ -7,8 +7,21 @@ import { site } from '@/data/site';
 ---
 
 <Base>
+  <div class="greeting" data-greeting aria-hidden="true" hidden>
+    <span class="title"></span>
+  </div>
+  <script is:inline>
+    // Cover the first paint only on direct visits, never during client-side navigation.
+    if (document.readyState === 'loading' && !location.hash &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const cover = document.currentScript.previousElementSibling;
+      cover.hidden = false;
+      // Fail open if the motion bundle never loads.
+      setTimeout(() => cover.remove(), 6000);
+    }
+  </script>
   <section class="page grid hero">
-    <div class="caps muted label">
+    <div class="caps muted">
       <span>(Index)</span>
       <span>2015—{new Date().getFullYear()}</span>
     </div>
@@ -24,19 +37,38 @@ import { site } from '@/data/site';
 
   <IndexColumns />
 
-  <WorkIndex />
-  <LabList limit={3} />
+  <div class="page grid tables">
+    <WorkIndex compact />
+    <LabList limit={3} />
+  </div>
 </Base>
 
 <style>
-  .hero {
-    padding: clamp(120px, 18vw, 240px) 0 clamp(120px, 14vw, 200px);
-    padding-inline: var(--pad);
+  .tables {
+    --cols: 2;
+    row-gap: var(--section);
+    padding-bottom: var(--section);
   }
-  .label {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+  @media (max-width: 900px) {
+    .tables {
+      --cols: 1;
+    }
+  }
+  .greeting:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    padding: var(--pad);
+    background: var(--bg);
+    text-align: center;
+    text-wrap: balance;
+  }
+  .greeting .title {
+    text-transform: none;
+    font-weight: 400;
+    line-height: 1.15;
   }
   .lead {
     display: flex;
@@ -45,10 +77,5 @@ import { site } from '@/data/site';
   }
   .intro {
     max-width: 440px;
-  }
-  @media (max-width: 900px) {
-    .label {
-      display: none;
-    }
   }
 </style>

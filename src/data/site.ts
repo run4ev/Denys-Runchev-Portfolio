@@ -6,9 +6,10 @@ export const site = {
   tagline: 'AI & Enterprise UX',
   description:
     'Denys Runchev — Principal Experience Designer. I design complex, AI-powered enterprise products people trust.',
-  email: 'hello@runchev.design', // TODO: confirm domain mailbox
-  linkedin: 'https://www.linkedin.com/in/', // TODO: add profile slug
-  cv: '/cv.pdf', // TODO: drop cv.pdf into /public
+  email: 'run4ev.work@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/denis-runchev/',
+  instagram: 'https://www.instagram.com/therunchev/',
+  cv: '/cv.pdf',
   city: 'Kyiv',
   timeZone: 'Europe/Kyiv',
   statement:
@@ -94,7 +95,7 @@ export const capabilities = [
   { name: 'Enterprise UX', items: ['Data-dense tools', 'Role-based workflows'] },
   { name: 'AI-native UX', items: ['Copilots & agents', 'Trust & control'] },
   { name: 'Design systems', items: ['Governance'] },
-  { name: 'AI in design teams', items: ['Workflows & tooling'] },
+  { name: 'UX research', items: ['Interviews & surveys'] },
 ] as const;
 
 export const education = [

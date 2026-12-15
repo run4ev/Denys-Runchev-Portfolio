@@ -10,7 +10,8 @@
 ## Next (v1 launch)
 
 - [ ] Interstack: real copy, metrics, brand designer credit, exported images / hero video (Figma)
-- [ ] `public/cv.pdf`, LinkedIn URL, final domain + mailbox in `src/data/site.ts`
+- [x] `public/cv.pdf` and LinkedIn URL
+- [ ] Confirm final domain and mailbox in `src/data/site.ts`
 - [ ] Portrait on About (optional)
 - [ ] Mobile pass: compact header (name + menu + dot), case aside as collapsible
 - [ ] Real OG image per case (generate at build)
