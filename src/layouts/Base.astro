@@ -17,6 +17,7 @@ interface Props {
   /** inline CSS custom properties, e.g. case theme */
   vars?: string;
   footer?: boolean;
+  satin?: boolean;
   /** browser UI colour on mobile, e.g. a case's accent */
   themeColor?: string;
 }
@@ -26,6 +27,7 @@ const {
   image = '/og.png',
   vars,
   footer = true,
+  satin = true,
   themeColor = '#f8f6f2',
 } = Astro.props;
 const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.title}`;
@@ -52,6 +54,7 @@ const ogImage = image.startsWith('/') ? url(image) : image;
     <ClientRouter />
   </head>
   <body style={vars}>
+    {satin && <canvas id="satin" aria-hidden="true"></canvas>}
     <a class="skip caps" href="#main">
       Skip to content
     </a>
@@ -62,11 +65,50 @@ const ogImage = image.startsWith('/') ? url(image) : image;
     {footer && <Footer />}
     <script>
       import '@/scripts/motion';
+      import { mountSatin } from '@/scripts/satin';
+
+      document.addEventListener('astro:page-load', () => {
+        const canvas = document.querySelector<HTMLCanvasElement>('#satin');
+        if (!canvas) return;
+        const root = document.documentElement;
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+        let stop: (() => void) | undefined;
+        function sync() {
+          if (reduced.matches || root.dataset.theme === 'dark') {
+            stop?.();
+            stop = undefined;
+          } else if (canvas) {
+            stop ??= mountSatin(canvas);
+          }
+        }
+        const theme = new MutationObserver(sync);
+        theme.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+        reduced.addEventListener('change', sync);
+        sync();
+        document.addEventListener(
+          'astro:before-swap',
+          () => {
+            theme.disconnect();
+            reduced.removeEventListener('change', sync);
+            stop?.();
+          },
+          { once: true },
+        );
+      });
     </script>
   </body>
 </html>
 
 <style>
+  #satin {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    visibility: hidden;
+  }
   .skip {
     position: absolute;
     left: -9999px;
