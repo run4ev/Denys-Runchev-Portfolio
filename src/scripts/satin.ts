@@ -291,11 +291,19 @@ const link = (gl: WebGL2RenderingContext, fragmentSource: string): Program | nul
   return { program, uniforms };
 };
 
+// Production CSS can shorten six-digit hex tokens to #rgb.
+function readColor(value: string) {
+  const hex = value.trim().replace(/^#([a-f\d])([a-f\d])([a-f\d])$/i, '#$1$1$2$2$3$3');
+  if (!/^#[a-f\d]{6}$/i.test(hex)) return null;
+  return toLab([1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16) / 255));
+}
+
 export function mountSatin(canvas: HTMLCanvasElement) {
   const container = canvas;
   const style = getComputedStyle(document.documentElement);
-  const white = style.getPropertyValue('--surface').trim();
-  const paper = style.getPropertyValue('--bg').trim();
+  const white = readColor(style.getPropertyValue('--surface'));
+  const paper = readColor(style.getPropertyValue('--bg'));
+  if (!white || !paper) return undefined; // Keep the CSS background visible.
   const settings = {
     colors: [white, paper, white, white, paper],
     type: 0,
@@ -341,10 +349,7 @@ export function mountSatin(canvas: HTMLCanvasElement) {
   const fieldSize = { width: 0, height: 0 };
 
   const ramp = new Float32Array(MAX_COLORS * 3);
-  settings.colors.forEach((hex, i) => {
-    const rgb = [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16) / 255);
-    ramp.set(toLab(rgb), i * 3);
-  });
+  settings.colors.forEach((color, i) => ramp.set(color, i * 3));
   const view = { width: 1, height: 1, ratio: 1 };
 
   const stirs = new Float32Array(MAX_STIRS * 4);
@@ -572,10 +577,8 @@ export function mountSatin(canvas: HTMLCanvasElement) {
   window.addEventListener('pointerdown', onPointerDown, { passive: true });
   document.documentElement.addEventListener('pointerleave', onPointerLeave);
   document.addEventListener('visibilitychange', onVisibility);
-  resize();
-  canvas.style.visibility = 'visible';
-
-  return () => {
+  const stop = () => {
+    canvas.removeEventListener('webglcontextlost', stop);
     cancelAnimationFrame(raf);
     canvas.style.visibility = 'hidden';
     resizeObserver.disconnect();
@@ -591,4 +594,13 @@ export function mountSatin(canvas: HTMLCanvasElement) {
     gl.deleteProgram(composite.program);
     if (!canvas.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext();
   };
+
+  resize();
+  if (gl.getError() !== gl.NO_ERROR || gl.isContextLost()) {
+    stop();
+    return undefined;
+  }
+  canvas.addEventListener('webglcontextlost', stop);
+  canvas.style.visibility = 'visible';
+  return stop;
 }
