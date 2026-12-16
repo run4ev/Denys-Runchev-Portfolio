@@ -8,7 +8,7 @@
  * ≤900px: statement and caption sit above / below a horizontally scrollable board.
  * Must be a direct child of <Section> / the content column.
  */
-export type SitemapStatus = 'mvp' | 'next' | 'tbd' | 'root';
+export type SitemapStatus = 'mvp' | 'next' | 'tbd' | 'root' | 'plain';
 export interface SitemapData {
   width: number;
   height: number;
@@ -18,32 +18,41 @@ export interface SitemapData {
 }
 interface Props {
   data: SitemapData;
+  heading?: string;
   statement?: string;
   statementX?: number; // design px from the board's left edge
   caption?: string;
   captionX?: number;
   captionY?: number;
   label?: string;
+  statementLead?: number; // px above the statement (desktop: margin; mobile: same)
 }
 const {
   data,
+  heading,
   statement,
   statementX = 282,
   caption,
   captionX = 285,
   captionY = 846,
   label = 'Product sitemap',
+  statementLead = 0,
 } = Astro.props;
 const { width: W, height: H } = data;
 const px = (v: number) => `${((v / W) * 100).toFixed(4)}cqw`;
 const pctX = (v: number) => `${((v / W) * 100).toFixed(4)}%`;
 const pctY = (v: number) => `${((v / H) * 100).toFixed(4)}%`;
-const statusName = { mvp: 'MVP', next: 'After MVP', tbd: 'To be decided', root: '' };
+const statusName = { mvp: 'MVP', next: 'After MVP', tbd: 'To be decided', root: '', plain: '' };
 ---
 
-<figure class="sitemap" style={`--board:${W}`} data-reveal>
+<figure
+  class="sitemap"
+  style={`--board:${W};--statement-lead:${statementLead}px`}
+  data-reveal
+>
   {statement && (
     <p class="thesis statement" style={`--sx:${pctX(statementX)}`}>
+      {heading && <span class="caps muted">{heading}</span>}
       {statement}
     </p>
   )}
@@ -63,7 +72,7 @@ const statusName = { mvp: 'MVP', next: 'After MVP', tbd: 'To be decided', root: 
           >
             {s !== 'root' && <i class="dot" aria-hidden="true" />}
             <span class="text">{n.label}</span>
-            {s !== 'root' && <span class="visually-hidden">({statusName[s]})</span>}
+            {statusName[s] && <span class="visually-hidden">({statusName[s]})</span>}
           </span>
         );
       })}
@@ -155,6 +164,14 @@ const statusName = { mvp: 'MVP', next: 'After MVP', tbd: 'To be decided', root: 
     border-radius: 50%;
     background: var(--case-accent);
   }
+  .board:has(.plain) .root {
+    color: var(--case-ink);
+  }
+  @media (min-width: 901px) {
+    .sitemap:has(.plain) .caption {
+      max-width: 28%;
+    }
+  }
   .next .dot {
     background: var(--status-next);
   }
@@ -173,7 +190,11 @@ const statusName = { mvp: 'MVP', next: 'After MVP', tbd: 'To be decided', root: 
     left: var(--sx);
     top: 0;
     width: 235px;
-    margin: 0;
+    margin: var(--statement-lead, 0px) 0 0;
+  }
+  .statement .caps {
+    display: block;
+    margin-bottom: var(--gutter);
   }
   .caption {
     position: absolute;

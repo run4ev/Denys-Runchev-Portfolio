@@ -1,0 +1,166 @@
+---
+/**
+ * People Management System case: who moves a candidate forward (agency vs hospital lanes) and
+ * the order statuses it drives. Redrawn from the product's status spec. Static, theme-aware;
+ * scrolls sideways on narrow screens.
+ */
+const candidate = [
+  { lane: 'agency', status: 'Applied', alt: 'Not applied' },
+  { lane: 'hospital', status: 'Shortlisted' },
+  { lane: 'hospital', status: 'Offered', alt: 'Rejected' },
+  { lane: 'agency', status: 'Accepted', alt: 'Rejected' },
+  { lane: 'hospital', status: 'Onboarded', alt: 'Rejected' },
+];
+const order = [
+  { status: 'Incomplete' },
+  { status: 'Open' },
+  { status: 'In progress', group: true },
+  { status: 'Offer pending', group: true },
+  { status: 'Offer accepted', group: true },
+  { status: 'Filled' },
+  { status: 'Closed' },
+];
+const lanes = [
+  { key: 'agency', label: 'Agency sets' },
+  { key: 'hospital', label: 'Hospital sets' },
+];
+---
+
+<figure
+  class="sm"
+  role="img"
+  aria-label="Candidate statuses alternate between the two sides: the agency applies, the hospital shortlists and offers, the agency accepts and the hospital onboards; each later step can end in Rejected. The order moves from Incomplete and Open through three In progress states to Filled and Closed."
+  data-reveal
+>
+  <div class="scroll" tabindex="0" aria-label="Status model, scrolls sideways">
+    <div class="board">
+      <span class="caps head">Candidate</span>
+      {candidate.map((_, i) => (
+        <span class="caps muted head">{String(i + 1).padStart(2, '0')}</span>
+      ))}
+      {lanes.map((lane) => (
+        <>
+          <span class="caps muted lane">{lane.label}</span>
+          {candidate.map((c) => (
+            <span class="slot">
+              {c.lane === lane.key && (
+                <>
+                  <span class="chip caps">{c.status}</span>
+                  {c.alt && <span class="alt caps muted">or {c.alt}</span>}
+                </>
+              )}
+            </span>
+          ))}
+        </>
+      ))}
+    </div>
+    <div class="orders">
+      <span class="caps head">Order</span>
+      <ol>
+        {order.map((o) => (
+          <li class:list={['caps', { group: o.group }]}>{o.status}</li>
+        ))}
+      </ol>
+    </div>
+  </div>
+  <figcaption class="caps muted">
+    Status model · the same labels on both sides · redrawn from the status spec
+  </figcaption>
+</figure>
+
+<style>
+  .sm {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .scroll {
+    overflow-x: auto;
+    padding-block: calc(var(--gutter) - 1px);
+    background: var(--ph-2);
+    --muted-label: color-mix(in srgb, var(--muted) 95%, var(--fg));
+  }
+  .scroll .muted {
+    color: var(--muted-label);
+  }
+  .board,
+  .orders {
+    min-width: 56rem;
+    padding-inline: calc(var(--gutter) + 10px) var(--gutter);
+    display: grid;
+    column-gap: 8px;
+  }
+  .board {
+    padding-block: var(--gutter) calc(var(--gutter) + 20px);
+    grid-template-columns: 110px repeat(5, minmax(0, 1fr));
+  }
+  .head {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .lane {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .slot {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .chip {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--fg);
+  }
+  .alt {
+    padding-left: 10px;
+  }
+  .orders {
+    grid-template-columns: 110px minmax(0, 1fr);
+    padding-bottom: calc(var(--gutter) * 2 / 3);
+  }
+  .orders .head {
+    border: 0;
+    padding-top: 6px;
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  li {
+    position: relative;
+    padding: 14px 12px 10px 0;
+    border-top: 2px solid var(--fg);
+    line-height: 1.35;
+  }
+  li::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--ph-2);
+    border: 2px solid var(--fg);
+  }
+  li.group {
+    border-top-color: var(--case-accent);
+  }
+  li.group::before {
+    border-color: var(--case-accent);
+    background: var(--case-accent);
+  }
+  li:last-child::before {
+    background: var(--fg);
+  }
+</style>

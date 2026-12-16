@@ -1,0 +1,158 @@
+---
+/**
+ * People Management System case: the six pain themes against the journey-map screens where
+ * each one showed up. Presence only, no counts (counts per screen are not verified).
+ */
+const screens = [
+  'Home',
+  'Users',
+  'Order',
+  'Template',
+  'Candidate',
+  'Timesheet',
+  'Invoice',
+  'Reports',
+  'Mail',
+];
+const themes: { n: string; name: string; on: string[] }[] = [
+  {
+    n: '01',
+    name: 'Slow and silent',
+    on: ['Home', 'Order', 'Template', 'Candidate', 'Timesheet', 'Reports'],
+  },
+  { n: '02', name: 'Order creation fights back', on: ['Order', 'Template'] },
+  { n: '03', name: 'Hidden information', on: ['Order', 'Candidate', 'Reports'] },
+  { n: '04', name: 'Setup overhead', on: ['Users'] },
+  { n: '05', name: 'Finance gaps', on: ['Invoice', 'Reports'] },
+  { n: '06', name: 'Weak communication', on: ['Timesheet', 'Mail'] },
+];
+const totals = screens.map((s) => themes.filter((t) => t.on.includes(s)).length);
+const max = Math.max(...totals);
+const summary = themes.map((t) => `${t.name}: ${t.on.join(', ')}`).join('. ');
+---
+
+<figure class="pm" data-reveal>
+  <div class="scroll" tabindex="0" aria-label="Pain themes by screen, scrolls sideways">
+    <table>
+      <caption class="sr-only">{`Pain themes by journey-map screen. ${summary}.`}</caption>
+      <thead>
+        <tr>
+          <th scope="col" class="caps muted">
+            Theme
+          </th>
+          {screens.map((s) => (
+            <th scope="col" class="caps muted">
+              {s}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {themes.map((t) => (
+          <tr>
+            <th scope="row" class="caps">
+              <span class="muted">{t.n}</span> {t.name}
+            </th>
+            {screens.map((s) => (
+              <td>
+                {t.on.includes(s) ? (
+                  <span class="dot on" aria-label="yes" />
+                ) : (
+                  <span class="dot" aria-label="no" />
+                )}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row" class="caps muted">
+            Themes per screen
+          </th>
+          {totals.map((n) => (
+            <td>
+              <span class="bar" style={`--h:${(n / max) * 100}%`} aria-hidden="true" />
+              <span class="caps">{n}</span>
+            </td>
+          ))}
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+  <figcaption class="caps muted">
+    Where each theme showed up on the journey map · order, candidate and reports screens collect the
+    most
+  </figcaption>
+</figure>
+
+<style>
+  .pm {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .scroll {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  th,
+  td {
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+    font-weight: 400;
+  }
+  thead th {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 12px;
+  }
+  th:first-child {
+    width: 28%;
+    text-align: left;
+    padding-left: 0;
+  }
+  .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+  }
+  .dot.on {
+    width: 14px;
+    height: 14px;
+    background: var(--case-accent);
+    border-color: var(--case-accent);
+  }
+  tfoot td {
+    border-bottom: 0;
+    vertical-align: bottom;
+    height: 72px;
+  }
+  tfoot th {
+    border-bottom: 0;
+    vertical-align: bottom;
+  }
+  .bar {
+    display: block;
+    width: 18px;
+    height: calc(var(--h) * 0.4);
+    margin: 0 auto 6px;
+    background: var(--fg);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+</style>

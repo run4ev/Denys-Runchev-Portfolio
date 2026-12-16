@@ -1,0 +1,110 @@
+---
+/**
+ * People Management System case: requests captured in discovery traced to features that are
+ * live in the product today. Each row: request → feature, with a "Live" marker.
+ */
+interface Props {
+  items: { asked: string; live: string }[];
+  title?: string;
+}
+const { items, title = 'Requested in discovery → live in the product' } = Astro.props;
+---
+
+<figure class="trace" data-reveal>
+  <div class="caps head">
+    <span class="muted">{title.split('→')[0]}</span>
+    <span aria-hidden="true"></span>
+    <span class="muted">{title.split('→')[1] ?? ''}</span>
+  </div>
+  <ol>
+    {items.map((r, i) => (
+      <li>
+        <span class="asked">
+          <span class="caps muted n">{String(i + 1).padStart(2, '0')}</span>
+          {r.asked}
+        </span>
+        <span class="arrow" aria-label="now live as">
+          →
+        </span>
+        <span class="live">
+          {r.live}
+          <span class="caps tag">Live</span>
+        </span>
+      </li>
+    ))}
+  </ol>
+  <figcaption class="caps muted">
+    Discovery requests (2022) matched to the product’s public help centre
+  </figcaption>
+</figure>
+
+<style>
+  .trace {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .head,
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1.2fr);
+    gap: 12px;
+    align-items: baseline;
+  }
+  .head {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .asked {
+    color: var(--muted);
+  }
+  .n {
+    display: inline-block;
+    width: 28px;
+  }
+  .arrow {
+    color: var(--case-accent);
+    text-align: center;
+  }
+  .live {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .tag {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tag::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--case-accent);
+  }
+
+  @media (max-width: 560px) {
+    .head {
+      display: none;
+    }
+    li {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+    .arrow {
+      display: none;
+    }
+  }
+</style>
