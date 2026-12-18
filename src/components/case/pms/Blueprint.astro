@@ -1,0 +1,226 @@
+---
+/**
+ * People Management System case: simplified redraw of the AS-IS service blueprint.
+ * Stages across, lanes down (front stage · line of visibility · back stage · touchpoints ·
+ * pain points). Drawn on a fixed minimum width; scrolls sideways on narrow screens.
+ */
+const stages = [
+  'Order creation',
+  'Release',
+  'Candidates',
+  'Offer and onboarding',
+  'Timesheets',
+  'Invoicing and payment',
+];
+const lanes: { key: string; label: string; cells: string[]; kind?: 'back' | 'touch' | 'pain' }[] = [
+  {
+    key: 'hospital',
+    label: 'Hospital',
+    cells: [
+      'Creates an order from scratch or a template',
+      'Releases the order to agencies',
+      'Reviews profiles and credentials',
+      'Interviews and makes an offer',
+      'Approves timesheets',
+      'Receives the invoice and pays',
+    ],
+  },
+  {
+    key: 'agency',
+    label: 'Agency',
+    cells: [
+      '—',
+      'Gets an email about the order',
+      'Submits candidate profiles',
+      'Accepts the offer, clears credentials',
+      'Submits timesheets',
+      'Bills the platform',
+    ],
+  },
+  {
+    key: 'platform',
+    label: 'Platform team',
+    kind: 'back',
+    cells: [
+      'Configures orgs, skills and rates',
+      'Sends email notifications',
+      'Supports both sides',
+      'Tracks candidate statuses',
+      'Follows up on missing timesheets',
+      'Invoices the facility, pays the agency',
+    ],
+  },
+  {
+    key: 'touch',
+    label: 'Touchpoints',
+    kind: 'touch',
+    cells: [
+      'Product · Excel upload',
+      'Email',
+      'Product',
+      'Product · email',
+      'Product · group mail',
+      'Product · Excel export · print',
+    ],
+  },
+  {
+    key: 'pain',
+    label: 'Pain points',
+    kind: 'pain',
+    cells: [
+      'Too many clicks from a template; credentials locked until tab one is complete',
+      'Notifications hard to set up',
+      'Job details only on hover; slow to load',
+      'Initial order and extension look the same',
+      'Pasting from Excel breaks group mail',
+      'Invoice prints one page; one manual invoice a day',
+    ],
+  },
+];
+---
+
+<figure class="bp" data-reveal>
+  <div class="scroll" role="region" tabindex="0" aria-label="Service blueprint, scroll horizontally for more stages">
+    <table class="board" aria-label="Legacy staffing workflow">
+      <thead>
+        <tr>
+          <th class="caps lane" scope="col">Stage</th>
+          {stages.map((stage, i) => (
+            <th class="stage" scope="col">
+              <span class="caps number">{String(i + 1).padStart(2, '0')}</span>
+              {stage}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {lanes.map((lane) => (
+          <>
+            {lane.kind === 'back' && (
+              <tr>
+                <td colspan={stages.length + 1} class="visibility">
+                  <span class="caps">Line of visibility</span>
+                </td>
+              </tr>
+            )}
+            <tr class={lane.kind}>
+              <th class="lane" scope="row">{lane.label}</th>
+              {lane.cells.map((cell) => <td>{cell}</td>)}
+            </tr>
+          </>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="caps muted">
+    AS-IS service blueprint, simplified · pain points from the journey map
+  </figcaption>
+</figure>
+
+<style>
+  .bp {
+    --space: calc(var(--gutter) / 2);
+    --muted-label: color-mix(in srgb, var(--muted) 95%, var(--fg));
+    margin: 0;
+    background: var(--ph-2);
+    padding-block: calc(var(--gutter) - 1px);
+  }
+  figcaption {
+    color: var(--muted-label);
+  }
+  .scroll {
+    overflow-x: auto;
+    padding: var(--gutter) calc(var(--pad) - var(--space));
+  }
+  .board {
+    width: 100%;
+    min-width: 62rem;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+    font-size: var(--fs-body);
+    line-height: 1.45;
+  }
+  th, td {
+    padding: var(--space);
+    vertical-align: top;
+  }
+  th {
+    text-align: inherit;
+    font-weight: 600;
+  }
+  .lane {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 8rem;
+    background: var(--ph-2);
+  }
+  thead .lane {
+    vertical-align: bottom;
+    color: var(--muted-label);
+    font-weight: 400;
+  }
+  .stage {
+    position: relative;
+  }
+  .number {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    margin-bottom: var(--space);
+    background: var(--case-accent);
+    color: var(--case-ink);
+    border-radius: 50%;
+  }
+  .stage:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--space) + 1rem);
+    left: calc(var(--space) + 2rem);
+    right: calc(-1 * var(--space));
+    border-top: 1px solid var(--case-accent);
+  }
+  tbody tr > * {
+    border-top: 1px solid var(--line);
+  }
+  tbody tr:first-child > * {
+    border-color: var(--rule);
+  }
+  .visibility {
+    padding: var(--space) 0;
+    position: relative;
+  }
+  .visibility::before {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1px;
+    background: repeating-linear-gradient(to right, var(--muted) 0 2px, transparent 2px 3px);
+  }
+  .visibility span {
+    position: sticky;
+    left: 0;
+    padding-inline: var(--space) calc(var(--space) / 4);
+    background: var(--ph-2);
+    color: var(--muted-label);
+  }
+  .touch td {
+    color: var(--ph-ink);
+  }
+  .pain > * {
+    padding-block: var(--gutter);
+    background: color-mix(in srgb, var(--case-accent) 9%, var(--bg));
+  }
+  @media (max-width: 900px) {
+    .lane {
+      width: 6rem;
+    }
+    .board {
+      min-width: 72rem;
+    }
+  }
+</style>

@@ -1,0 +1,170 @@
+---
+const parties = [
+  {
+    name: 'Hospitals',
+    roles: 'Org admin · manager · finance',
+    does: 'Post orders, review candidates, make offers, approve timesheets and pay invoices.',
+    icon: 'M4 21V3h16v18H4Z M9 9h6 M12 6v6 M10 21v-5h4v5',
+  },
+  {
+    name: 'Platform team',
+    roles: 'Admins · support · finance',
+    does: 'Configure the platform, train users, invoice hospitals and pay agencies.',
+    icon: 'M2 7l10-5 10 5-10 5-10-5Z M2 12l10 5 10-5 M2 17l10 5 10-5',
+    hub: true,
+  },
+  {
+    name: 'Staffing agencies',
+    roles: 'Agency admin · recruiter',
+    does: 'Submit candidates for open orders, send timesheets and bill the platform.',
+    icon: 'M13 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z M2 21v-1a7 6 0 0 1 14 0v1 M16 4a4 4 0 0 1 0 8 M18 15q4 1 4 6',
+  },
+];
+const exchanges = [
+  [
+    ['Hospitals', 'Platform', 'Orders, offers, timesheet approvals and payments'],
+    ['Platform', 'Hospitals', 'Candidates, timesheets and invoices'],
+  ],
+  [
+    ['Platform', 'Agencies', 'Released orders, offers and payments'],
+    ['Agencies', 'Platform', 'Candidates, credentials, timesheets and bills'],
+  ],
+];
+---
+
+<figure class="eco" data-reveal>
+  <div class="track">
+    <div class="parties">
+      {parties.map(({ name, roles, does, icon, hub }) => (
+        <div class:list={['party', { hub }]}>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+            <path d={icon} />
+          </svg>
+          <strong>{name}</strong>
+          <span class="caps">{roles}</span>
+          <p>{does}</p>
+        </div>
+      ))}
+    </div>
+    <div class="exchanges">
+      {exchanges.map((pair) => (
+        <dl>
+          {pair.map(([sender, receiver, items]) => (
+            <div>
+              <dt class="caps">
+                {sender} <span aria-hidden="true">→</span><span class="direction"> to </span> {receiver}
+              </dt>
+              <dd>{items}</dd>
+            </div>
+          ))}
+        </dl>
+      ))}
+    </div>
+  </div>
+  <figcaption class="caps muted">
+    Three sides, one order · redrawn from the discovery blueprint
+  </figcaption>
+</figure>
+
+<style>
+  .eco {
+    container-type: inline-size;
+    margin: 0;
+  }
+  figcaption {
+    margin-top: calc(var(--gutter) / 2);
+  }
+  .track {
+    background: var(--ph-2);
+    padding: var(--gutter);
+    line-height: 1.45;
+  }
+  .parties, .exchanges {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--gutter);
+  }
+  .party {
+    position: relative;
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    gap: calc(var(--gutter) / 4);
+    padding: calc(var(--gutter) * 0.75);
+    background: var(--surface);
+  }
+  .hub {
+    background: var(--case-accent);
+    color: var(--case-ink);
+  }
+  .party:not(:last-child)::after {
+    content: '↔' / '';
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    width: var(--gutter);
+    transform: translateY(-50%);
+    text-align: center;
+    color: var(--fg);
+  }
+  strong {
+    font-size: var(--fs-thesis);
+    font-weight: 500;
+    line-height: 1.1;
+    margin-top: calc(var(--gutter) / 2);
+  }
+  .party:not(.hub) .caps, dt {
+    color: var(--ph-ink);
+  }
+  p {
+    margin: calc(var(--gutter) / 2) 0 0;
+  }
+  .exchanges {
+    grid-template-columns: 1fr 1fr;
+    margin-top: var(--gutter);
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    gap: calc(var(--gutter) / 2);
+  }
+  dl > div {
+    border-top: 1px solid var(--line);
+    padding-top: calc(var(--gutter) / 2);
+  }
+  dd {
+    margin: calc(var(--gutter) / 4) 0 0;
+    text-wrap: pretty;
+  }
+  .direction {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  @container (max-width: 40rem) {
+    .parties, .exchanges {
+      grid-template-columns: 1fr;
+    }
+    .party {
+      grid-template-columns: auto 1fr;
+      grid-template-rows: auto;
+      grid-row: auto;
+      column-gap: calc(var(--gutter) / 2);
+    }
+    strong, p {
+      margin: 0;
+    }
+    .party .caps, p {
+      grid-column: 2;
+    }
+    .party:not(:last-child)::after {
+      content: '↕' / '';
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      line-height: var(--gutter);
+    }
+  }
+</style>

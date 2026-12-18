@@ -16,6 +16,7 @@ interface Props {
 }
 const { entry, index, total, next, locked = false } = Astro.props;
 const d = entry.data;
+const staffing = entry.id === 'people-management-system';
 const pad = (n: number) => String(n).padStart(2, '0');
 const vars = `--case-accent:${d.theme.accent};--case-ink:${d.theme.heroInk};--case-tint:${d.theme.tint}`;
 ---
@@ -24,10 +25,10 @@ const vars = `--case-accent:${d.theme.accent};--case-ink:${d.theme.heroInk};--ca
   <div class="progress" aria-hidden="true">
     <span data-progress></span>
   </div>
-  <article class="case page" data-progress-target>
+  <article class:list={['case page', { staffing }]} data-progress-target>
     {d.heroImage ? (
       <>
-        <section class="grid split-hero" data-snap-hero>
+        <section class:list={['grid split-hero', { still: !d.heroImage.video }]} data-snap-hero>
           <div class="split-text">
             <div class="caps back">
               <a href={url('/work')}>← Work</a>
@@ -61,11 +62,13 @@ const vars = `--case-accent:${d.theme.accent};--case-ink:${d.theme.heroInk};--ca
             )}
           </div>
         </section>
-        <div class="grid split-overview">
-          <div class="from-2" data-snap-target="28">
-            <CaseOverview data={d} />
+        {!staffing && (
+          <div class="grid split-overview">
+            <div class="from-2" data-snap-target="28">
+              <CaseOverview data={d} />
+            </div>
           </div>
-        </div>
+        )}
       </>
     ) : (
       <section class:list={['grid hero', { staged: d.stage }]} data-case-hero>
@@ -114,12 +117,17 @@ const vars = `--case-accent:${d.theme.accent};--case-ink:${d.theme.heroInk};--ca
       </aside>
 
       <div class="from-2 content" data-split-scope data-parallax-scope>
+        {staffing && d.heroImage && (
+          <div data-snap-target="28">
+            <CaseOverview data={d} />
+          </div>
+        )}
         {!d.stage && !d.heroImage && <CaseOverview data={d} />}
         <slot />
       </div>
     </div>
 
-    {d.credits.length > 0 && (
+    {!staffing && d.credits.length > 0 && (
       <section class="grid caps credits rule">
         <span>Credits</span>
         {d.credits.map((c) => (
@@ -132,7 +140,7 @@ const vars = `--case-accent:${d.theme.accent};--case-ink:${d.theme.heroInk};--ca
       </section>
     )}
 
-    {next && (
+    {!staffing && next && (
       <a href={url(`/work/${next.id}`)} class="grid next rule">
         <span class="caps">
           <span class="muted">End of project ↳</span>
@@ -306,6 +314,49 @@ const vars = `--case-accent:${d.theme.accent};--case-ink:${d.theme.heroInk};--ca
   }
   .split-media :global(.frame) {
     aspect-ratio: auto !important;
+  }
+  .staffing .split-media :global(img) {
+    object-position: 69% 50%;
+  }
+  .staffing :global(.schedule-device) {
+    width: 90%;
+    margin-inline: auto;
+  }
+  .staffing .content > :global(#product.section) {
+    margin-top: 100px;
+  }
+  .staffing :global(.order-device) {
+    width: 80%;
+    margin-inline: auto 0;
+    mask-image: linear-gradient(to bottom, var(--fg) 70%, transparent);
+  }
+  .staffing .body {
+    padding-top: 42px;
+  }
+  .staffing .content > :global(.section + .section) {
+    margin-top: var(--section);
+  }
+  .staffing .content > :global(:is(#ecosystem, #discovery, #direction, #system).section) {
+    padding-top: 0;
+  }
+  .staffing .content > :global(#system.section) {
+    margin-top: 64px;
+  }
+  .staffing .toc :global(a) {
+    opacity: 1;
+  }
+  @media (max-width: 900px) {
+    .staffing .aside {
+      display: none;
+    }
+  }
+  @media (min-width: 901px) {
+    .split-hero.still {
+      /* Keep “management” on one line and allow the intro to fit on short screens. */
+      grid-template-columns: minmax(calc(6 * var(--fs-title)), 1fr) repeat(3, minmax(0, 1fr));
+      height: auto;
+      min-height: max(560px, 100svh);
+    }
   }
   .split-overview {
     padding-top: 42px;

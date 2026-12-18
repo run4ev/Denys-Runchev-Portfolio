@@ -1,0 +1,372 @@
+---
+title: people management system
+order: 2
+summary: Healthcare staffing — enterprise UX and design leadership
+intro: I redesigned how hospitals and agencies track a staffing order, then grew the design team from one to six as the work expanded across five delivery teams.
+year: 2022–2023
+duration: ~17 months
+role: Lead Experience Designer
+team: 1 → 6 designers · 5 agile teams
+scope: Discovery → interaction design → user acceptance testing
+result: Shared status model and design system
+domain: Healthcare workforce · vendor management
+market: US · health systems
+users: Hospitals · staffing agencies · platform team
+platforms: Web app · light and dark themes
+deliverables:
+  - Stakeholder workshops and support analysis
+  - Service blueprint and journey map
+  - Information architecture
+  - Order lifecycle maps
+  - Staffing product UX/UI
+  - Design system foundations in Figma
+tags: [Enterprise UX, Research, IA, Design system, Leadership]
+access: public
+draft: true
+heroImage:
+  src: ../../assets/cases/people-management-system/figma-podium.webp
+  alt: A laptop on a round podium showing the staffing dashboard, candidate and invoice charts and My Tasks
+theme:
+  accent: '#2A5FE6'
+  heroInk: '#FFFFFF'
+  tint: '#E4EAF8'
+credits:
+  - { role: Lead experience designer, name: Denys Runchev }
+  - { role: UX designers, name: Five designers }
+  - { role: Client, name: US healthcare workforce company }
+next: interstack-b
+---
+
+{/* Anonymised per the client agreement: never name the client, its products, people or logo
+here. Use "a US healthcare workforce company" / "People Management System". Screens come from
+the Figma page with the product logo masked; names in them are placeholder data. */}
+
+import Media from '@/components/Media.astro';
+import Section from '@/components/case/Section.astro';
+import SubSection from '@/components/case/SubSection.astro';
+import Steps from '@/components/case/Steps.astro';
+import Stats from '@/components/case/Stats.astro';
+import Rows from '@/components/case/Rows.astro';
+import Bleed from '@/components/case/Bleed.astro';
+import Split from '@/components/case/Split.astro';
+import Strip from '@/components/case/Strip.astro';
+import { guidelines } from '@/data/pms-guidelines';
+import Ecosystem from '@/components/case/pms/Ecosystem.astro';
+import Blueprint from '@/components/case/pms/Blueprint.astro';
+import OrderFlow from '@/components/case/pms/OrderFlow.astro';
+import StatusModel from '@/components/case/pms/StatusModel.astro';
+import PainMatrix from '@/components/case/pms/PainMatrix.astro';
+import Sitemap from '@/components/case/Sitemap.astro';
+import { staffingMap, staffingLabel } from '@/data/staffing-sitemap';
+import Trace from '@/components/case/pms/Trace.astro';
+
+import ordersDevices from '@/assets/cases/people-management-system/figma-orders.webp';
+import orderLaptop from '@/assets/cases/people-management-system/figma-order.webp';
+import widgetPool from '@/assets/cases/people-management-system/figma-pool.webp';
+import scheduleDisplay from '@/assets/cases/people-management-system/figma-schedule.webp';
+
+<Section
+  id="context"
+  rule={false}
+  n="01"
+  label="Context"
+  thesis="Using the old system meant remembering where actions were hidden."
+>
+  <Fragment slot="body">
+    <p>
+      A US healthcare workforce company was modernising the software hospitals used to hire
+      temporary clinicians. The old interface was slow to respond, and the same action could be
+      hard to find on different screens. Yet experienced teams depended on the way they could
+      configure the product. How much could we change without making them relearn their jobs?
+    </p>
+    <p>
+      I joined at discovery as the only designer on the project, with support from a design expert.
+      I led client workshops, shaped the UX strategy and designed the initial wireframes,
+      interaction model and visual language.
+    </p>
+  </Fragment>
+  <Media
+    src={ordersDevices}
+    ratio={`${ordersDevices.width} / ${ordersDevices.height}`}
+    sizes="(max-width: 900px) 100vw, 75vw"
+    tint="transparent"
+    alt="Order Management on a laptop, with an open order's details, comments and credentials, next to two phones showing the order list and the same order"
+  />
+  <Stats
+    items={[
+      { value: '5 wk', label: 'Discovery' },
+      { value: '~17 mo', label: 'Engagement' },
+      { value: '5', label: 'Delivery teams' },
+      { value: '1 → 6', label: 'Designers' },
+    ]}
+  />
+</Section>
+
+<Section
+  id="ecosystem"
+  rule={false}
+  n="02"
+  label="Ecosystem"
+  thesis="A single staffing order changes hands several times."
+>
+  <Fragment slot="body">
+    <p>
+      A hospital opens an order for a clinician. An agency submits candidates. The hospital makes
+      an offer and waits for the agency to respond. The platform team handles training and billing:
+      it invoices the hospital and pays the agency.
+    </p>
+    <p>
+      In workshops with the client, we mapped those hand-offs in a service blueprint and a journey
+      map. I needed to understand what each person could see and do when someone else changed an
+      order or a candidate’s status.
+    </p>
+  </Fragment>
+  <Ecosystem />
+</Section>
+
+<Section
+  id="discovery"
+  rule={false}
+  n="03"
+  label="Discovery"
+  thesis="Support analysts knew where people got stuck."
+>
+  <Fragment slot="body">
+    <p>
+      We had no direct access to end users. I worked with the client’s support analysts to understand
+      recurring problems, then traced them through the existing interface using product demos,
+      reports and support issues.
+    </p>
+    <p>
+      We grouped related problems into six themes and turned them into user stories. With the
+      client, I prioritised the paths needed to open an order and place a clinician, then weighed
+      the remaining work by business value and implementation effort.
+    </p>
+  </Fragment>
+  <Steps
+    items={[
+      'Wk 1 · Flows, pain points, client demos',
+      'Wk 2 · Reports analysis, scope priorities',
+      'Wk 3 · Interaction concepts and wireframes',
+      'Wk 4 · Visual direction and prototype',
+      'Wk 5 · Dev hand-off, team onboarding',
+    ]}
+  />
+  <Bleed size="full">
+    <Blueprint />
+  </Bleed>
+  <p class="thesis" style="max-width: 418px; text-wrap: wrap; padding-top: 150px">The journey map captured about 45 problems across 10 key screens.</p>
+  <PainMatrix />
+  <Rows
+    cols={2}
+    items={[
+      {
+        label: '01 Slow and silent',
+        value:
+          'Show Details gave no feedback while loading, prompting repeated clicks.',
+      },
+      {
+        label: '02 Order creation fights back',
+        value: 'Starting an order from a saved template still took too many clicks.',
+      },
+      {
+        label: '03 Hidden information',
+        value: 'History logged status changes only, not rate or bill changes.',
+      },
+      {
+        label: '04 Setup overhead',
+        value: 'Changing a user’s role wiped their org hierarchy; skills were added agency by agency.',
+      },
+      {
+        label: '05 Finance gaps',
+        value: 'Printing an invoice printed one page only; reports lacked region filters.',
+      },
+      {
+        label: '06 Weak communication',
+        value: 'Pasting from Excel broke group mail; no choice of recipients, no send confirmation.',
+      },
+    ]}
+  />
+</Section>
+
+<Section
+  id="direction"
+  rule={false}
+  n="04"
+  label="Direction"
+  thesis="Keep familiar names and layouts. Change the steps that get in the way."
+>
+  <Fragment slot="body">
+    <p>
+      I kept the terminology people already knew and preserved the layout of several key screens.
+      Where the old interface forced people to memorise a sequence, I designed guided steps with
+      fields filled in wherever we already had the information.
+    </p>
+  </Fragment>
+  <Rows
+    cols={2}
+    items={[
+      {
+        label: 'Guide, don’t gate',
+        value:
+          'Walk users through complex orders instead of locking tabs until every field is filled.',
+      },
+      {
+        label: 'Show the trail',
+        value: 'Every rate, date and status change in one audit history both sides can see.',
+      },
+      {
+        label: 'Act in bulk',
+        value: 'Copy orders, bulk upload, multi-select locations: power users work at scale.',
+      },
+      {
+        label: 'A home that adapts',
+        value: 'Widgets, My Tasks and quick actions that each role arranges for itself.',
+      },
+    ]}
+  />
+  <Sitemap
+    data={staffingMap}
+    label={staffingLabel}
+    heading="04.1  Information architecture"
+    statementLead={200}
+    spaceAbove={80}
+    statement="One place to find an order, whatever its status."
+    caption="The dashboard collects what needs attention. Each order type now has a tab in one list instead of a separate screen."
+    captionY={770}
+  />
+  <Split align="start" dropPx={200}>
+    <Media
+      slot="media"
+      class="order-device"
+      src={orderLaptop}
+      ratio={`${orderLaptop.width} / ${orderLaptop.height}`}
+      tint="transparent"
+      alt="Angled laptop showing the Create Order form with order details, credentials, document upload and comments"
+    />
+    <SubSection
+      n="04.2"
+      label="Order creation"
+      thesis="Start an order with the essentials."
+    >
+      <p>
+        The old form locked the credentials tab until every required field on the first tab was
+        complete. I cut nonessential fields from the first step. Hospital staff could save an
+        unfinished order as Incomplete, reuse a template or import several orders at once.
+      </p>
+    </SubSection>
+    <OrderFlow />
+  </Split>
+  <SubSection
+    n="04.3"
+    label="Status model"
+    thesis="An accepted offer doesn’t mean the order is filled."
+  >
+    <p>
+      The hardest part was getting stakeholders to agree on what each status meant. A change could
+      alter the entire screen for someone else. I mapped the candidate and the order separately,
+      recording who could make each change and whose turn it was next.
+    </p>
+    <p>
+      When a hospital makes an offer, the order shows Offer pending. The agency accepts and the
+      order moves to Offer accepted. The hospital still has to onboard the clinician before the
+      order becomes Filled. A single In progress label would leave that last task unclear.
+    </p>
+  </SubSection>
+  <StatusModel />
+</Section>
+
+<Section
+  id="product"
+  rule={false}
+  n="05"
+  label="Product"
+  thesis="Guide people through an order. Let them arrange their own dashboard."
+>
+  <Fragment slot="body">
+    <p>
+      Finance staff might start with invoices, while HR staff need to see candidates and open
+      orders. Our budget didn’t stretch to a separate default dashboard for every role. We designed
+      one dashboard where people can add, remove and rearrange widgets. My Tasks brings pending
+      actions together.
+    </p>
+  </Fragment>
+  <Bleed size="wide">
+    <Media
+      src={widgetPool}
+      ratio={`${widgetPool.width} / ${widgetPool.height}`}
+      sizes="100vw"
+      tint="transparent"
+      alt="A staggered library of staffing widgets leads into the laptop dashboard on the right, where a user can choose which widgets to add."
+    />
+  </Bleed>
+  <SubSection n="05.1" label="Scheduling" thesis="Four views, from the month down to the day.">
+    <p>Schedulers book shifts and edit several at once in month, two-week, week and day views.</p>
+  </SubSection>
+  <Bleed size="wide">
+    <Media
+      class="schedule-device"
+      src={scheduleDisplay}
+      ratio={`${scheduleDisplay.width} / ${scheduleDisplay.height}`}
+      sizes="100vw"
+      tint="transparent"
+      alt="Desktop monitor showing a staffing calendar with colour-coded shifts and availability"
+    />
+  </Bleed>
+</Section>
+
+<Section
+  id="system"
+  rule={false}
+  n="06"
+  label="Design leadership"
+  thesis="I assigned designers to features, not permanently to delivery teams."
+>
+  <Fragment slot="body">
+    <p>
+      As the scope grew, I interviewed, selected and onboarded designers until we were a team of
+      six supporting five delivery teams. I wanted us to work in parallel without leaving only one
+      person familiar with each part of the product.
+    </p>
+    <p>
+      Designers led individual features. In a daily design stand-up, we shared changes that affected
+      other workflows and moved people between features as priorities shifted. I ran critiques,
+      mentored a junior designer and stayed hands-on for urgent design problems.
+    </p>
+    <p>
+      We reviewed designs with engineers. When a request wasn’t feasible, I took alternatives back
+      to the client and explained what each would mean for the people using the product.
+    </p>
+  </Fragment>
+  <SubSection n="06.1" label="Design system" thesis="Shared patterns for parallel work.">
+    <p>
+      I started the design system in Figma, defining the visual foundations and building the core
+      components. Developers implemented them in Storybook. In design reviews, we looked at how
+      other features already handled tables, forms and navigation before adding a new pattern.
+    </p>
+  </SubSection>
+  <Strip slides={guidelines} title="Design system guidelines" size="lg" />
+</Section>
+
+<Section
+  id="outcome"
+  n="07"
+  label="Outcome"
+  thesis="From support requests to documented features."
+>
+  <Fragment slot="body">
+    <p>
+      I moved to another project during user acceptance testing, before the production release.
+      The product’s help centre later documented several features we had identified in discovery.
+      I could verify those changes, but I didn’t have post-release data on training time or adoption.
+    </p>
+  </Fragment>
+  <Trace
+    items={[
+      { asked: 'Customisable home widgets', live: 'Dashboard where users add, remove and move widgets' },
+      { asked: 'Chat with support', live: 'In-app chat and Contact Us' },
+      { asked: 'Library of training videos', live: 'Product videos for every core task' },
+      { asked: 'Mileage on timesheets', live: 'Timesheets with hours, mileage and expenses' },
+    ]}
+  />
+</Section>

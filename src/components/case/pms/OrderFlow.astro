@@ -1,0 +1,96 @@
+---
+const steps = [
+  ['Hospital', 'Save for later', 'Incomplete'],
+  ['Hospital', 'Release to agencies', 'Open'],
+  ['Agency', 'Submit a candidate', 'In progress'],
+  ['Hospital', 'Make an offer', 'Offer pending'],
+  ['Agency', 'Accept the offer', 'Offer accepted'],
+  ['Hospital', 'Onboard the candidate', 'Filled'],
+];
+---
+
+<figure aria-label="Order management blueprint" data-reveal>
+  <figcaption class="caps">
+    <span>Who acts</span>
+    <span>Order status</span>
+  </figcaption>
+  <ol>
+    {steps.map(([actor, action, status]) => (
+      <li>
+        <div>
+          <span class="caps actor">{actor}</span>
+          {action}
+        </div>
+        <span class="link" aria-hidden="true"></span>
+        <span class="status">{status}</span>
+      </li>
+    ))}
+  </ol>
+</figure>
+
+<style>
+  figure {
+    align-self: stretch;
+    font-size: var(--fs-body);
+    line-height: 1.3;
+    --half-gap: calc(var(--gutter) / 2);
+  }
+  figcaption,
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--half-gap);
+  }
+  figcaption {
+    padding-bottom: var(--half-gap);
+    border-bottom: 1px solid var(--line);
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    position: relative;
+    padding: var(--half-gap) 0 var(--half-gap) var(--gutter);
+  }
+  li::before,
+  li::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 5px;
+  }
+  li:not(:last-child)::before {
+    height: 100%;
+    border-left: 1px solid var(--line);
+  }
+  li::after {
+    width: 9px;
+    height: 9px;
+    transform: translate(-50%, -50%);
+    border: 1px solid var(--focus);
+    border-radius: 50%;
+    background: var(--bg);
+  }
+  .actor {
+    display: block;
+    color: var(--focus);
+  }
+  .link {
+    flex: 1 0 var(--half-gap);
+    border-top: 1px dashed var(--line);
+  }
+  .status {
+    flex: none;
+    padding: 0.35em 0.8em;
+    border-radius: 2em;
+    background: var(--ph-2);
+  }
+  li:last-child::after,
+  li:last-child .status {
+    background: var(--focus);
+    color: var(--bg);
+  }
+</style>
