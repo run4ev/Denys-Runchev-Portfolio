@@ -55,14 +55,21 @@ const centers = modules.map(({ name, tabs }) => {
     pill(tab, 916, y, w);
     links.push([878, y, 916, y]);
     const text = notes.get(tab);
-    if (text) annotations.push({ x: 916 + w + 9, y: y - (text.includes('\n') ? 11.58 : 5.79), text });
+    if (text)
+      annotations.push({ x: 916 + w + 9, y: y - (text.includes('\n') ? 11.58 : 5.79), text });
   });
   top = bottom + 64;
   return center;
 });
 links.push([661, centers[0], 661, centers[centers.length - 1]]);
 
-export const staffingMap: SitemapData = { width: 1341, height: top - 44, nodes, links, notes: annotations };
+export const staffingMap: SitemapData = {
+  width: 1341,
+  height: top - 44,
+  nodes,
+  links,
+  notes: annotations,
+};
 export const staffingLabel = `Dashboard: ${shortcuts.join(', ')}. ${modules
   .map(({ name, tabs }) => `${name}: ${tabs.join(', ')}`)
   .join('; ')}.`;

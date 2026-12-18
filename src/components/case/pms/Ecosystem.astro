@@ -37,8 +37,16 @@ const exchanges = [
     <div class="parties">
       {parties.map(({ name, roles, does, icon, hub }) => (
         <div class:list={['party', { hub }]}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
             <path d={icon} />
           </svg>
           <strong>{name}</strong>
@@ -53,7 +61,8 @@ const exchanges = [
           {pair.map(([sender, receiver, items]) => (
             <div>
               <dt class="caps">
-                {sender} <span aria-hidden="true">→</span><span class="direction"> to </span> {receiver}
+                {sender} <span aria-hidden="true">→</span>
+                <span class="direction"> to </span> {receiver}
               </dt>
               <dd>{items}</dd>
             </div>
@@ -80,7 +89,8 @@ const exchanges = [
     padding: var(--gutter);
     line-height: 1.45;
   }
-  .parties, .exchanges {
+  .parties,
+  .exchanges {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: var(--gutter);
@@ -114,7 +124,8 @@ const exchanges = [
     line-height: 1.1;
     margin-top: calc(var(--gutter) / 2);
   }
-  .party:not(.hub) .caps, dt {
+  .party:not(.hub) .caps,
+  dt {
     color: var(--ph-ink);
   }
   p {
@@ -144,7 +155,8 @@ const exchanges = [
     clip-path: inset(50%);
   }
   @container (max-width: 40rem) {
-    .parties, .exchanges {
+    .parties,
+    .exchanges {
       grid-template-columns: 1fr;
     }
     .party {
@@ -153,10 +165,12 @@ const exchanges = [
       grid-row: auto;
       column-gap: calc(var(--gutter) / 2);
     }
-    strong, p {
+    strong,
+    p {
       margin: 0;
     }
-    .party .caps, p {
+    .party .caps,
+    p {
       grid-column: 2;
     }
     .party:not(:last-child)::after {

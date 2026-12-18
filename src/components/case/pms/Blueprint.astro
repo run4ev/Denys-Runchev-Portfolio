@@ -80,11 +80,18 @@ const lanes: { key: string; label: string; cells: string[]; kind?: 'back' | 'tou
 ---
 
 <figure class="bp" data-reveal>
-  <div class="scroll" role="region" tabindex="0" aria-label="Service blueprint, scroll horizontally for more stages">
+  <div
+    class="scroll"
+    role="region"
+    tabindex="0"
+    aria-label="Service blueprint, scroll horizontally for more stages"
+  >
     <table class="board" aria-label="Legacy staffing workflow">
       <thead>
         <tr>
-          <th class="caps lane" scope="col">Stage</th>
+          <th class="caps lane" scope="col">
+            Stage
+          </th>
           {stages.map((stage, i) => (
             <th class="stage" scope="col">
               <span class="caps number">{String(i + 1).padStart(2, '0')}</span>
@@ -104,8 +111,12 @@ const lanes: { key: string; label: string; cells: string[]; kind?: 'back' | 'tou
               </tr>
             )}
             <tr class={lane.kind}>
-              <th class="lane" scope="row">{lane.label}</th>
-              {lane.cells.map((cell) => <td>{cell}</td>)}
+              <th class="lane" scope="row">
+                {lane.label}
+              </th>
+              {lane.cells.map((cell) => (
+                <td>{cell}</td>
+              ))}
             </tr>
           </>
         ))}
@@ -142,7 +153,8 @@ const lanes: { key: string; label: string; cells: string[]; kind?: 'back' | 'tou
     font-size: var(--fs-body);
     line-height: 1.45;
   }
-  th, td {
+  th,
+  td {
     padding: var(--space);
     vertical-align: top;
   }
