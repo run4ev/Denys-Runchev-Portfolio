@@ -21,18 +21,37 @@ const additions = [
           {additions.slice(side * 2, side * 2 + 2).map(({ title, y }, column) => (
             <g transform={`translate(${column * 452} ${y})`}>
               <rect width="430" height="200" rx="12" fill="var(--case-ink)" />
-              <text class="heading" x="24" y="36">{title}</text>
+              <text class="heading" x="24" y="36">
+                {title}
+              </text>
               <circle cx="398" cy="30" r="8" fill="none" stroke="currentColor" stroke-width="1.5" />
-              <text x="398" y="35" text-anchor="middle">i</text>
+              <text x="398" y="35" text-anchor="middle">
+                i
+              </text>
               {title === 'Credential Expiry' && (
                 <g>
                   {['License', 'Training', 'Certification'].map((label, i) => (
                     <g transform={`translate(24 ${78 + i * 43})`}>
                       <text>{label}</text>
-                      <rect x="112" y="-10" width="236" height="10" rx="5" fill="var(--case-tint)" />
-                      <rect x="112" y="-10" width={[184, 123, 72][i]} height="10" rx="5"
-                        fill={['var(--rose)', 'var(--gold)', 'var(--blue)'][i]} />
-                      <text x="382" text-anchor="end">{[18, 12, 7][i]}</text>
+                      <rect
+                        x="112"
+                        y="-10"
+                        width="236"
+                        height="10"
+                        rx="5"
+                        fill="var(--case-tint)"
+                      />
+                      <rect
+                        x="112"
+                        y="-10"
+                        width={[184, 123, 72][i]}
+                        height="10"
+                        rx="5"
+                        fill={['var(--rose)', 'var(--gold)', 'var(--blue)'][i]}
+                      />
+                      <text x="382" text-anchor="end">
+                        {[18, 12, 7][i]}
+                      </text>
                     </g>
                   ))}
                 </g>
@@ -41,26 +60,54 @@ const additions = [
                 <g>
                   {['Applied', 'Shortlisted', 'Offered', 'Accepted'].map((label, i) => (
                     <g transform={`translate(24 ${57 + i * 32})`}>
-                      <path d={`M${i * 25} 0h${214 - i * 50}l-20 26H${i * 25 + 20}Z`}
-                        fill="var(--blue)" opacity={0.4 + i * 0.2} />
-                      <text x="234" y="18">{label}</text>
-                      <text x="382" y="18" text-anchor="end">{[48, 24, 12, 8][i]}</text>
+                      <path
+                        d={`M${i * 25} 0h${214 - i * 50}l-20 26H${i * 25 + 20}Z`}
+                        fill="var(--blue)"
+                        opacity={0.4 + i * 0.2}
+                      />
+                      <text x="234" y="18">
+                        {label}
+                      </text>
+                      <text x="382" y="18" text-anchor="end">
+                        {[48, 24, 12, 8][i]}
+                      </text>
                     </g>
                   ))}
                 </g>
               )}
               {title === 'Timesheet Review' && (
                 <g>
-                  <path d="M30 145a76 76 0 0 1 152 0" fill="none" stroke="var(--case-tint)" stroke-width="18" />
-                  <path d="M30 145a76 76 0 0 1 152 0" fill="none" stroke="var(--blue)"
-                    stroke-width="18" pathLength="100" stroke-dasharray="75 100" />
-                  <text class="value" x="106" y="139" text-anchor="middle">75%</text>
-                  <text x="106" y="174" text-anchor="middle">Approved</text>
+                  <path
+                    d="M30 145a76 76 0 0 1 152 0"
+                    fill="none"
+                    stroke="var(--case-tint)"
+                    stroke-width="18"
+                  />
+                  <path
+                    d="M30 145a76 76 0 0 1 152 0"
+                    fill="none"
+                    stroke="var(--blue)"
+                    stroke-width="18"
+                    pathLength="100"
+                    stroke-dasharray="75 100"
+                  />
+                  <text class="value" x="106" y="139" text-anchor="middle">
+                    75%
+                  </text>
+                  <text x="106" y="174" text-anchor="middle">
+                    Approved
+                  </text>
                   {['Approved', 'Pending', 'Returned'].map((label, i) => (
                     <g transform={`translate(230 ${84 + i * 35})`}>
-                      <circle cy="-5" r="7" fill={['var(--blue)', 'var(--gold)', 'var(--rose)'][i]} />
+                      <circle
+                        cy="-5"
+                        r="7"
+                        fill={['var(--blue)', 'var(--gold)', 'var(--rose)'][i]}
+                      />
                       <text x="17">{label}</text>
-                      <text x="176" text-anchor="end">{[36, 9, 3][i]}</text>
+                      <text x="176" text-anchor="end">
+                        {[36, 9, 3][i]}
+                      </text>
                     </g>
                   ))}
                 </g>
@@ -71,10 +118,18 @@ const additions = [
                     <g transform={`translate(${50 + i * 55} 74)`} text-anchor="middle">
                       <text>{day}</text>
                       <circle cy="35" r="21" fill={i === 2 ? 'var(--blue)' : 'none'} />
-                      <text y="40" fill={i === 2 ? 'var(--case-ink)' : 'var(--ink)'}>{i + 12}</text>
+                      <text y="40" fill={i === 2 ? 'var(--case-ink)' : 'var(--ink)'}>
+                        {i + 12}
+                      </text>
                       {Array.from({ length: [2, 1, 3, 2, 1, 0, 0][i] }, (_, j) => (
-                        <rect x="-18" y={66 + j * 13} width="36" height="8" rx="4"
-                          fill={['var(--blue)', 'var(--green)', 'var(--gold)'][j]} />
+                        <rect
+                          x="-18"
+                          y={66 + j * 13}
+                          width="36"
+                          height="8"
+                          rx="4"
+                          fill={['var(--blue)', 'var(--green)', 'var(--gold)'][j]}
+                        />
                       ))}
                     </g>
                   ))}
@@ -130,7 +185,9 @@ const additions = [
     overflow: visible;
     color: oklch(from var(--case-accent) 0.51 0.05 h);
     fill: currentColor;
-    font: var(--fs-body) Arial, sans-serif;
+    font:
+      var(--fs-body) Arial,
+      sans-serif;
   }
   .heading,
   .value {
