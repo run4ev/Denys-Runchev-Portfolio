@@ -5,7 +5,7 @@
  * flush: media stays inside the content column (columns 2–3). reverse: side first (column 2),
  * media in columns 3–4 (implies flush). align: vertical alignment of the two parts.
  * drop (flush only): the side starts this far down, as a fraction of the media width, plus
- * dropPx pixels.
+ * dropPx pixels. dropPx alone also works without flush (>900px; stacked layout ignores it).
  * Must be a direct child of <Section> / the content column. ≤900px: stacked, media on top.
  */
 interface Props {
@@ -58,6 +58,9 @@ const { reverse = false, flush = reverse, align = 'start', drop = 0, dropPx = 0 
     gap: 32px;
     min-width: 0;
   }
+  .split:not(.flush) .side {
+    margin-top: var(--drop-px);
+  }
   .flush .side {
     margin-top: calc(
       var(--drop) * (100cqw - (100cqw - 2 * var(--gutter)) / 3 - var(--gutter)) + var(--drop-px)
@@ -78,7 +81,8 @@ const { reverse = false, flush = reverse, align = 'start', drop = 0, dropPx = 0 
     .flush .media {
       margin-inline: 0;
     }
-    .flush .side {
+    .flush .side,
+    .split:not(.flush) .side {
       margin-top: 0;
     }
   }

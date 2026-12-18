@@ -10,13 +10,14 @@ unknown, ask for it or narrow the claim. The sentence is a planning tool, not a 
 
 [Interstack](../src/content/cases/interstack-b.mdx) follows a hiring platform from a blank page
 to hand-off. The hero shows the finished work first. The overview and timeline establish what
-two designers took on in about three months. Research introduces job seekers, business goals
-and the competitive landscape. Brand strategy gives the service a character: a practical helper.
+two designers took on in about four months. Denys led product strategy and UX; the art director
+led brand strategy and identity. Research explains why missing pay and unclear requirements mattered.
 
-The story gets most specific in **04.1 Roles**: “Two ecosystems, one account.” Job seekers and
+The story gets specific in **04.1 Roles**: “Two workspaces, one account.” Job seekers and
 recruiters have different tasks, yet the same person can do both. Separate workspaces protect
 that distinction. Switching roles from the profile menu avoids a second login. The brand examples
-then show how the identity works outside the app. The result names what the team handed off.
+show how the identity works outside the app. **04.2 Job search** connects the research to pay
+on search cards and required skills on the job page. The case closes at design hand-off.
 
 Borrow that movement from context to a concrete choice to its consequences. The six section
 names, brand work and timeline belong to this particular project.
@@ -31,7 +32,7 @@ names, brand work and timeline belong to this particular project.
   might follow a hypothesis, a test and what remains unresolved.
 - **Close at the last verified point.** Name what was designed, tested, handed off or launched.
   These are different milestones. Add a reflection only if it changes what you would do next.
-  Interstack’s three months and two workspaces describe scope, not adoption or hiring speed.
+  Interstack’s four months and two workspaces describe scope, not adoption or hiring speed.
   For measured impact, give the comparison, time period and source.
 
 ### Tone of voice
@@ -48,7 +49,7 @@ was easier, faster or more trusted unless there is evidence.
 ### Write for scanning and for a closer look
 
 - Use a short numbered label for navigation and a sentence for the takeaway. “Roles” tells
-  readers where they are; “Two ecosystems, one account” tells them what matters.
+  readers where they are; “Two workspaces, one account” tells them what matters.
 - Follow with a short paragraph explaining why. Put inventories in rows, not in the headline.
   Let a diagram’s statement carry the takeaway when a separate heading would repeat it.
 - Pair each claim with the right visual: a map for scope, consecutive screens for a task,

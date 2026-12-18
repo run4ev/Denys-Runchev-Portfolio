@@ -1,39 +1,38 @@
 ---
 title: people management system
 order: 2
-summary: Healthcare staffing platform — discovery to release
-intro: A three-sided healthcare staffing platform, redesigned to be learnable and taken from discovery to a whole-app release in 17 months.
+summary: Healthcare staffing — enterprise UX and design leadership
+intro: I redesigned how hospitals and agencies track a staffing order, then grew the design team from one to six as the work expanded across five delivery teams.
 year: 2022–2023
 duration: ~17 months
 role: Lead Experience Designer
 team: 1 → 6 designers · 5 agile teams
-scope: Research → IA → 2 products → design system
-result: 2 products released
+scope: Discovery → interaction design → user acceptance testing
+result: Shared status model and design system
 domain: Healthcare workforce · vendor management
 market: US · health systems
 users: Hospitals · staffing agencies · platform team
 platforms: Web app · light and dark themes
 deliverables:
-  - Stakeholder and user research
+  - Stakeholder workshops and support analysis
   - Service blueprint and journey map
   - Information architecture
   - Order lifecycle maps
   - Staffing product UX/UI
-  - Compensation product UX/UI
-  - UI guideline for both products
+  - Design system foundations in Figma
 tags: [Enterprise UX, Research, IA, Design system, Leadership]
 access: public
 draft: true
 heroImage:
-  src: ../../assets/cases/people-management-system/dashboard-monitor.png
-  alt: A laptop showing the healthcare staffing dashboard with candidate and invoice charts and My Tasks
+  src: ../../assets/cases/people-management-system/figma-podium.webp
+  alt: A laptop on a round podium showing the staffing dashboard, candidate and invoice charts and My Tasks
 theme:
   accent: '#2A5FE6'
   heroInk: '#FFFFFF'
   tint: '#E4EAF8'
 credits:
   - { role: Lead experience designer, name: Denys Runchev }
-  - { role: UX designers, name: '[5 designers — names or count]' }
+  - { role: UX designers, name: Five designers }
   - { role: Client, name: US healthcare workforce company }
 next: interstack-b
 ---
@@ -49,82 +48,56 @@ import Steps from '@/components/case/Steps.astro';
 import Stats from '@/components/case/Stats.astro';
 import Rows from '@/components/case/Rows.astro';
 import Bleed from '@/components/case/Bleed.astro';
-import MediaPair from '@/components/case/MediaPair.astro';
+import Split from '@/components/case/Split.astro';
+import Strip from '@/components/case/Strip.astro';
+import { guidelines } from '@/data/pms-guidelines';
 import Ecosystem from '@/components/case/pms/Ecosystem.astro';
 import Blueprint from '@/components/case/pms/Blueprint.astro';
+import OrderFlow from '@/components/case/pms/OrderFlow.astro';
 import StatusModel from '@/components/case/pms/StatusModel.astro';
 import PainMatrix from '@/components/case/pms/PainMatrix.astro';
 import Sitemap from '@/components/case/Sitemap.astro';
 import { staffingMap, staffingLabel } from '@/data/staffing-sitemap';
 import Trace from '@/components/case/pms/Trace.astro';
 
-{/* Plinth device scenes: display-12, macbook-11, macbook-11-silver and display-11. */}
-
-import dashboardDisplay from '@/assets/cases/people-management-system/dashboard-light-mockup.webp';
-import darkLaptop from '@/assets/cases/people-management-system/dashboard-dark-mockup.webp';
-import orderLaptop from '@/assets/cases/people-management-system/order-create-mockup.webp';
-import scheduleDisplay from '@/assets/cases/people-management-system/sched-2weeks-mockup.webp';
-import dashboardWidgets from '@/assets/cases/people-management-system/screens/dashboard-widgets.png';
-import orderCandidates from '@/assets/cases/people-management-system/screens/order-candidates.png';
-import ordersReorder from '@/assets/cases/people-management-system/screens/orders-all.png';
-import ordersTemplates from '@/assets/cases/people-management-system/screens/orders-templates.png';
-import orderCreate from '@/assets/cases/people-management-system/screens/order-create.png';
-import schedMonth from '@/assets/cases/people-management-system/screens/sched-month.png';
-import sched2Weeks from '@/assets/cases/people-management-system/screens/sched-2weeks.png';
-import schedWeek from '@/assets/cases/people-management-system/screens/sched-week.png';
-import schedDay from '@/assets/cases/people-management-system/screens/sched-day.png';
-import uiColour from '@/assets/cases/people-management-system/ui/colour.png';
-import uiTypography from '@/assets/cases/people-management-system/ui/typography.png';
-import uiButtons from '@/assets/cases/people-management-system/ui/buttons.png';
-import uiForms from '@/assets/cases/people-management-system/ui/forms.png';
-import uiTables from '@/assets/cases/people-management-system/ui/tables.png';
-import uiModals from '@/assets/cases/people-management-system/ui/modals.png';
-import uiPickers from '@/assets/cases/people-management-system/ui/pickers.png';
-import uiSelector from '@/assets/cases/people-management-system/ui/selector.png';
+import ordersDevices from '@/assets/cases/people-management-system/figma-orders.webp';
+import orderLaptop from '@/assets/cases/people-management-system/figma-order.webp';
+import widgetPool from '@/assets/cases/people-management-system/figma-pool.webp';
+import scheduleDisplay from '@/assets/cases/people-management-system/figma-schedule.webp';
 
 <Section
   id="context"
   rule={false}
   n="01"
   label="Context"
-  thesis="The products were powerful; learning them took months."
+  thesis="Using the old system meant remembering where actions were hidden."
 >
   <Fragment slot="body">
     <p>
-      A US healthcare workforce company ran two products: a vendor management system that hospitals
-      use to staff contingent clinicians, and a platform for clinician compensation. The business was
-      growing fast and clients were staying. Adoption was the problem: getting a new customer started
-      on the compensation product took 6–7 months, while the company’s other tools took a few weeks.
+      A US healthcare workforce company was modernising the software hospitals used to hire
+      temporary clinicians. The old interface was slow to respond, and the same action could be
+      hard to find on different screens. Yet experienced teams depended on the way they could
+      configure the product. How much could we change without making them relearn their jobs?
     </p>
     <p>
-      I joined at kickoff as Lead Experience Designer and framed the problem with the client’s
-      technology and delivery leadership. They wanted to move off on-premises hosting, add products
-      faster and train new customers with less effort. Both architecture and design were named as
-      weak spots.
+      I joined at discovery as the only designer on the project, with support from a design expert.
+      I led client workshops, shaped the UX strategy and designed the initial wireframes,
+      interaction model and visual language.
     </p>
   </Fragment>
+  <Media
+    src={ordersDevices}
+    ratio={`${ordersDevices.width} / ${ordersDevices.height}`}
+    sizes="(max-width: 900px) 100vw, 75vw"
+    tint="transparent"
+    alt="Order Management on a laptop, with an open order's details, comments and credentials, next to two phones showing the order list and the same order"
+  />
   <Stats
     items={[
-      { value: '2', label: 'Products redesigned' },
-      { value: '6–7 mo', label: 'To start a new customer' },
-      { value: '~35', label: 'Client engineers on the effort' },
-      { value: '5', label: 'Agile teams' },
+      { value: '5 wk', label: 'Discovery' },
+      { value: '~17 mo', label: 'Engagement' },
+      { value: '5', label: 'Delivery teams' },
       { value: '1 → 6', label: 'Designers' },
-    ]}
-  />
-  <Rows
-    cols={2}
-    items={[
-      { label: 'Working', value: 'Fast business growth, clients buying, strong retention.' },
-      {
-        label: 'Not working',
-        value: 'Products hard to train and slow to adopt; on-premises and hard to extend.',
-      },
-      { label: 'Asked for', value: 'A future-proof cloud platform and easier customer training.' },
-      {
-        label: 'Constraint',
-        value: 'Configuration with “unlimited permutations” that power users rely on.',
-      },
     ]}
   />
 </Section>
@@ -134,28 +107,21 @@ import uiSelector from '@/assets/cases/people-management-system/ui/selector.png'
   rule={false}
   n="02"
   label="Ecosystem"
-  thesis="Three sides share one order, so friction at any step is felt by two parties."
+  thesis="A single staffing order changes hands several times."
 >
   <Fragment slot="body">
     <p>
-      Before changing screens, I mapped who touches an order. Hospitals post orders, staffing agencies
-      fill them, and the platform team runs the product, trains users and sits in the money flow:
-      agencies bill the platform, which invoices the facility and pays the agency.
+      A hospital opens an order for a clinician. An agency submits candidates. The hospital makes
+      an offer and waits for the agency to respond. The platform team handles training and billing:
+      it invoices the hospital and pays the agency.
+    </p>
+    <p>
+      In workshops with the client, we mapped those hand-offs in a service blueprint and a journey
+      map. I needed to understand what each person could see and do when someone else changed an
+      order or a candidate’s status.
     </p>
   </Fragment>
   <Ecosystem />
-  <SubSection
-    n="02.1"
-    label="Status model"
-    thesis="Each side moves the candidate forward in turn, and both read the same labels."
-  >
-    <p>
-      An agency applies, the hospital shortlists and offers, the agency accepts and the hospital
-      onboards. The order follows: three in-progress states tell a manager whether an offer is still
-      out or already accepted.
-    </p>
-  </SubSection>
-  <StatusModel />
 </Section>
 
 <Section
@@ -163,29 +129,33 @@ import uiSelector from '@/assets/cases/people-management-system/ui/selector.png'
   rule={false}
   n="03"
   label="Discovery"
-  thesis="Configurability was the strength, and the UI exposed all of it at every step."
+  thesis="Support analysts knew where people got stuck."
 >
   <Fragment slot="body">
     <p>
-      I led a five-week discovery, from 21 February to 25 March 2022. We interviewed stakeholders,
-      watched client demos, mapped the legacy flows role by role, reviewed reports and support issues,
-      and scanned competing workforce platforms. It ended with a tested prototype and hand-off
-      materials for the development teams.
+      We had no direct access to end users. I worked with the client’s support analysts to understand
+      recurring problems, then traced them through the existing interface using product demos,
+      reports and support issues.
+    </p>
+    <p>
+      We grouped related problems into six themes and turned them into user stories. With the
+      client, I prioritised the paths needed to open an order and place a clinician, then weighed
+      the remaining work by business value and implementation effort.
     </p>
   </Fragment>
   <Steps
     items={[
       'Wk 1 · Flows, pain points, client demos',
       'Wk 2 · Reports analysis, scope priorities',
-      'Wk 3 · Ideation, lo-fi, first user tests',
-      'Wk 4 · Hi-fi, styleguide, prototype tests',
+      'Wk 3 · Interaction concepts and wireframes',
+      'Wk 4 · Visual direction and prototype',
       'Wk 5 · Dev hand-off, team onboarding',
     ]}
   />
   <Bleed size="full">
     <Blueprint />
   </Bleed>
-  <p class="thesis" style="max-width: 418px; text-wrap: wrap; padding-top: 150px">The journey map logged about 45 pain points across 10 key screens. They fell into six themes.</p>
+  <p class="thesis" style="max-width: 418px; text-wrap: wrap; padding-top: 150px">The journey map captured about 45 problems across 10 key screens.</p>
   <PainMatrix />
   <Rows
     cols={2}
@@ -193,11 +163,11 @@ import uiSelector from '@/assets/cases/people-management-system/ui/selector.png'
       {
         label: '01 Slow and silent',
         value:
-          '“When you click Show Details you can’t tell that the site is thinking and feel you need to click again.”',
+          'Show Details gave no feedback while loading, prompting repeated clicks.',
       },
       {
         label: '02 Order creation fights back',
-        value: '“Opening an order from a template is very cumbersome with too many clicks.”',
+        value: 'Starting an order from a saved template still took too many clicks.',
       },
       {
         label: '03 Hidden information',
@@ -224,12 +194,13 @@ import uiSelector from '@/assets/cases/people-management-system/ui/selector.png'
   rule={false}
   n="04"
   label="Direction"
-  thesis="Guide people through the complexity instead of hiding it."
+  thesis="Keep familiar names and layouts. Change the steps that get in the way."
 >
   <Fragment slot="body">
     <p>
-      I turned the six themes into four design principles and a new object-based IA, then tested both
-      on prototypes with client users in weeks three and four.
+      I kept the terminology people already knew and preserved the layout of several key screens.
+      Where the old interface forced people to memorise a sequence, I designed guided steps with
+      fields filled in wherever we already had the information.
     </p>
   </Fragment>
   <Rows
@@ -259,30 +230,50 @@ import uiSelector from '@/assets/cases/people-management-system/ui/selector.png'
     label={staffingLabel}
     heading="04.1  Information architecture"
     statementLead={200}
-    statement="One module per object, with tabs for its states."
+    spaceAbove={80}
+    statement="One place to find an order, whatever its status."
     caption="The dashboard collects what needs attention. Each order type now has a tab in one list instead of a separate screen."
     captionY={770}
   />
+  <Split align="start" dropPx={200}>
+    <Media
+      slot="media"
+      class="order-device"
+      src={orderLaptop}
+      ratio={`${orderLaptop.width} / ${orderLaptop.height}`}
+      tint="transparent"
+      alt="Angled laptop showing the Create Order form with order details, credentials, document upload and comments"
+    />
+    <SubSection
+      n="04.2"
+      label="Order creation"
+      thesis="Start an order with the essentials."
+    >
+      <p>
+        The old form locked the credentials tab until every required field on the first tab was
+        complete. I cut nonessential fields from the first step. Hospital staff could save an
+        unfinished order as Incomplete, reuse a template or import several orders at once.
+      </p>
+    </SubSection>
+    <OrderFlow />
+  </Split>
   <SubSection
-    n="04.2"
-    label="Order creation"
-    thesis="Save, reuse and import instead of starting over."
+    n="04.3"
+    label="Status model"
+    thesis="An accepted offer doesn’t mean the order is filled."
   >
     <p>
-      In the legacy form, every required field on the first tab had to be filled before the
-      credentials tab would open, and a template took too many clicks to reuse. The new form splits
-      order details from credentials, saves an unfinished order as Incomplete, saves any order as a
-      template and imports orders in bulk.
+      The hardest part was getting stakeholders to agree on what each status meant. A change could
+      alter the entire screen for someone else. I mapped the candidate and the order separately,
+      recording who could make each change and whose turn it was next.
+    </p>
+    <p>
+      When a hospital makes an offer, the order shows Offer pending. The agency accepts and the
+      order moves to Offer accepted. The hospital still has to onboard the clinician before the
+      order becomes Filled. A single In progress label would leave that last task unclear.
     </p>
   </SubSection>
-  <Media
-    src={orderLaptop}
-    ratio={`${orderLaptop.width} / ${orderLaptop.height}`}
-    tint="transparent"
-    caption="Create order · order details and credentials as two steps, with Save for later, Save as template and Import"
-    alt="Create order form: Order details and Credentials steps, status Incomplete, general information fields, documents upload, comments, and a Submit menu with Save for later and Save as template"
-  />
-  {/* Before/after: add <BeforeAfter> once the legacy order form is redrawn without branding. */}
+  <StatusModel />
 </Section>
 
 <Section
@@ -290,200 +281,92 @@ import uiSelector from '@/assets/cases/people-management-system/ui/selector.png'
   rule={false}
   n="05"
   label="Product"
-  thesis="A home that each role arranges for itself."
+  thesis="Guide people through an order. Let them arrange their own dashboard."
 >
   <Fragment slot="body">
     <p>
-      We designed and released the whole app at once rather than module by module: dashboard, order
-      management, candidates, timesheets, invoices and scheduling. On the dashboard, users add, remove
-      and move widgets, and My Tasks collects what is waiting on them.
+      Finance staff might start with invoices, while HR staff need to see candidates and open
+      orders. Our budget didn’t stretch to a separate default dashboard for every role. We designed
+      one dashboard where people can add, remove and rearrange widgets. My Tasks brings pending
+      actions together.
     </p>
   </Fragment>
-  <MediaPair columns="1fr 1.34fr">
+  <Bleed size="wide">
     <Media
-      src={dashboardDisplay}
-      ratio={`${dashboardDisplay.width} / ${dashboardDisplay.height}`}
+      src={widgetPool}
+      ratio={`${widgetPool.width} / ${widgetPool.height}`}
+      sizes="100vw"
       tint="transparent"
-      sizes="(max-width: 560px) 100vw, (max-width: 900px) 43vw, 32vw"
-      caption="Light theme · dashboard"
-      alt="Dashboard: filters by region, location, department and skill; widgets for candidates, invoices, bill rate, orders, candidates by region, aging report, orders vs candidates, chat and My Tasks"
+      alt="A staggered library of staffing widgets leads into the laptop dashboard on the right, where a user can choose which widgets to add."
     />
-    <Media
-      src={darkLaptop}
-      ratio={`${darkLaptop.width} / ${darkLaptop.height}`}
-      tint="transparent"
-      sizes="(max-width: 560px) 100vw, (max-width: 900px) 57vw, 43vw"
-      caption="Dark theme · the same dashboard"
-      alt="The dashboard in the dark theme"
-    />
-  </MediaPair>
-  <Media
-    src={dashboardWidgets}
-    ratio="1920 / 1024"
-    tint="transparent"
-    caption="Manage widgets · each role picks what its home shows"
-    alt="Dashboard with the Manage widgets panel open: a list of widgets to add, such as open orders, fixed orders and applicants by region"
-  />
-  <SubSection n="05.1" label="Orders" thesis="Every order type in one list, details beside it.">
-    <p>
-      A hospital manager switches between traveler, per diem, perm placement and re-orders with tabs.
-      Selecting an order opens its details and candidates beside the list, so reviewing a shortlist
-      never means losing your place.
-    </p>
-  </SubSection>
-  <MediaPair>
-    <Media
-      src={orderCandidates}
-      ratio="1920 / 995"
-      tint="transparent"
-      sizes="(max-width: 900px) 100vw, 37vw"
-      caption="1 · Review · an order and its candidates beside the list"
-      alt="All orders list with an order panel open on the Candidates tab, showing a candidate with status, salary, start date and submission progress"
-    />
-    <Media
-      src={ordersReorder}
-      ratio="1920 / 1024"
-      tint="transparent"
-      sizes="(max-width: 900px) 100vw, 37vw"
-      caption="2 · Repeat · a per diem order with its re-order form"
-      alt="Per diem orders with an order panel and an Add re-order form: candidate, agency, date, shift times and bill rate"
-    />
-    <Media
-      src={ordersTemplates}
-      ratio="1628 / 913"
-      tint="transparent"
-      sizes="(max-width: 900px) 100vw, 37vw"
-      caption="3 · Reuse · order templates"
-      alt="Order templates list with template ID, title, type, skill, region, location and department"
-    />
-    <Media
-      src={orderCreate}
-      ratio="1920 / 1024"
-      tint="transparent"
-      sizes="(max-width: 900px) 100vw, 37vw"
-      caption="4 · Create · a new order in two steps"
-      alt="Create order form with Order details and Credentials steps"
-    />
-  </MediaPair>
-  <SubSection n="05.2" label="Scheduling" thesis="Four views, from the month down to the day.">
+  </Bleed>
+  <SubSection n="05.1" label="Scheduling" thesis="Four views, from the month down to the day.">
     <p>Schedulers book shifts and edit several at once in month, two-week, week and day views.</p>
   </SubSection>
-  <Media
-    src={scheduleDisplay}
-    ratio={`${scheduleDisplay.width} / ${scheduleDisplay.height}`}
-    tint="transparent"
-    alt="Two-week staffing schedule on a desktop monitor, with shifts and availability by employee"
-  />
-  <MediaPair>
+  <Bleed size="wide">
     <Media
-      src={schedMonth}
-      ratio="1920 / 1080"
+      class="schedule-device"
+      src={scheduleDisplay}
+      ratio={`${scheduleDisplay.width} / ${scheduleDisplay.height}`}
+      sizes="100vw"
       tint="transparent"
-      sizes="(max-width: 900px) 100vw, 37vw"
-      caption="Month"
-      alt="Scheduling, month view for one candidate with shifts and availability per day"
+      alt="Desktop monitor showing a staffing calendar with colour-coded shifts and availability"
     />
-    <Media
-      src={sched2Weeks}
-      ratio="1920 / 1080"
-      tint="transparent"
-      sizes="(max-width: 900px) 100vw, 37vw"
-      caption="Two weeks"
-      alt="Scheduling, two-week view: employees in rows, days in columns, shifts and availability in cells"
-    />
-    <Media
-      src={schedWeek}
-      ratio="1920 / 1080"
-      tint="transparent"
-      sizes="(max-width: 900px) 100vw, 37vw"
-      caption="Week"
-      alt="Scheduling, week view with candidates in rows and shifts per day"
-    />
-    <Media
-      src={schedDay}
-      ratio="1920 / 1080"
-      tint="transparent"
-      sizes="(max-width: 900px) 100vw, 37vw"
-      caption="Day"
-      alt="Scheduling, day view with candidates and their shift for the day"
-    />
-  </MediaPair>
+  </Bleed>
 </Section>
 
 <Section
   id="system"
   rule={false}
   n="06"
-  label="System and team"
-  thesis="One UI guideline served both products and a design team that grew from one to six."
+  label="Design leadership"
+  thesis="I assigned designers to features, not permanently to delivery teams."
 >
   <Fragment slot="body">
     <p>
-      I built one UI guideline for both products: colour, typography, elevation, icons, layouts,
-      navigation, tables, forms, controls, date pickers, modals, upload, comments and a hierarchical
-      selector. Each product kept its own logo and accent on the shared library.
+      As the scope grew, I interviewed, selected and onboarded designers until we were a team of
+      six supporting five delivery teams. I wanted us to work in parallel without leaving only one
+      person familiar with each part of the product.
     </p>
     <p>
-      As delivery scaled to five agile teams, I grew the design team from one designer to six and
-      kept design and product direction for the account.
+      Designers led individual features. In a daily design stand-up, we shared changes that affected
+      other workflows and moved people between features as priorities shifted. I ran critiques,
+      mentored a junior designer and stayed hands-on for urgent design problems.
+    </p>
+    <p>
+      We reviewed designs with engineers. When a request wasn’t feasible, I took alternatives back
+      to the client and explained what each would mean for the people using the product.
     </p>
   </Fragment>
-  <MediaPair columns="1fr 1fr 1fr 1fr" gap="1px">
-    <Media src={uiColour} ratio="4 / 3" tint="transparent" sizes="(max-width: 900px) 50vw, 19vw" caption="Colour" alt="UI guideline: primary blue, secondary dark blue, green, red and supporting colours with tints" />
-    <Media src={uiTypography} ratio="4 / 3" tint="transparent" sizes="(max-width: 900px) 50vw, 19vw" caption="Typography" alt="UI guideline: heading, subtitle and table header styles" />
-    <Media src={uiButtons} ratio="4 / 3" tint="transparent" sizes="(max-width: 900px) 50vw, 19vw" caption="Buttons" alt="UI guideline: primary, secondary, text and danger buttons in every state" />
-    <Media src={uiForms} ratio="4 / 3" tint="transparent" sizes="(max-width: 900px) 50vw, 19vw" caption="Forms" alt="UI guideline: inputs with and without labels, including error states" />
-    <Media src={uiTables} ratio="4 / 3" tint="transparent" sizes="(max-width: 900px) 50vw, 19vw" caption="Tables" alt="UI guideline: table cells, statuses and an expanded table row" />
-    <Media src={uiModals} ratio="4 / 3" tint="transparent" sizes="(max-width: 900px) 50vw, 19vw" caption="Dialogs" alt="UI guideline: pop-ups for import, add group, delete record, unsaved progress and hourly rate" />
-    <Media src={uiPickers} ratio="4 / 3" tint="transparent" sizes="(max-width: 900px) 50vw, 19vw" caption="Date and time" alt="UI guideline: date, date range and time pickers" />
-    <Media src={uiSelector} ratio="4 / 3" tint="transparent" sizes="(max-width: 900px) 50vw, 19vw" caption="Hierarchical selector" alt="UI guideline: hierarchical selector picking organisations, regions and locations" />
-  </MediaPair>
-  <Steps
-    items={[
-      'Feb 2022 · 1 designer, discovery',
-      '[Mid 2022] · [team grows]',
-      '[Late 2022] · 5 agile teams',
-      'Jun 2023 · 6 designers, released',
-    ]}
-  />
-  <Stats
-    items={[
-      { value: '475+', label: 'Component variants' },
-      { value: '1 → 6', label: 'Designers' },
-      { value: '5', label: 'Agile teams' },
-    ]}
-  />
+  <SubSection n="06.1" label="Design system" thesis="Shared patterns for parallel work.">
+    <p>
+      I started the design system in Figma, defining the visual foundations and building the core
+      components. Developers implemented them in Storybook. In design reviews, we looked at how
+      other features already handled tables, forms and navigation before adding a new pattern.
+    </p>
+  </SubSection>
+  <Strip slides={guidelines} title="Design system guidelines" size="lg" />
 </Section>
 
 <Section
   id="outcome"
   n="07"
   label="Outcome"
-  thesis="What users asked for in 2022 is in the product today."
+  thesis="From support requests to documented features."
 >
   <Fragment slot="body">
     <p>
-      Both products went to production before June 2023, and the platform moved to the cloud as the
-      design planned. No success metrics were set at kickoff, so the evidence here is traceability:
-      requests captured in discovery that are live in the product’s help centre today.
+      I moved to another project during user acceptance testing, before the production release.
+      The product’s help centre later documented several features we had identified in discovery.
+      I could verify those changes, but I didn’t have post-release data on training time or adoption.
     </p>
   </Fragment>
   <Trace
     items={[
       { asked: 'Customisable home widgets', live: 'Dashboard where users add, remove and move widgets' },
-      { asked: 'Choose what is in My Tasks', live: 'My Tasks widget for pending actions' },
-      { asked: 'Fewer clicks to open an order', live: 'Quick Order from the dashboard' },
-      { asked: 'Easier notification setup', live: 'Notifications in the user menu: email, SMS or in-app' },
       { asked: 'Chat with support', live: 'In-app chat and Contact Us' },
       { asked: 'Library of training videos', live: 'Product videos for every core task' },
       { asked: 'Mileage on timesheets', live: 'Timesheets with hours, mileage and expenses' },
-      { asked: 'Reliable group mail', live: 'Communication module: group email, document sharing' },
-      { asked: 'Role changes keep hierarchy', live: 'Administration of users, roles and permissions' },
     ]}
   />
-  <SubSection n="07.1" label="Reflection" thesis="[What I’d do differently]">
-    <p>
-      [E.g. set success metrics at kickoff so the release could be measured, not only traced.]
-    </p>
-  </SubSection>
 </Section>

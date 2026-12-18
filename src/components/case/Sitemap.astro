@@ -26,6 +26,7 @@ interface Props {
   captionY?: number;
   label?: string;
   statementLead?: number; // px above the statement (desktop: margin; mobile: same)
+  spaceAbove?: number; // extra px between the previous block and the board
 }
 const {
   data,
@@ -37,6 +38,7 @@ const {
   captionY = 846,
   label = 'Product sitemap',
   statementLead = 0,
+  spaceAbove = 0,
 } = Astro.props;
 const { width: W, height: H } = data;
 const px = (v: number) => `${((v / W) * 100).toFixed(4)}cqw`;
@@ -47,7 +49,7 @@ const statusName = { mvp: 'MVP', next: 'After MVP', tbd: 'To be decided', root: 
 
 <figure
   class="sitemap"
-  style={`--board:${W};--statement-lead:${statementLead}px`}
+  style={`--board:${W};--statement-lead:${statementLead}px;--space-above:${spaceAbove}px`}
   data-reveal
 >
   {statement && (
@@ -106,6 +108,7 @@ const statusName = { mvp: 'MVP', next: 'After MVP', tbd: 'To be decided', root: 
     --col: calc((100% - 2 * var(--gutter)) / 3);
     position: relative;
     margin: 0;
+    margin-block-start: var(--space-above, 0px);
     /* board starts 6.4% into the 4-column width, like the design (x 119 of 1484) */
     margin-inline-start: calc(
       (var(--col) * 4 + var(--gutter) * 3) * 0.064 - var(--col) - var(--gutter)

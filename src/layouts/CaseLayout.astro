@@ -315,25 +315,32 @@ const vars = `--case-accent:${d.theme.accent};--case-ink:${d.theme.heroInk};--ca
   .split-media :global(.frame) {
     aspect-ratio: auto !important;
   }
-  /* Figma: 1131 × 827 artwork anchored to the bottom of a 1132 × 967 frame. */
-  .staffing .split-media :global(.frame) {
-    container-type: inline-size;
-  }
-  :global([data-theme='dark']) .staffing .split-media :global(.frame) {
-    mask-image: linear-gradient(to bottom, var(--fg) 74%, transparent);
-  }
-  .staffing .split-media :global(.inner) {
-    top: auto;
-    height: min(100%, calc(100cqw * 827 / 1131));
-  }
   .staffing .split-media :global(img) {
-    object-position: 70% 20%;
+    object-position: 69% 50%;
+  }
+  .staffing :global(.schedule-device) {
+    width: 90%;
+    margin-inline: auto;
+  }
+  .staffing .content > :global(#product.section) {
+    margin-top: 100px;
+  }
+  .staffing :global(.order-device) {
+    width: 80%;
+    margin-inline: auto 0;
+    mask-image: linear-gradient(to bottom, var(--fg) 70%, transparent);
   }
   .staffing .body {
     padding-top: 42px;
   }
   .staffing .content > :global(.section + .section) {
     margin-top: var(--section);
+  }
+  .staffing .content > :global(:is(#ecosystem, #discovery, #direction, #system).section) {
+    padding-top: 0;
+  }
+  .staffing .content > :global(#system.section) {
+    margin-top: 64px;
   }
   .staffing .toc :global(a) {
     opacity: 1;

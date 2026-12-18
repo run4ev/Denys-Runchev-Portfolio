@@ -1,13 +1,12 @@
 ---
 /**
- * People Management System case: requests captured in discovery traced to features that are
- * live in the product today. Each row: request → feature, with a "Live" marker.
+ * People Management System case: discovery requests matched to help-centre documentation.
  */
 interface Props {
   items: { asked: string; live: string }[];
   title?: string;
 }
-const { items, title = 'Requested in discovery → live in the product' } = Astro.props;
+const { items, title = 'Requested in discovery → Documented in the help centre' } = Astro.props;
 ---
 
 <figure class="trace" data-reveal>
@@ -23,19 +22,16 @@ const { items, title = 'Requested in discovery → live in the product' } = Astr
           <span class="caps muted n">{String(i + 1).padStart(2, '0')}</span>
           {r.asked}
         </span>
-        <span class="arrow" aria-label="now live as">
+        <span class="arrow" aria-hidden="true">
           →
         </span>
         <span class="live">
           {r.live}
-          <span class="caps tag">Live</span>
+          <span class="caps tag">Documented</span>
         </span>
       </li>
     ))}
   </ol>
-  <figcaption class="caps muted">
-    Discovery requests (2022) matched to the product’s public help centre
-  </figcaption>
 </figure>
 
 <style>
