@@ -420,17 +420,21 @@ const vars = `--case-accent:${d.theme.accent};--case-ink:${d.theme.heroInk};--ca
     align-items: center;
     opacity: 0.5;
   }
-  .toc :global(a.active) {
+  .toc :global(a:is(.active, :hover, :focus-visible)) {
     opacity: 1;
   }
-  .toc :global(a.active)::after {
+  .toc :global(a)::after {
     content: '';
     flex-shrink: 0;
     width: 6px;
     height: 6px;
     border-radius: 50%;
+  }
+  .toc :global(a:is(:hover, :focus-visible))::after {
+    box-shadow: inset 0 0 0 1px var(--case-accent);
+  }
+  .toc :global(a.active)::after {
     background: var(--case-accent);
-    transition: background 0.3s;
   }
   .content {
     display: flex;

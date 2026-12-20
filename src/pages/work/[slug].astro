@@ -35,7 +35,7 @@ const { Content } = locked ? { Content: null } : await render(entry);
     <div class="locked" data-reveal>
       <span class="caps muted">Password protected · NDA</span>
       <p class="thesis">This case is anonymised and shared on request.</p>
-      <a class="caps" href={`mailto:${site.email}?subject=Case%20access%20request`}>
+      <a class="caps" href={`mailto:${site.email}?subject=Case%20access%20request`} data-astro-reload>
         Request access ↗
       </a>
     </div>

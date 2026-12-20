@@ -1,31 +1,18 @@
----
-import { site } from '@/data/site';
-const fmt = () =>
-  new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: site.timeZone })
-    .format(new Date())
-    .replace(':', '.');
----
-
-<time data-clock data-tz={site.timeZone}>
-  {fmt()}
-</time>
+<time data-clock></time>
 
 <script>
   let timer: number | undefined;
   function tick() {
-    document.querySelectorAll<HTMLElement>('[data-clock]').forEach((el) => {
-      el.textContent = new Intl.DateTimeFormat('en-GB', {
-        hour: '2-digit',
-        minute: '2-digit',
-        timeZone: el.dataset.tz,
-      })
-        .format(new Date())
-        .replace(':', '.');
+    const now = new Date();
+    const local = now.toTimeString().slice(0, 5);
+    document.querySelectorAll<HTMLTimeElement>('[data-clock]').forEach((el) => {
+      el.dateTime = local;
+      el.textContent = local.replace(':', '.');
     });
+    timer = window.setTimeout(tick, 60_000 - (now.getTime() % 60_000));
   }
   document.addEventListener('astro:page-load', () => {
+    clearTimeout(timer);
     tick();
-    clearInterval(timer);
-    timer = window.setInterval(tick, 15_000);
   });
 </script>

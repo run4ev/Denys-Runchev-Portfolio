@@ -45,12 +45,21 @@ function splitWords(el: HTMLElement) {
   if (el.dataset.splitDone) return;
   const words = (el.textContent ?? '').trim().split(/\s+/);
   el.setAttribute('aria-label', el.textContent?.trim() ?? '');
-  el.innerHTML = words
-    .map(
-      (w) =>
-        `<span aria-hidden="true" style="display:inline-block;overflow:hidden;vertical-align:top"><span class="w" style="display:inline-block">${w}</span></span>`,
-    )
-    .join(' ');
+  // Greetings can include external city names. Keep every word as plain text.
+  const content = document.createDocumentFragment();
+  for (const word of words) {
+    const clip = document.createElement('span');
+    clip.setAttribute('aria-hidden', 'true');
+    clip.style.cssText = 'display:inline-block;overflow:hidden;vertical-align:top';
+    const inner = document.createElement('span');
+    inner.className = 'w';
+    inner.style.display = 'inline-block';
+    inner.textContent = word;
+    clip.append(inner);
+    if (content.childNodes.length) content.append(' ');
+    content.append(clip);
+  }
+  el.replaceChildren(content);
   el.dataset.splitDone = '1';
 }
 
@@ -65,7 +74,7 @@ function riseWords(el: HTMLElement) {
   });
 }
 
-function localGreeting() {
+async function localGreeting(signal: AbortSignal) {
   const hour = new Date().getHours();
   const greeting =
     hour < 5 || hour >= 22
@@ -75,17 +84,27 @@ function localGreeting() {
         : hour < 16
           ? 'It’s a lovely day'
           : 'Good evening';
-  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const city =
-    zone?.includes('/') && !zone.startsWith('Etc/')
-      ? zone.split('/').pop()?.replaceAll('_', ' ')
-      : null;
-  return city ? `${greeting} in ${city}` : greeting;
+  try {
+    const response = await fetch('https://get.geojs.io/v1/ip/geo.json', {
+      signal,
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      cache: 'no-store',
+    });
+    if (!response.ok) return greeting;
+    const { city } = await response.json();
+    if (typeof city === 'string' && city.trim() && city.length <= 64 && !/^unknown$/i.test(city)) {
+      return `${greeting} in ${city.trim()}`;
+    }
+  } catch {
+    // A slow or blocked lookup should never prevent entry.
+  }
+  return greeting;
 }
 
 let cancelGreeting: (() => void) | undefined;
 
-function startPage() {
+async function startPage() {
   const cover = document.querySelector<HTMLElement>('[data-greeting]:not([hidden])');
   const text = cover?.querySelector<HTMLElement>('.title');
   if (!cover || !text || reduce()) {
@@ -94,8 +113,10 @@ function startPage() {
     return;
   }
 
-  text.textContent = localGreeting();
   const events = new AbortController();
+  const lookup = new AbortController();
+  const timeout = window.setTimeout(() => lookup.abort(), 800);
+  let intro: gsap.core.Timeline | undefined;
   let started = false;
   function reveal() {
     if (started) return;
@@ -103,16 +124,14 @@ function startPage() {
     initPage();
   }
   function dismiss() {
+    clearTimeout(timeout);
+    lookup.abort();
     events.abort();
     cover?.remove();
     cancelGreeting = undefined;
   }
-  const intro = gsap
-    .timeline({ onComplete: dismiss })
-    .add(riseWords(text))
-    .to(cover, { opacity: 0, duration: 0.8, ease: 'power2.inOut', onStart: reveal }, '+=1.2');
   cancelGreeting = () => {
-    intro.kill();
+    intro?.kill();
     dismiss();
   };
   const skip = () => {
@@ -122,6 +141,16 @@ function startPage() {
   for (const event of ['keydown', 'pointerdown', 'wheel', 'focusin']) {
     window.addEventListener(event, skip, { signal: events.signal, passive: true });
   }
+  const greeting = await localGreeting(lookup.signal);
+  clearTimeout(timeout);
+  if (events.signal.aborted) return;
+  text.textContent = greeting;
+  intro = gsap
+    .timeline({ onComplete: dismiss })
+    .add(riseWords(text))
+    .to(text, { opacity: 0, duration: 0.4, ease: 'power2.inOut' }, '+=1.2')
+    // Keep the background opaque until the greeting has cleared.
+    .to(cover, { opacity: 0, duration: 0.45, ease: 'power2.out', onStart: reveal }, '+=0.25');
 }
 
 const SPLIT_BLOCKS = 'h2, h3, p, dt, dd, figcaption, blockquote';

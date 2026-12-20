@@ -11,7 +11,6 @@ export const site = {
   instagram: 'https://www.instagram.com/therunchev/',
   cv: '/cv.pdf',
   city: 'Kyiv',
-  timeZone: 'Europe/Kyiv',
   statement:
     'I design complex, AI-powered enterprise products people trust — and help design teams work AI-native.',
   intro:
