@@ -25,7 +25,7 @@ theme dot to inspect the current CSS values. Case palettes come from public, non
 | `.lead`      | 18px / 1.45              | short introductions           |
 | `.thesis`    | 22px                     | section thesis                |
 | `.statement` | 24–30px                  | one large sentence per screen |
-| `--fs-hero`  | 24–36px / 1.15           | case hero intro only          |
+| `.case-intro` | 24–36px / 1.15          | case intro, large project rows |
 | `.title`     | 40–56px lowercase        | case name, article headline   |
 | `--fs-giant` | 48–132px lowercase       | reserved display type         |
 

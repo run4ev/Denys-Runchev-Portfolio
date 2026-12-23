@@ -82,7 +82,7 @@ const vars = `--case-accent:${d.theme.accent};--case-ink:${d.theme.heroInk};--ca
         <h1 class="title" data-split transition:name={`case-title-${entry.id}`}>
           {d.title}
         </h1>
-        <p class="statement intro" data-split>
+        <p class="case-intro intro" data-split>
           {d.intro}
         </p>
         {d.stage && <HeroStage slides={d.stage} title={d.title} />}
@@ -216,9 +216,6 @@ const vars = `--case-accent:${d.theme.accent};--case-ink:${d.theme.heroInk};--ca
   .intro {
     grid-column: 2 / -1;
     max-width: 26ch;
-    font-size: var(--fs-hero);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
   }
   .preview {
     grid-column: 1 / -1;

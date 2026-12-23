@@ -81,7 +81,7 @@ cases.sort((a, b) => a.data.order - b.data.order);
               {size}px <span data-size></span>
             </div>
           </div>
-          <p class:list={['from-2', name]} data-sample={text}>
+          <p class:list={['from-2', name === 'hero' ? 'case-intro' : name]} data-sample={text}>
             {text}
           </p>
         </div>
@@ -318,11 +318,6 @@ cases.sort((a, b) => a.data.order - b.data.order);
     line-height: 1;
     letter-spacing: -0.04em;
     text-transform: lowercase;
-  }
-  .hero {
-    font-size: var(--fs-hero);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
   }
   .prose {
     font-size: var(--fs-prose);

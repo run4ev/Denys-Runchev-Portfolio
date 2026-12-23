@@ -18,8 +18,8 @@ const { projects } = Astro.props;
       const image = data.cover ?? data.heroImage?.src;
       return (
         <li class="hairline">
-          <a class="grid" href={url(`/work/${id}`)}>
-            <span class="title">{data.title}</span>
+          <a class="grid tbl-row" href={url(`/work/${id}`)}>
+            <span class="case-intro">{data.title}</span>
             {image && (
               <div class="preview" aria-hidden="true">
                 <div class="mask">
@@ -61,18 +61,16 @@ const { projects } = Astro.props;
   }
   a {
     align-items: center;
-    padding-block: 24px;
     transition: color 0.35s ease;
   }
   a:hover {
     opacity: 1;
   }
-  .title {
+  .case-intro {
     grid-column: span 2;
-    font-size: var(--fs-hero);
     overflow-wrap: anywhere;
   }
-  .title::first-letter {
+  .case-intro::first-letter {
     text-transform: uppercase;
   }
   .details {
@@ -138,9 +136,8 @@ const { projects } = Astro.props;
     }
   }
   @media (max-width: 900px) {
-    .title {
+    .case-intro {
       grid-column: 1;
-      font-size: var(--fs-statement);
     }
   }
   @media (max-width: 560px) {
