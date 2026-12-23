@@ -22,7 +22,9 @@ const { projects } = Astro.props;
             <span class="title">{data.title}</span>
             {image && (
               <div class="preview" aria-hidden="true">
-                <Media src={image} alt="" sizes="18vw" ratio="3 / 2" />
+                <div class="mask">
+                  <Media src={image} alt="" sizes="18vw" ratio="3 / 2" />
+                </div>
               </div>
             )}
             <span class="details">
@@ -37,6 +39,18 @@ const { projects } = Astro.props;
   </ul>
 </section>
 
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const controller = new AbortController();
+    document.querySelectorAll<HTMLImageElement>('#project-table img').forEach((image) => {
+      const ready = () => image.closest('.preview')?.classList.add('ready');
+      if (image.complete && image.naturalWidth) ready();
+      else image.addEventListener('load', ready, { once: true, signal: controller.signal });
+    });
+    document.addEventListener('astro:before-swap', () => controller.abort(), { once: true });
+  });
+</script>
+
 <style>
   section {
     margin-top: var(--section);
@@ -46,17 +60,16 @@ const { projects } = Astro.props;
     font-weight: 500;
   }
   a {
-    position: relative;
     align-items: center;
     padding-block: 24px;
-    transition: color 0.2s ease;
+    transition: color 0.35s ease;
   }
   a:hover {
     opacity: 1;
   }
   .title {
     grid-column: span 2;
-    padding-left: var(--gutter);
+    font-size: var(--fs-hero);
     overflow-wrap: anywhere;
   }
   .title::first-letter {
@@ -67,14 +80,6 @@ const { projects } = Astro.props;
     text-align: right;
     line-height: 1.35;
   }
-  a::before {
-    content: '';
-    position: absolute;
-    width: 4px;
-    height: var(--fs-title);
-    background: var(--status-next);
-    opacity: 0;
-  }
   .preview {
     display: none;
     grid-column: 3;
@@ -83,14 +88,17 @@ const { projects } = Astro.props;
     height: 0;
     width: 75%;
     z-index: 1;
-    opacity: 0;
+    opacity: var(--visible, 0);
   }
-  .preview :global(figure) {
+  .mask {
     transform: translateY(-50%);
+    background: var(--ph);
+    overflow: hidden;
   }
-  a:focus-visible::before,
   a:focus-visible .preview {
-    opacity: 1;
+    --visible: 1;
+    --shape: inset(0 round 0);
+    --zoom: 1;
   }
   ul:has(:focus-visible) a:not(:focus-visible) {
     color: var(--muted);
@@ -99,9 +107,29 @@ const { projects } = Astro.props;
     ul:hover:not(:focus-within) a:not(:hover) {
       color: var(--muted);
     }
-    ul:not(:focus-within) a:hover::before,
     ul:not(:focus-within) a:hover .preview {
-      opacity: 1;
+      --visible: 1;
+      --shape: inset(0 round 0);
+      --zoom: 1;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .preview {
+      transition: opacity 0.24s ease;
+    }
+    :global(html.js) .mask {
+      clip-path: inset(16% 24% round 50%);
+      transition: clip-path var(--dur) var(--ease-out);
+    }
+    :global(html.js) .ready .mask {
+      clip-path: var(--shape, inset(16% 24% round 50%));
+    }
+    .preview :global(img) {
+      transform: scale(1.15);
+      transition: transform var(--dur) var(--ease-out);
+    }
+    .ready :global(img) {
+      transform: scale(var(--zoom, 1.15));
     }
   }
   @media (min-width: 901px) {
@@ -118,7 +146,7 @@ const { projects } = Astro.props;
   @media (max-width: 560px) {
     .details {
       text-align: left;
-      padding: 12px 0 0 var(--gutter);
+      padding-top: 12px;
     }
   }
 </style>
