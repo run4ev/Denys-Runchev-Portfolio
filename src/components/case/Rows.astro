@@ -40,6 +40,7 @@ const { items, title, cols = 1, stack = false } = Astro.props;
   }
   dl > div {
     display: grid;
+    align-items: first baseline;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
     gap: var(--gutter);
     padding: 12px 0;
