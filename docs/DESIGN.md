@@ -1,5 +1,8 @@
 # Design system (Concept B — Minimal)
 
+`/styles` is the live reference. Try custom text, resize to check fluid sizes, and use the
+theme dot to inspect the current CSS values. Case palettes come from public, non-draft entries.
+
 ## Grid
 
 - 4 columns, 24px gutter, 24px page padding (16px under 900px).
@@ -18,20 +21,21 @@
 | ------------ | ------------------------ | ----------------------------- |
 | `.caps`      | 11px, uppercase, +0.02em | nav, labels, captions, lists  |
 | body         | 14px / 1.6               | case prose                    |
-| Lab prose    | 16px / 1.6               | articles, 40rem max width     |
+| `--fs-prose` | 16px / 1.6               | articles, 40rem max width     |
+| `.lead`      | 18px / 1.45              | short introductions           |
 | `.thesis`    | 22px                     | section thesis                |
 | `.statement` | 24–30px                  | one large sentence per screen |
 | `--fs-hero`  | 24–36px / 1.15           | case hero intro only          |
 | `.title`     | 40–56px lowercase        | case name, article headline   |
-| footer giant | 48–132px lowercase       | name in footer                |
+| `--fs-giant` | 48–132px lowercase       | reserved display type         |
 
 ## Colour
 
 Light: bg `#F8F6F2`, fg `#111111`, muted `#6E6C66`, line `#D9D6CF`, placeholder `#E6E3DC`.
 Dark: bg `#111110`, fg `#F2F0EA`, muted `#9A978F`, line `#2E2D2A`, placeholder `#24231F`.
 Case theme (frontmatter): `accent` (hero, active dot), `heroInk` (text on accent), `tint` (soft
-background for media / previews). Examples: Interstack `#48C962`; data platform `#5CC8FF`;
-luxury `#C9A961`.
+background for media / previews).
+Use `--success`, `--warning` and `--error` for feedback on `--bg`, always with a text label.
 
 ## Theming
 

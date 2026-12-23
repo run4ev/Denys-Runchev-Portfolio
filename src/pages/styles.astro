@@ -1,0 +1,362 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import ThemeDot from '@/components/ThemeDot.astro';
+import Rows from '@/components/case/Rows.astro';
+import { url } from '@/lib/url';
+
+const sections = ['Typography', 'Palette', 'Layout', 'Components'];
+const types = [
+  ['giant', 'Display · reserved', '48–132', 'forma'],
+  ['title', 'Page title', '40–56', 'selected work'],
+  ['hero', 'Case introduction', '24–36', 'Designing for everyday decisions.'],
+  ['statement', 'Statement', '24–30', 'A simpler way to compare options.'],
+  ['thesis', 'Section thesis', '22', 'What changed for the reader?'],
+  ['lead', 'Lead · new', '18', 'Start with a short introduction.'],
+  ['prose', 'Lab article', '16', 'Longer stories leave more room between lines.'],
+  ['body', 'Body', '14', 'Case studies pair short paragraphs with supporting images.'],
+  ['caps', 'Labels', '11', 'Work / Lab / About — 01'],
+];
+const colors = [
+  ['bg', 'Page'],
+  ['fg', 'Text'],
+  ['muted', 'Metadata'],
+  ['surface', 'Raised surface'],
+  ['ph', 'Placeholder'],
+  ['ph-2', 'Figure background'],
+  ['ph-ink', 'Secondary ink'],
+  ['line', 'Hairline'],
+  ['rule', 'Section rule'],
+  ['focus', 'Keyboard focus'],
+  ['status-next', 'Future release'],
+  ['success', 'Success · new'],
+  ['warning', 'Warning · new'],
+  ['error', 'Error · new'],
+];
+const cases = await getCollection('cases', ({ data }) => !data.draft && data.access === 'public');
+cases.sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  title="Styles"
+  description="A live reference for the portfolio’s type, colours, grid and components."
+  satin={false}
+>
+  <style-guide class="page">
+    <div class="grid opening">
+      <h1 class="title">Styles</h1>
+      <nav class="caps from-2" aria-label="Style sections">
+        {sections.map((name, i) => (
+          <a href={`#${name.toLowerCase()}`}>
+            0{i + 1} &nbsp; {name} ↓
+          </a>
+        ))}
+      </nav>
+    </div>
+
+    <section id="typography" class="rule">
+      <div class="grid heading">
+        <h2 class="caps">01 &nbsp; Typography</h2>
+        <p class="thesis">Inter Tight</p>
+        <p class="caps muted">Regular 400 / Medium 500</p>
+        <p class="caps muted">Scale / Current size</p>
+      </div>
+      <div class="grid tester">
+        <label class="caps" for="sample">
+          Try the type
+        </label>
+        <div class="from-2 controls">
+          <input id="sample" type="text" maxlength="80" placeholder="Type to preview every size" />
+          <button type="button" class="caps" disabled>
+            Reset
+          </button>
+        </div>
+      </div>
+      {types.map(([name, role, size, text]) => (
+        <div class="grid specimen hairline">
+          <div class="caps">
+            {role} <span class="muted">/ --fs-{name}</span>
+            <div class="muted">
+              {size}px <span data-size></span>
+            </div>
+          </div>
+          <p class:list={['from-2', name]} data-sample={text}>
+            {text}
+          </p>
+        </div>
+      ))}
+    </section>
+
+    <section id="palette" class="rule">
+      <div class="grid heading">
+        <h2 class="caps">02 &nbsp; Palette</h2>
+        <div class="from-2 controls caps">
+          Switch theme <ThemeDot />
+        </div>
+      </div>
+      <div class="grid swatches">
+        {colors.map(([key, role]) => (
+          <div class="caps">
+            <div class="chip" style={{ backgroundColor: `var(--${key})` }}></div>
+            {role}
+            <div class="values muted">
+              <span>--{key}</span>
+              <span data-token={`--${key}`}></span>
+            </div>
+          </div>
+        ))}
+      </div>
+      {cases.map(({ data: { title, theme } }) => (
+        <div class="grid case hairline">
+          <h3 class="caps">{title}</h3>
+          {Object.entries({ accent: theme.accent, ink: theme.heroInk, tint: theme.tint }).map(
+            ([key, value]) => (
+              <div class="caps">
+                <div class="chip" style={{ '--swatch': value }}></div>
+                <div class="values">
+                  <span>--case-{key}</span>
+                  <span class="muted">{value}</span>
+                </div>
+              </div>
+            ),
+          )}
+        </div>
+      ))}
+    </section>
+
+    <section id="layout" class="rule">
+      <div class="grid heading">
+        <h2 class="caps">03 &nbsp; Layout</h2>
+        <p class="from-2 lead">Four columns, two at 900px, one at 560px.</p>
+      </div>
+      <div class="grid tracks caps" aria-hidden="true">
+        {[1, 2, 3, 4].map((n) => (
+          <span>0{n}</span>
+        ))}
+      </div>
+      <div class="grid rhythm caps">
+        <span>
+          Page inset{' '}
+          <span class="muted">
+            --pad / <span data-token="--pad"></span>
+          </span>
+        </span>
+        <span>
+          Gutter{' '}
+          <span class="muted">
+            --gutter / <span data-token="--gutter"></span>
+          </span>
+        </span>
+        <span>
+          Section <span class="muted">--section / 96–160px</span>
+        </span>
+        <span>
+          Rule <span class="muted">1px</span>
+        </span>
+      </div>
+    </section>
+
+    <section id="components" class="rule">
+      <div class="grid heading">
+        <h2 class="caps">04 &nbsp; Components</h2>
+        <p class="from-2 lead">
+          Use Tab to check focus on the type tester, theme switch and links.
+        </p>
+      </div>
+      <div class="grid examples">
+        <h3 class="caps">Case rows</h3>
+        <div class="from-2">
+          <Rows
+            items={[
+              { label: 'Typeface', value: 'Inter Tight' },
+              { label: 'Fallbacks', value: 'Helvetica Neue, Arial, sans-serif' },
+            ]}
+          />
+        </div>
+      </div>
+      <div class="grid caps tbl-head rule hairline">
+        <h3 class="caps">Index links</h3>
+        <span class="muted hide-sm">Destination</span>
+      </div>
+      <ul class="tbl">
+        {['Work', 'Lab', 'About'].map((name) => (
+          <li>
+            <a class="grid caps tbl-row hairline" href={url(`/${name.toLowerCase()}`)}>
+              <span>{name}</span>
+              <span class="muted hide-sm">/{name.toLowerCase()}</span>
+              <span class="hide-sm"></span>
+              <span class="tbl-end">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </style-guide>
+</Base>
+
+<script>
+  class StyleGuide extends HTMLElement {
+    private theme = new MutationObserver(() => this.measure());
+    private resize = new ResizeObserver(() => this.measure());
+
+    connectedCallback() {
+      const field = this.querySelector('input')!;
+      const reset = this.querySelector('button')!;
+      field.oninput = () => {
+        reset.disabled = !field.value;
+        this.querySelectorAll<HTMLElement>('[data-sample]').forEach((node) => {
+          node.textContent = field.value || node.dataset.sample!;
+        });
+      };
+      reset.onclick = () => {
+        field.value = '';
+        field.dispatchEvent(new Event('input'));
+        field.focus();
+      };
+      this.theme.observe(document.documentElement, { attributeFilter: ['data-theme'] });
+      this.resize.observe(this);
+    }
+
+    disconnectedCallback() {
+      this.theme.disconnect();
+      this.resize.disconnect();
+    }
+
+    private measure() {
+      const css = getComputedStyle(this);
+      this.querySelectorAll<HTMLElement>('[data-token]').forEach((node) => {
+        node.textContent = css.getPropertyValue(node.dataset.token!).trim();
+      });
+      this.querySelectorAll('.specimen').forEach((row) => {
+        const size = parseFloat(getComputedStyle(row.querySelector('p')!).fontSize);
+        row.querySelector('[data-size]')!.textContent = `/ ${Math.round(size * 10) / 10}px`;
+      });
+    }
+  }
+  customElements.define('style-guide', StyleGuide);
+</script>
+
+<style>
+  style-guide {
+    display: block;
+    padding-bottom: var(--section);
+  }
+  .opening,
+  .heading,
+  .specimen,
+  .tester {
+    align-items: center;
+  }
+  .opening {
+    padding-block: var(--section) 40px;
+  }
+  nav,
+  .controls,
+  .values {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  nav,
+  .values {
+    justify-content: space-between;
+  }
+  nav a {
+    padding-block: 16px;
+  }
+  section {
+    scroll-margin-top: calc(var(--header-h, 0px) + 24px);
+  }
+  section + section {
+    margin-top: var(--section);
+  }
+  h2,
+  h3 {
+    font-weight: 500;
+  }
+  .heading,
+  .examples {
+    padding-block: 24px 40px;
+  }
+  input,
+  button {
+    background: var(--bg);
+    border: 1px solid var(--muted);
+    color: var(--fg);
+    padding: 8px 16px;
+    min-height: 44px;
+  }
+  input {
+    font: inherit;
+    font-size: var(--fs-prose);
+    min-width: 0;
+    flex: 1;
+  }
+  input::placeholder,
+  button:disabled {
+    color: var(--muted);
+    opacity: 1;
+  }
+  button:enabled {
+    cursor: pointer;
+    background: var(--fg);
+    color: var(--bg);
+  }
+  button:enabled:hover,
+  button:enabled:active {
+    background: var(--ph-ink);
+  }
+  .specimen {
+    padding-block: 24px;
+    overflow-wrap: anywhere;
+  }
+  .giant {
+    font-size: var(--fs-giant);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    text-transform: lowercase;
+  }
+  .hero {
+    font-size: var(--fs-hero);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .prose {
+    font-size: var(--fs-prose);
+  }
+  .swatches {
+    row-gap: 32px;
+    margin-bottom: 40px;
+  }
+  .chip,
+  .tracks span {
+    height: 96px;
+    margin-bottom: 12px;
+    background: var(--swatch, var(--ph-2));
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .case {
+    padding-block: 24px;
+  }
+  .tracks span {
+    padding: 16px;
+  }
+  @media (max-width: 900px) {
+    .grid {
+      row-gap: 16px;
+    }
+    .tracks span:nth-child(n + 3) {
+      display: none;
+    }
+  }
+  @media (max-width: 560px) {
+    .tracks span:nth-child(2) {
+      display: none;
+    }
+    nav {
+      justify-content: start;
+      row-gap: 0;
+    }
+  }
+</style>

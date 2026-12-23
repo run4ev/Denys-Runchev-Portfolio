@@ -108,6 +108,10 @@ h3 {
 .muted {
   color: var(--muted);
 }
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+}
 .statement {
   font-size: var(--fs-statement);
   line-height: 1.15;
