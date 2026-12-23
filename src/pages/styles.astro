@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import ThemeDot from '@/components/ThemeDot.astro';
+import ProjectTable from '@/components/ProjectTable.astro';
 import Rows from '@/components/case/Rows.astro';
 import { url } from '@/lib/url';
 
@@ -190,6 +191,7 @@ cases.sort((a, b) => a.data.order - b.data.order);
           </li>
         ))}
       </ul>
+      <ProjectTable projects={cases.filter(({ data }) => !data.variantOf)} />
     </section>
   </style-guide>
 </Base>

@@ -1,0 +1,124 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Media from './Media.astro';
+import { url } from '@/lib/url';
+
+interface Props {
+  projects: CollectionEntry<'cases'>[];
+}
+const { projects } = Astro.props;
+---
+
+<section id="project-table" aria-labelledby="project-table-title">
+  <h3 class="caps tbl-head rule hairline" id="project-table-title">
+    Project index · Large
+  </h3>
+  <ul class="tbl">
+    {projects.map(({ id, data }) => {
+      const image = data.cover ?? data.heroImage?.src;
+      return (
+        <li class="hairline">
+          <a class="grid" href={url(`/work/${id}`)}>
+            <span class="title">{data.title}</span>
+            {image && (
+              <div class="preview" aria-hidden="true">
+                <Media src={image} alt="" sizes="18vw" ratio="3 / 2" />
+              </div>
+            )}
+            <span class="details">
+              {data.tags.slice(0, 2).join(', ') || data.role}
+              <br />
+              {data.year}
+            </span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</section>
+
+<style>
+  section {
+    margin-top: var(--section);
+    scroll-margin-top: calc(var(--header-h, 0px) + 24px);
+  }
+  h3 {
+    font-weight: 500;
+  }
+  a {
+    position: relative;
+    align-items: center;
+    padding-block: 24px;
+    transition: color 0.2s ease;
+  }
+  a:hover {
+    opacity: 1;
+  }
+  .title {
+    grid-column: span 2;
+    padding-left: var(--gutter);
+    overflow-wrap: anywhere;
+  }
+  .title::first-letter {
+    text-transform: uppercase;
+  }
+  .details {
+    grid-column: -2 / -1;
+    text-align: right;
+    line-height: 1.35;
+  }
+  a::before {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: var(--fs-title);
+    background: var(--status-next);
+    opacity: 0;
+  }
+  .preview {
+    display: none;
+    grid-column: 3;
+    position: relative;
+    pointer-events: none;
+    height: 0;
+    width: 75%;
+    z-index: 1;
+    opacity: 0;
+  }
+  .preview :global(figure) {
+    transform: translateY(-50%);
+  }
+  a:focus-visible::before,
+  a:focus-visible .preview {
+    opacity: 1;
+  }
+  ul:has(:focus-visible) a:not(:focus-visible) {
+    color: var(--muted);
+  }
+  @media (hover: hover) {
+    ul:hover:not(:focus-within) a:not(:hover) {
+      color: var(--muted);
+    }
+    ul:not(:focus-within) a:hover::before,
+    ul:not(:focus-within) a:hover .preview {
+      opacity: 1;
+    }
+  }
+  @media (min-width: 901px) {
+    .preview {
+      display: block;
+    }
+  }
+  @media (max-width: 900px) {
+    .title {
+      grid-column: 1;
+      font-size: var(--fs-statement);
+    }
+  }
+  @media (max-width: 560px) {
+    .details {
+      text-align: left;
+      padding: 12px 0 0 var(--gutter);
+    }
+  }
+</style>
